@@ -272,6 +272,17 @@ h1, h2, h3, p { margin-top: 0; }
 .topbar-social-link:hover { opacity: 1; color: var(--orange-light); }
 .topbar-social-link svg { display: block; width: 16px; height: 16px; }
 @media (max-width: 680px) { .topbar-tagline { display: none; } .topbar { justify-content: center; } }
+/* Nav dropdown - Kategorien (pure CSS: hover + keyboard focus, smooth fade/slide) */
+.nav-dropdown { position: relative; }
+.nav-dropdown-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.nav-dropdown-btn:hover { color: var(--green); }
+.nav-dropdown-chevron { font-size: 11px; transition: transform .2s ease; }
+.nav-dropdown-menu { position: absolute; top: calc(100% + 8px); left: 0; min-width: 210px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 28px rgba(29,41,37,.14); padding: 6px; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s ease, transform .2s ease, visibility .2s; z-index: 50; }
+.nav-dropdown-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; }
+.nav-dropdown-menu a { display: block; padding: 10px 12px; border-radius: 8px; color: var(--ink); }
+.nav-dropdown-menu a:hover { background: var(--paper); color: var(--green); }
+.nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.nav-dropdown:hover .nav-dropdown-chevron, .nav-dropdown:focus-within .nav-dropdown-chevron { transform: rotate(180deg); }
 .scale-links-section { padding: 48px 11.2% 56px; }
 .scale-links { max-width: 1050px; margin: 0 auto; color: #4f5f56; font-size: 15px; line-height: 1.9; }
 .scale-links a { color: var(--green); font-weight: 600; white-space: nowrap; }

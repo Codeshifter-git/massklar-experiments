@@ -54,7 +54,7 @@
       @keyframes sk-shimmer { to { transform: translateX(100%); } }
       @media (prefers-reduced-motion: reduce) { .sk-bar::after, .sk-card::after { animation: none; } }
     </style>
-    <link rel="stylesheet" href="styles.min.css?v=31">
+    <link rel="stylesheet" href="styles.min.css?v=32">
     
 
   </head>
@@ -73,7 +73,14 @@
       </a>
       <nav class="top-nav" aria-label="Hauptnavigation">
         <a href="#rechner">Rechner</a>
-        <a href="#kategorien">Kategorien</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-btn" type="button" aria-haspopup="true">Kategorien <span class="nav-dropdown-chevron" aria-hidden="true">↓</span></button>
+          <div class="nav-dropdown-menu">
+            <a href="https://massklar-rechner.de/#kat-geld">Geld &amp; Finanzen</a>
+            <a href="https://massklar-rechner.de/#kat-zeit">Zeit &amp; Datum</a>
+            <a href="https://massklar-rechner.de/#kat-alltag">Alltag &amp; Wohnen</a>
+          </div>
+        </div>
         <a href="#fragen">Fragen</a>
         <a href="ratgeber/">Ratgeber</a>
         <a href="ueber-massklar.html">Was ist maßklar?</a>
