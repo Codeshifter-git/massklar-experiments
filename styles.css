@@ -234,7 +234,7 @@ h1, h2, h3, p { margin-top: 0; }
 /* Maßstabstabelle - ordered scale table, rows tap to fill the calculator */
 .table-section { padding: 64px 11.2% 70px; }
 .table-section .quick-title { margin-bottom: 10px; }
-.table-intro { max-width: 720px; margin: 0 auto 24px; color: #4f5f56; font-size: 15px; line-height: 1.75; }
+.table-intro { max-width: 1050px; margin: 0 auto 24px; color: #4f5f56; font-size: 15px; line-height: 1.75; }
 .content-img { max-width: 800px; margin: 28px auto 0; }
 /* Überblick - collapsible page summary (details/summary, no JS) */
 .overview-section { padding: 32px 11.2% 8px; }
@@ -284,6 +284,19 @@ h1, h2, h3, p { margin-top: 0; }
 .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
 .nav-dropdown:hover .nav-dropdown-chevron, .nav-dropdown:focus-within .nav-dropdown-chevron { transform: rotate(180deg); }
 .scale-links-section { padding: 48px 11.2% 56px; }
+.scale-links-section .section-heading { display: block; text-align: center; }
+.scale-links-section .section-heading .eyebrow { margin-bottom: 10px; }
+/* Scale-links carousel: chips on a scroll-snap track, no library, no autoplay */
+.scale-carousel { display: flex; align-items: center; gap: 10px; max-width: 1050px; margin: 0 auto 16px; }
+.scale-carousel-track { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none; flex: 1 1 auto; min-width: 0; padding: 2px; }
+.scale-carousel-track::-webkit-scrollbar { display: none; }
+.scale-chip { flex: 0 0 auto; scroll-snap-align: start; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--green); font-size: 14px; font-weight: 600; white-space: nowrap; text-decoration: none; transition: border-color .15s, background .15s, color .15s; }
+.scale-chip:hover { border-color: var(--green); }
+.scale-chip[aria-current="page"] { background: var(--green); border-color: var(--green); color: #fff; cursor: default; }
+.scale-carousel-btn { flex: 0 0 auto; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: var(--white); color: var(--green); font-size: 20px; line-height: 1; cursor: pointer; transition: border-color .15s, opacity .15s; }
+.scale-carousel-btn:hover { border-color: var(--green); }
+.scale-carousel-btn:disabled { opacity: .35; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .scale-carousel-track { scroll-behavior: auto; } }
 .scale-links { max-width: 1050px; margin: 0 auto; color: #4f5f56; font-size: 15px; line-height: 1.9; }
 .scale-links a { color: var(--green); font-weight: 600; white-space: nowrap; }
 .scale-links a:hover { text-decoration: underline; }

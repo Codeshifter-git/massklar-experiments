@@ -1131,9 +1131,9 @@ def build_page(key):
     for s in SCALES:
         text = f"Maßstab {label_de_of(s)}"
         if s == key:
-            links.append(f'<span aria-current="page">{text}</span>')
+            links.append(f'<span class="scale-chip" aria-current="page">{text}</span>')
         else:
-            links.append(f'<a href="../{slug_of(s)}/">{text}</a>')
+            links.append(f'<a class="scale-chip" href="../{slug_of(s)}/">{text}</a>')
     # Related text-links (no cards): the guides for every scale, plus the
     # Modellbau tool + guide for the model scales (12, 16, 24, 35, 72, 87).
     related = ('Weiterlesen: <a href="../../ratgeber/was-ist-ein-massstab/">Was ist ein Maßstab?</a> · '
@@ -1144,7 +1144,11 @@ def build_page(key):
     other = (f'      <section class="scale-links-section" id="massstaebe">\n'
              f'        <div class="section-heading"><p class="eyebrow">Alle Maßstäbe</p><h2>Andere Maßstäbe.</h2></div>\n'
              f'        <p class="table-intro">Jeder Maßstab hat seine eigene Seite, mit Rechner, Längentabelle und einem Beispiel aus der Praxis. Zurück zum <a href="../">Maßstabsrechner</a>, oder schau dir die <a href="#anleitung">Formeln und Beispiele</a> an.</p>\n'
-             f'        <p class="scale-links">{" · ".join(links)}</p>\n'
+             f'        <div class="scale-carousel">\n'
+             f'          <button class="scale-carousel-btn scale-carousel-prev" type="button" aria-label="Vorherige Maßstäbe">‹</button>\n'
+             f'          <div class="scale-carousel-track">{"".join(links)}</div>\n'
+             f'          <button class="scale-carousel-btn scale-carousel-next" type="button" aria-label="Weitere Maßstäbe">›</button>\n'
+             f'        </div>\n'
              f'        <p class="scale-links">{related}</p>\n'
              f'      </section>')
     html = re.sub(r'      <section class="scale-links-section" id="massstaebe">.*?</section>',

@@ -59,7 +59,7 @@
       .preset-button:hover { background: #d7ed7b; }
       .preset-button.is-active { background: #245c48; color: #f5f4ed; }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=32">
+    <link rel="stylesheet" href="../../styles.min.css?v=33">
     
     <script src="app.js" defer></script>
       <script type="application/ld+json">
@@ -435,7 +435,11 @@
       <section class="scale-links-section" id="massstaebe">
         <div class="section-heading"><p class="eyebrow">Alle Maßstäbe</p><h2>Jeden Maßstab<br>einzeln erklärt.</h2></div>
         <p class="table-intro">Jeder Maßstab hat seine eigene Seite, der Rechner ist schon darauf eingestellt, mit der Längentabelle dazu und einem Beispiel aus der Praxis.</p>
-        <p class="scale-links"><a href="../1-zu-24/">Maßstab 1:24</a> · <a href="../1-zu-35/">Maßstab 1:35</a> · <a href="../1-zu-72/">Maßstab 1:72</a> · <a href="../1-zu-87/">Maßstab 1:87</a></p>
+        <div class="scale-carousel">
+          <button class="scale-carousel-btn scale-carousel-prev" type="button" aria-label="Vorherige Maßstäbe">‹</button>
+          <div class="scale-carousel-track"><a class="scale-chip" href="../1-zu-24/">Maßstab 1:24</a><a class="scale-chip" href="../1-zu-35/">Maßstab 1:35</a><a class="scale-chip" href="../1-zu-72/">Maßstab 1:72</a><a class="scale-chip" href="../1-zu-87/">Maßstab 1:87</a></div>
+          <button class="scale-carousel-btn scale-carousel-next" type="button" aria-label="Weitere Maßstäbe">›</button>
+        </div>
         <p class="table-intro"><a href="../">Zum Maßstabsrechner für Karten und Grundrisse →</a></p>
       </section>
 
