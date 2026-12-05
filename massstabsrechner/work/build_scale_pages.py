@@ -765,7 +765,7 @@ FAQ_KEEP = [
 # wholesale, so the template's own card set never leaks stale "Bald da"
 # entries into the scale pages.
 MORE_TOOLS = [
-    ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>', "Maßstabsrechner", "Vom Plan in die echte Welt und zurück. Eine Zahl eintippen, beide Längen sehen.", "../"),
+    ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>', "Maßstabsrechner", "Vom Plan in die echte Welt und zurück. Eine Zahl eintippen, um beide Längen zu sehen.", "../"),
     ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M5 12h14v7a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7z"/><path d="M9 9V6M12 9V5M15 9V6"/></svg>', "Altersrechner", "Wie alt bist du, auf den Tag genau? In Jahren, Monaten und Tagen, plus Countdown bis zum nächsten Geburtstag.", "../../altersrechner/"),
     ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="13" rx="2"/><path d="M6 9h12"/><path d="M9 12.5h.01M15 12.5h.01"/><circle cx="9" cy="19" r="1.6"/><circle cx="15" cy="19" r="1.6"/></svg>', "Modellbau-Maßstab", "H0, Spur N oder 1:72: Aus der echten Länge wird hier die Länge für dein Modell. Zum Beispiel: 12 Meter in echt sind bei 1:87 nur 13,8 cm.", "../modellbau/"),
     ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>', "Prozentrechner", "Rabatt, Erhöhung, Anteil, drei Zahlen, ein Ergebnis. Dauert ein paar Sekunden.", "../../prozentrechner/"),
@@ -1073,7 +1073,7 @@ def build_page(key):
     # --- hero ---
     html = rep(html, "<h1>Maßstabsrechner.<br><span>Für Karten, Grundrisse und Modelle.</span></h1>",
                f"<h1>Maßstab {label}.<br><span>{d['use_line']}</span></h1>")
-    html = rep(html, '<p class="hero-description">Ein Maßstab sagt, <strong>wie viel kleiner etwas gezeichnet ist als in echt</strong>. Bei 1:25.000 ist 1 cm auf der Karte 250 m in echt. Echte Länge = Plan-Länge × Maßstabszahl.</p>',
+    html = rep(html, '<p class="hero-description">Ein Maßstab beschreibt, <strong>wie viel kleiner etwas gezeichnet ist als in echt</strong>. Bei 1:25.000 ist 1 cm auf der Karte 250 m in echt. Echte Länge = Plan-Länge × Maßstabszahl.</p>',
                f'<p class="hero-description">{hero}</p>')
 
     # --- calculator defaults + static result ---
@@ -1117,7 +1117,7 @@ def build_page(key):
         f'                <p>Im Maßstab {label} ist 1 cm auf dem Plan {d["one_cm"]} in echt. {d["use_line"]}</p>\n'
         f'                <ul>\n'
         f'                  <li>{d["example"]}</li>\n'
-        f'                  <li><strong>Merke:</strong> Erst die Einheiten angleichen, dann rechnen, sonst kommt das Zehnfache heraus.</li>\n'
+        f'                  <li><strong>Merke:</strong> Erst die Einheiten angleichen, dann rechnen, sonst wird das Zehnfache herauskommen.</li>\n'
         f'                </ul>\n'
     )
     html = re.sub(r'<!-- OVERVIEW-SUMMARY-START -->.*?<!-- OVERVIEW-SUMMARY-END -->',
