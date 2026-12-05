@@ -19,7 +19,7 @@
     <meta name="twitter:image" content="https://massklar-rechner.de/assets/og-image.png">
     <link rel="preload" href="../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../styles.min.css?v=33">
+    <link rel="stylesheet" href="../styles.min.css?v=34">
     <style>
       /* Grundsteuer: 4 Grundstücksarten brauchen 4 Spalten - sonst hängt die 4. allein in der 2. Zeile. Unter 681 px greift weiter die 2-spaltige Regel aus styles.css. */
       @media (min-width: 681px) { .grundsteuer-page .mode-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -147,27 +147,33 @@
         </div>
       </section>
       <section class="overview-section" aria-label="Überblick">
-        <details class="overview">
-          <summary class="overview-btn">
-            <span>
-              <span class="overview-btn-title">Überblick</span>
-              <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-            </span>
-            <span class="overview-chevron" aria-hidden="true">↓</span>
-          </summary>
-          <div class="overview-panel">
-            <div class="overview-inner">
-              <div>
+        <button class="overview-btn" type="button" data-overview-open>
+          <span>
+            <span class="overview-btn-title">Überblick</span>
+            <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
+          </span>
+          <span class="overview-chevron" aria-hidden="true">↗</span>
+        </button>
+        <dialog class="overview-dialog" aria-label="Überblick">
+          <div class="overview-dialog-inner">
+            <div class="overview-dialog-head">
+              <span>
+                <span class="overview-btn-title">Überblick</span>
+                <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
+              </span>
+              <button class="overview-dialog-close" type="button" data-overview-close aria-label="Überblick schließen">×</button>
+            </div>
+            <div class="overview-dialog-body">
                 <p>Die Grundsteuer rechnest du in drei Schritten: Grundsteuerwert mal Messzahl mal Hebesatz. Ein Wohngrundstück mit 250.000 € Grundsteuerwert kostet bei 400 % Hebesatz 310 € Grundsteuer im Jahr.</p>
                 <ul>
                   <li><strong>Messzahl:</strong> Wohnen 0,31 Promille, unbebaute und gewerbliche Grundstücke 0,34 Promille, Landwirtschaft 0,55 Promille.</li>
                   <li><strong>Hebesatz:</strong> Den legt deine Gemeinde fest, er steht auf deinem Grundsteuerbescheid.</li>
                   <li><strong>Merke:</strong> Den Grundsteuerwert stellt das Finanzamt fest, du musst ihn nicht selbst schätzen.</li>
                 </ul>
-              </div>
             </div>
           </div>
-        </details>
+        </dialog>
+        <script>(function(){var b=document.querySelector('[data-overview-open]'),d=document.querySelector('.overview-dialog');if(!b||!d)return;b.addEventListener('click',function(){d.showModal()});var c=d.querySelector('[data-overview-close]');if(c)c.addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
       </section>
 
       <section class="quick-examples" id="beispiele" aria-label="Beispiele">

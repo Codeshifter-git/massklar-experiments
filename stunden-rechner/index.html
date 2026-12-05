@@ -23,7 +23,7 @@
     </script>
     <link rel="preload" href="../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../styles.min.css?v=33">
+    <link rel="stylesheet" href="../styles.min.css?v=34">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -248,27 +248,33 @@
         </div>
       </section>
       <section class="overview-section" aria-label="Überblick">
-        <details class="overview">
-          <summary class="overview-btn">
-            <span>
-              <span class="overview-btn-title">Überblick</span>
-              <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-            </span>
-            <span class="overview-chevron" aria-hidden="true">↓</span>
-          </summary>
-          <div class="overview-panel">
-            <div class="overview-inner">
-              <div>
+        <button class="overview-btn" type="button" data-overview-open>
+          <span>
+            <span class="overview-btn-title">Überblick</span>
+            <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
+          </span>
+          <span class="overview-chevron" aria-hidden="true">↗</span>
+        </button>
+        <dialog class="overview-dialog" aria-label="Überblick">
+          <div class="overview-dialog-inner">
+            <div class="overview-dialog-head">
+              <span>
+                <span class="overview-btn-title">Überblick</span>
+                <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
+              </span>
+              <button class="overview-dialog-close" type="button" data-overview-close aria-label="Überblick schließen">×</button>
+            </div>
+            <div class="overview-dialog-body">
                 <p>Von 08:30 bis 17:15 Uhr sind es 8 Stunden und 45 Minuten, minus 45 Minuten Pause bleiben genau 8,00 Arbeitsstunden. Der Rechner zieht die Pause ab und zeigt dir die reine Arbeitszeit.</p>
                 <ul>
                   <li><strong>So geht es:</strong> Startzeit und Endzeit eingeben, Pausen abziehen, der Rechner zeigt Stunden und Minuten.</li>
                   <li><strong>Merke:</strong> Die Pause zählt nicht als Arbeitszeit, sie wird immer von der Gesamtzeit abgezogen.</li>
                   <li><strong>Tipp:</strong> Bei Überstunden rechnest du die Sollzeit von der Istzeit ab, die Differenz sind deine Überstunden.</li>
                 </ul>
-              </div>
             </div>
           </div>
-        </details>
+        </dialog>
+        <script>(function(){var b=document.querySelector('[data-overview-open]'),d=document.querySelector('.overview-dialog');if(!b||!d)return;b.addEventListener('click',function(){d.showModal()});var c=d.querySelector('[data-overview-close]');if(c)c.addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
       </section>
 
 

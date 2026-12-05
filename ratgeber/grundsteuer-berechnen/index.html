@@ -61,7 +61,7 @@
       .example-math { color: var(--ink); font: 500 16px/1.7 var(--mono); }
       .example-math strong { color: var(--green); }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=33">
+    <link rel="stylesheet" href="../../styles.min.css?v=34">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -240,30 +240,34 @@
           <div class="floating-note"><span class="note-icon">↗</span><span><strong>300.000 €</strong><small>Grundsteuerwert</small></span><span class="note-equals">=</span><span><strong>465 €</strong><small>pro Jahr</small></span></div>
           <span class="visual-orbit orbit-one"></span><span class="visual-orbit orbit-two"></span>
           <span class="hero-index">Ratgeber 11 / 14</span>
-        </div>
-      </section>
-      <section class="overview-section" aria-label="Überblick">
-        <details class="overview">
-          <summary class="overview-btn">
+          <button class="overview-btn overview-btn-hero" type="button" data-overview-open>
             <span>
               <span class="overview-btn-title">Überblick</span>
               <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
             </span>
-            <span class="overview-chevron" aria-hidden="true">↓</span>
-          </summary>
-          <div class="overview-panel">
-            <div class="overview-inner">
-              <div>
-                <p>Die Grundsteuer rechnest du in drei Schritten: Grundsteuerwert mal Messzahl mal Hebesatz. Den Grundsteuerwert stellt das Finanzamt fest, die Messzahl steht im Gesetz, für Wohnen sind es 0,31 Promille.</p>
-                <ul>
-                  <li><strong>Schritt 1:</strong> Grundsteuerwert, steht auf deinem Bescheid vom Finanzamt.</li>
-                  <li><strong>Schritt 2:</strong> Messzahl, Wohnen 0,31 Promille, Gewerbe und unbebaute Grundstücke 0,34 Promille.</li>
-                  <li><strong>Schritt 3:</strong> Hebesatz, den legt deine Gemeinde fest, er steht auf dem Grundsteuerbescheid.</li>
-                </ul>
+            <span class="overview-chevron" aria-hidden="true">↗</span>
+          </button>
+          <dialog class="overview-dialog" aria-label="Überblick">
+            <div class="overview-dialog-inner">
+              <div class="overview-dialog-head">
+                <span>
+                  <span class="overview-btn-title">Überblick</span>
+                  <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
+                </span>
+                <button class="overview-dialog-close" type="button" data-overview-close aria-label="Überblick schließen">×</button>
+              </div>
+              <div class="overview-dialog-body">
+                  <p>Die Grundsteuer rechnest du in drei Schritten: Grundsteuerwert mal Messzahl mal Hebesatz. Den Grundsteuerwert stellt das Finanzamt fest, die Messzahl steht im Gesetz, für Wohnen sind es 0,31 Promille.</p>
+                  <ul>
+                    <li><strong>Schritt 1:</strong> Grundsteuerwert, steht auf deinem Bescheid vom Finanzamt.</li>
+                    <li><strong>Schritt 2:</strong> Messzahl, Wohnen 0,31 Promille, Gewerbe und unbebaute Grundstücke 0,34 Promille.</li>
+                    <li><strong>Schritt 3:</strong> Hebesatz, den legt deine Gemeinde fest, er steht auf dem Grundsteuerbescheid.</li>
+                  </ul>
               </div>
             </div>
-          </div>
-        </details>
+          </dialog>
+          <script>(function(){var b=document.querySelector('[data-overview-open]'),d=document.querySelector('.overview-dialog');if(!b||!d)return;b.addEventListener('click',function(){d.showModal()});var c=d.querySelector('[data-overview-close]');if(c)c.addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
+        </div>
       </section>
 
 

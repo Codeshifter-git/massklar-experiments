@@ -61,7 +61,7 @@
       .example-math { color: var(--ink); font: 500 16px/1.7 var(--mono); }
       .example-math strong { color: var(--green); }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=33">
+    <link rel="stylesheet" href="../../styles.min.css?v=34">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -232,30 +232,34 @@
           <div class="floating-note"><span class="note-icon">↗</span><span><strong>3.000 € brutto</strong><small>Steuerklasse I</small></span><span class="note-equals">=</span><span><strong>2.054,42 €</strong><small>netto im Monat</small></span></div>
           <span class="visual-orbit orbit-one"></span><span class="visual-orbit orbit-two"></span>
           <span class="hero-index">Ratgeber 10 / 14</span>
-        </div>
-      </section>
-      <section class="overview-section" aria-label="Überblick">
-        <details class="overview">
-          <summary class="overview-btn">
+          <button class="overview-btn overview-btn-hero" type="button" data-overview-open>
             <span>
               <span class="overview-btn-title">Überblick</span>
               <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
             </span>
-            <span class="overview-chevron" aria-hidden="true">↓</span>
-          </summary>
-          <div class="overview-panel">
-            <div class="overview-inner">
-              <div>
-                <p>Vom Brutto gehen Lohnsteuer, Solidaritätszuschlag, Kirchensteuer und vier Sozialabgaben ab. Bei 3.000 € brutto bleiben in Steuerklasse I etwa 2.054 € netto übrig.</p>
-                <ul>
-                  <li><strong>Abzüge:</strong> Lohnsteuer, Renten-, Kranken-, Pflege- und Arbeitslosenversicherung, dazu Soli und Kirchensteuer.</li>
-                  <li><strong>Größenordnung:</strong> Bei 3.000 € brutto gehen rund 950 € an Abzügen weg, etwa ein Drittel.</li>
-                  <li><strong>Merke:</strong> Die Steuerklasse ändert nur den monatlichen Abzug, die Jahressteuer bleibt gleich.</li>
-                </ul>
+            <span class="overview-chevron" aria-hidden="true">↗</span>
+          </button>
+          <dialog class="overview-dialog" aria-label="Überblick">
+            <div class="overview-dialog-inner">
+              <div class="overview-dialog-head">
+                <span>
+                  <span class="overview-btn-title">Überblick</span>
+                  <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
+                </span>
+                <button class="overview-dialog-close" type="button" data-overview-close aria-label="Überblick schließen">×</button>
+              </div>
+              <div class="overview-dialog-body">
+                  <p>Vom Brutto gehen Lohnsteuer, Solidaritätszuschlag, Kirchensteuer und vier Sozialabgaben ab. Bei 3.000 € brutto bleiben in Steuerklasse I etwa 2.054 € netto übrig.</p>
+                  <ul>
+                    <li><strong>Abzüge:</strong> Lohnsteuer, Renten-, Kranken-, Pflege- und Arbeitslosenversicherung, dazu Soli und Kirchensteuer.</li>
+                    <li><strong>Größenordnung:</strong> Bei 3.000 € brutto gehen rund 950 € an Abzügen weg, etwa ein Drittel.</li>
+                    <li><strong>Merke:</strong> Die Steuerklasse ändert nur den monatlichen Abzug, die Jahressteuer bleibt gleich.</li>
+                  </ul>
               </div>
             </div>
-          </div>
-        </details>
+          </dialog>
+          <script>(function(){var b=document.querySelector('[data-overview-open]'),d=document.querySelector('.overview-dialog');if(!b||!d)return;b.addEventListener('click',function(){d.showModal()});var c=d.querySelector('[data-overview-close]');if(c)c.addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
+        </div>
       </section>
 
 

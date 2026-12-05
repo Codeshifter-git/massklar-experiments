@@ -61,7 +61,7 @@
       .example-math { color: var(--ink); font: 500 16px/1.7 var(--mono); }
       .example-math strong { color: var(--green); }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=33">
+    <link rel="stylesheet" href="../../styles.min.css?v=34">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -232,30 +232,34 @@
           <div class="floating-note"><span class="note-icon">↗</span><span><strong>15.06.1970</strong><small>+ 67 Jahre</small></span><span class="note-equals">=</span><span><strong>15.06.2037</strong><small>Rentendatum</small></span></div>
           <span class="visual-orbit orbit-one"></span><span class="visual-orbit orbit-two"></span>
           <span class="hero-index">Ratgeber 07 / 14</span>
-        </div>
-      </section>
-      <section class="overview-section" aria-label="Überblick">
-        <details class="overview">
-          <summary class="overview-btn">
+          <button class="overview-btn overview-btn-hero" type="button" data-overview-open>
             <span>
               <span class="overview-btn-title">Überblick</span>
               <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
             </span>
-            <span class="overview-chevron" aria-hidden="true">↓</span>
-          </summary>
-          <div class="overview-panel">
-            <div class="overview-inner">
-              <div>
-                <p>Dein Rentendatum ist dein Geburtstag plus dein Rentenalter, wer am 15. Juni 1970 geboren ist und mit 67 in Rente geht, hat den 15. Juni 2037 vor sich.</p>
-                <ul>
-                  <li><strong>Formel:</strong> Rentendatum = Geburtsdatum + Rentenalter, meist 67 Jahre.</li>
-                  <li><strong>Beispiel:</strong> Geboren am 15. Juni 1970, Rente mit 67, Rentendatum ist der 15. Juni 2037.</li>
-                  <li><strong>Merke:</strong> Wer früher geht, bekommt Abschläge, 0,3 % pro Monat, das sind 3,6 % pro Jahr.</li>
-                </ul>
+            <span class="overview-chevron" aria-hidden="true">↗</span>
+          </button>
+          <dialog class="overview-dialog" aria-label="Überblick">
+            <div class="overview-dialog-inner">
+              <div class="overview-dialog-head">
+                <span>
+                  <span class="overview-btn-title">Überblick</span>
+                  <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
+                </span>
+                <button class="overview-dialog-close" type="button" data-overview-close aria-label="Überblick schließen">×</button>
+              </div>
+              <div class="overview-dialog-body">
+                  <p>Dein Rentendatum ist dein Geburtstag plus dein Rentenalter, wer am 15. Juni 1970 geboren ist und mit 67 in Rente geht, hat den 15. Juni 2037 vor sich.</p>
+                  <ul>
+                    <li><strong>Formel:</strong> Rentendatum = Geburtsdatum + Rentenalter, meist 67 Jahre.</li>
+                    <li><strong>Beispiel:</strong> Geboren am 15. Juni 1970, Rente mit 67, Rentendatum ist der 15. Juni 2037.</li>
+                    <li><strong>Merke:</strong> Wer früher geht, bekommt Abschläge, 0,3 % pro Monat, das sind 3,6 % pro Jahr.</li>
+                  </ul>
               </div>
             </div>
-          </div>
-        </details>
+          </dialog>
+          <script>(function(){var b=document.querySelector('[data-overview-open]'),d=document.querySelector('.overview-dialog');if(!b||!d)return;b.addEventListener('click',function(){d.showModal()});var c=d.querySelector('[data-overview-close]');if(c)c.addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
+        </div>
       </section>
 
 

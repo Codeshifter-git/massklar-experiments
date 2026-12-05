@@ -19,7 +19,7 @@
     <meta name="twitter:image" content="https://massklar-rechner.de/assets/og-image.png">
     <link rel="preload" href="../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../styles.min.css?v=33">
+    <link rel="stylesheet" href="../styles.min.css?v=34">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -158,27 +158,33 @@
         </div>
       </section>
       <section class="overview-section" aria-label="Überblick">
-        <details class="overview">
-          <summary class="overview-btn">
-            <span>
-              <span class="overview-btn-title">Überblick</span>
-              <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-            </span>
-            <span class="overview-chevron" aria-hidden="true">↓</span>
-          </summary>
-          <div class="overview-panel">
-            <div class="overview-inner">
-              <div>
+        <button class="overview-btn" type="button" data-overview-open>
+          <span>
+            <span class="overview-btn-title">Überblick</span>
+            <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
+          </span>
+          <span class="overview-chevron" aria-hidden="true">↗</span>
+        </button>
+        <dialog class="overview-dialog" aria-label="Überblick">
+          <div class="overview-dialog-inner">
+            <div class="overview-dialog-head">
+              <span>
+                <span class="overview-btn-title">Überblick</span>
+                <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
+              </span>
+              <button class="overview-dialog-close" type="button" data-overview-close aria-label="Überblick schließen">×</button>
+            </div>
+            <div class="overview-dialog-body">
                 <p>Wenn du dir Geld leihst, sagen wir von einer Bank, dann kommt ein Prozentsatz obendrauf, den du zusätzlich zum geliehenen Geld zahlen musst. Das Ganze nennt man einen Kredit, und die meisten Banken verdienen genau damit ihr Geld.</p>
                 <ul>
                   <li><strong>So geht es:</strong> Kreditsumme, Zinssatz und Laufzeit eingeben, der Rechner zeigt die Monatsrate und die Gesamtkosten.</li>
                   <li><strong>Merke:</strong> Der Monatszins ist nicht der Jahreszins geteilt durch 12, sondern (1 + Jahreszins) hoch ein Zwölftel minus 1.</li>
                   <li><strong>Tipp:</strong> Vergleiche immer den effektiven Jahreszins, nicht den Sollzins, nur der effektive Zins enthält alle Kosten.</li>
                 </ul>
-              </div>
             </div>
           </div>
-        </details>
+        </dialog>
+        <script>(function(){var b=document.querySelector('[data-overview-open]'),d=document.querySelector('.overview-dialog');if(!b||!d)return;b.addEventListener('click',function(){d.showModal()});var c=d.querySelector('[data-overview-close]');if(c)c.addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
       </section>
 
       <section class="quick-examples" id="beispiele" aria-label="Beispiele">

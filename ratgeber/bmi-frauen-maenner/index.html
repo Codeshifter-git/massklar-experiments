@@ -61,7 +61,7 @@
       .example-math { color: var(--ink); font: 500 16px/1.7 var(--mono); }
       .example-math strong { color: var(--green); }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=33">
+    <link rel="stylesheet" href="../../styles.min.css?v=34">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -232,30 +232,34 @@
           <div class="floating-note"><span class="note-icon">↗</span><span><strong>80 kg</strong><small>bei 1,80 m</small></span><span class="note-equals">=</span><span><strong>24,7</strong><small>Normalgewicht</small></span></div>
           <span class="visual-orbit orbit-one"></span><span class="visual-orbit orbit-two"></span>
           <span class="hero-index">Ratgeber 09 / 14</span>
-        </div>
-      </section>
-      <section class="overview-section" aria-label="Überblick">
-        <details class="overview">
-          <summary class="overview-btn">
+          <button class="overview-btn overview-btn-hero" type="button" data-overview-open>
             <span>
               <span class="overview-btn-title">Überblick</span>
               <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
             </span>
-            <span class="overview-chevron" aria-hidden="true">↓</span>
-          </summary>
-          <div class="overview-panel">
-            <div class="overview-inner">
-              <div>
-                <p>Nein, die Formel ist für Frauen und Männer gleich und die WHO-Tabelle auch. Was anders ist: der Körper hinter der Zahl. Bei gleichem BMI haben Frauen im Schnitt mehr Körperfett als Männer.</p>
-                <ul>
-                  <li><strong>Formel:</strong> BMI = Gewicht in kg ÷ (Größe in m × Größe in m), für beide Geschlechter gleich.</li>
-                  <li><strong>Unterschied:</strong> Frauen haben bei gleichem BMI mehr Fett und weniger Muskeln, deshalb kann der gleiche Wert anders aussehen.</li>
-                  <li><strong>Merke:</strong> Der BMI ist ein Richtwert, nicht ein Urteil, der Bauchumfang sagt oft mehr über das Risiko aus.</li>
-                </ul>
+            <span class="overview-chevron" aria-hidden="true">↗</span>
+          </button>
+          <dialog class="overview-dialog" aria-label="Überblick">
+            <div class="overview-dialog-inner">
+              <div class="overview-dialog-head">
+                <span>
+                  <span class="overview-btn-title">Überblick</span>
+                  <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
+                </span>
+                <button class="overview-dialog-close" type="button" data-overview-close aria-label="Überblick schließen">×</button>
+              </div>
+              <div class="overview-dialog-body">
+                  <p>Nein, die Formel ist für Frauen und Männer gleich und die WHO-Tabelle auch. Was anders ist: der Körper hinter der Zahl. Bei gleichem BMI haben Frauen im Schnitt mehr Körperfett als Männer.</p>
+                  <ul>
+                    <li><strong>Formel:</strong> BMI = Gewicht in kg ÷ (Größe in m × Größe in m), für beide Geschlechter gleich.</li>
+                    <li><strong>Unterschied:</strong> Frauen haben bei gleichem BMI mehr Fett und weniger Muskeln, deshalb kann der gleiche Wert anders aussehen.</li>
+                    <li><strong>Merke:</strong> Der BMI ist ein Richtwert, nicht ein Urteil, der Bauchumfang sagt oft mehr über das Risiko aus.</li>
+                  </ul>
               </div>
             </div>
-          </div>
-        </details>
+          </dialog>
+          <script>(function(){var b=document.querySelector('[data-overview-open]'),d=document.querySelector('.overview-dialog');if(!b||!d)return;b.addEventListener('click',function(){d.showModal()});var c=d.querySelector('[data-overview-close]');if(c)c.addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
+        </div>
       </section>
 
 

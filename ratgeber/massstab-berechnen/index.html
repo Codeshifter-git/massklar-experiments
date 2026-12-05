@@ -61,7 +61,7 @@
       .example-math { color: var(--ink); font: 500 16px/1.7 var(--mono); }
       .example-math strong { color: var(--green); }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=33">
+    <link rel="stylesheet" href="../../styles.min.css?v=34">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -232,30 +232,34 @@
           <div class="floating-note"><span class="note-icon">↗</span><span><strong>8 cm</strong><small>auf dem Plan</small></span><span class="note-equals">=</span><span><strong>4 m</strong><small>in echt</small></span></div>
           <span class="visual-orbit orbit-one"></span><span class="visual-orbit orbit-two"></span>
           <span class="hero-index">Ratgeber 01 / 14</span>
-        </div>
-      </section>
-      <section class="overview-section" aria-label="Überblick">
-        <details class="overview">
-          <summary class="overview-btn">
+          <button class="overview-btn overview-btn-hero" type="button" data-overview-open>
             <span>
               <span class="overview-btn-title">Überblick</span>
               <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
             </span>
-            <span class="overview-chevron" aria-hidden="true">↓</span>
-          </summary>
-          <div class="overview-panel">
-            <div class="overview-inner">
-              <div>
-                <p>Sagen wir, du bist wandern und misst auf der Karte 4 cm. Wie lang ist der Weg in echt? Du nimmst die 4 cm mal die Maßstabszahl. Bei 1 : 25.000 sind das 100.000 cm, also 1 km.</p>
-                <ul>
-                  <li><strong>Formel:</strong> Echte Länge = Länge auf der Karte × Maßstabszahl.</li>
-                  <li><strong>Beispiel:</strong> 4 cm auf einer Karte 1 : 25.000 sind 100.000 cm in echt, also 1 km.</li>
-                  <li><strong>Merke:</strong> Erst die Einheiten angleichen, dann rechnen, sonst wird das Zehnfache herauskommen.</li>
-                </ul>
+            <span class="overview-chevron" aria-hidden="true">↗</span>
+          </button>
+          <dialog class="overview-dialog" aria-label="Überblick">
+            <div class="overview-dialog-inner">
+              <div class="overview-dialog-head">
+                <span>
+                  <span class="overview-btn-title">Überblick</span>
+                  <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
+                </span>
+                <button class="overview-dialog-close" type="button" data-overview-close aria-label="Überblick schließen">×</button>
+              </div>
+              <div class="overview-dialog-body">
+                  <p>Sagen wir, du bist wandern und misst auf der Karte 4 cm. Wie lang ist der Weg in echt? Du nimmst die 4 cm mal die Maßstabszahl. Bei 1 : 25.000 sind das 100.000 cm, also 1 km.</p>
+                  <ul>
+                    <li><strong>Formel:</strong> Echte Länge = Länge auf der Karte × Maßstabszahl.</li>
+                    <li><strong>Beispiel:</strong> 4 cm auf einer Karte 1 : 25.000 sind 100.000 cm in echt, also 1 km.</li>
+                    <li><strong>Merke:</strong> Erst die Einheiten angleichen, dann rechnen, sonst wird das Zehnfache herauskommen.</li>
+                  </ul>
               </div>
             </div>
-          </div>
-        </details>
+          </dialog>
+          <script>(function(){var b=document.querySelector('[data-overview-open]'),d=document.querySelector('.overview-dialog');if(!b||!d)return;b.addEventListener('click',function(){d.showModal()});var c=d.querySelector('[data-overview-close]');if(c)c.addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
+        </div>
       </section>
 
 

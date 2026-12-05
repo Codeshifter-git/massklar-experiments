@@ -54,7 +54,7 @@
       @keyframes sk-shimmer { to { transform: translateX(100%); } }
       @media (prefers-reduced-motion: reduce) { .sk-bar::after, .sk-card::after { animation: none; } }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=33">
+    <link rel="stylesheet" href="../../styles.min.css?v=34">
     
     <script type="application/ld+json">
       {
@@ -323,17 +323,23 @@
       </section>
 
       <section class="overview-section" aria-label="Überblick">
-        <details class="overview">
-          <summary class="overview-btn">
-            <span>
-              <span class="overview-btn-title">Überblick</span>
-              <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-            </span>
-            <span class="overview-chevron" aria-hidden="true">↓</span>
-          </summary>
-          <div class="overview-panel">
-            <div class="overview-inner">
-              <div>
+        <button class="overview-btn" type="button" data-overview-open>
+          <span>
+            <span class="overview-btn-title">Überblick</span>
+            <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
+          </span>
+          <span class="overview-chevron" aria-hidden="true">↗</span>
+        </button>
+        <dialog class="overview-dialog" aria-label="Überblick">
+          <div class="overview-dialog-inner">
+            <div class="overview-dialog-head">
+              <span>
+                <span class="overview-btn-title">Überblick</span>
+                <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
+              </span>
+              <button class="overview-dialog-close" type="button" data-overview-close aria-label="Überblick schließen">×</button>
+            </div>
+            <div class="overview-dialog-body">
                 <!-- OVERVIEW-SUMMARY-START -->
                 <p>Im Maßstab 1:16 ist 1 cm auf dem Plan 16 cm in echt. Für RC-Modelle und Puppenhäuser.</p>
                 <ul>
@@ -341,10 +347,10 @@
                   <li><strong>Merke:</strong> Erst die Einheiten angleichen, dann rechnen, sonst wird das Zehnfache herauskommen.</li>
                 </ul>
                 <!-- OVERVIEW-SUMMARY-END -->
-              </div>
             </div>
           </div>
-        </details>
+        </dialog>
+        <script>(function(){var b=document.querySelector('[data-overview-open]'),d=document.querySelector('.overview-dialog');if(!b||!d)return;b.addEventListener('click',function(){d.showModal()});var c=d.querySelector('[data-overview-close]');if(c)c.addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
       </section>
 
       <section class="table-section" id="wofuer">
