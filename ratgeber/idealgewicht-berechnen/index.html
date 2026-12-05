@@ -61,7 +61,7 @@
       .example-math { color: var(--ink); font: 500 16px/1.7 var(--mono); }
       .example-math strong { color: var(--green); }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=34">
+    <link rel="stylesheet" href="../../styles.min.css?v=35">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -232,33 +232,29 @@
           <div class="floating-note"><span class="note-icon">↗</span><span><strong>165 cm</strong><small>Frau, Broca</small></span><span class="note-equals">=</span><span><strong>55,3 kg</strong><small>Bereich 50,4–67,8</small></span></div>
           <span class="visual-orbit orbit-one"></span><span class="visual-orbit orbit-two"></span>
           <span class="hero-index">Ratgeber 08 / 14</span>
-          <button class="overview-btn overview-btn-hero" type="button" data-overview-open>
+          <a class="overview-btn overview-btn-hero" href="#ueberblick">
             <span>
               <span class="overview-btn-title">Überblick</span>
               <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
             </span>
-            <span class="overview-chevron" aria-hidden="true">↗</span>
-          </button>
-          <dialog class="overview-dialog" aria-label="Überblick">
-            <div class="overview-dialog-inner">
-              <div class="overview-dialog-head">
-                <span>
-                  <span class="overview-btn-title">Überblick</span>
-                  <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-                </span>
-                <button class="overview-dialog-close" type="button" data-overview-close aria-label="Überblick schließen">×</button>
-              </div>
-              <div class="overview-dialog-body">
+            <span class="overview-chevron" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </section>
+      <section class="overview-section" id="ueberblick" aria-label="Überblick">
+        <div class="overview-card">
+          <div class="overview-card-head">
+            <span class="overview-btn-title">Überblick</span>
+            <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
+          </div>
+          <div class="overview-card-body">
                   <p>Es gibt kein einzelnes Idealgewicht, aber einen gesunden Bereich. Die schnellste Rechnung ist Broca: Größe minus 100, Männer mal 0,9, Frauen mal 0,85. Bei 170 cm sind das für einen Mann 63 kg.</p>
                   <ul>
                     <li><strong>Broca:</strong> Größe in cm minus 100, Männer mal 0,9, Frauen mal 0,85.</li>
                     <li><strong>Bereich:</strong> Das Idealgewicht ist ein Bereich, kein einzelner Wert, ein paar Kilo mehr oder weniger sind normal.</li>
                     <li><strong>Merke:</strong> Der BMI und der Bauchumfang gehören dazu, ein einzelner Wert sagt zu wenig aus.</li>
                   </ul>
-              </div>
-            </div>
-          </dialog>
-          <script>(function(){var b=document.querySelector('[data-overview-open]'),d=document.querySelector('.overview-dialog');if(!b||!d)return;b.addEventListener('click',function(){d.showModal()});var c=d.querySelector('[data-overview-close]');if(c)c.addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
+          </div>
         </div>
       </section>
 

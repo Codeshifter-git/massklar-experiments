@@ -61,7 +61,7 @@
       .example-math { color: var(--ink); font: 500 16px/1.7 var(--mono); }
       .example-math strong { color: var(--green); }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=34">
+    <link rel="stylesheet" href="../../styles.min.css?v=35">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -237,33 +237,29 @@
           <div class="floating-note"><span class="note-icon">↗</span><span><strong>900 €</strong><small>Nov 2024</small></span><span class="note-equals">=</span><span><strong>949,54 €</strong><small>Okt 2026</small></span></div>
           <span class="visual-orbit orbit-one"></span><span class="visual-orbit orbit-two"></span>
           <span class="hero-index">Ratgeber 12 / 14</span>
-          <button class="overview-btn overview-btn-hero" type="button" data-overview-open>
+          <a class="overview-btn overview-btn-hero" href="#ueberblick">
             <span>
               <span class="overview-btn-title">Überblick</span>
               <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
             </span>
-            <span class="overview-chevron" aria-hidden="true">↗</span>
-          </button>
-          <dialog class="overview-dialog" aria-label="Überblick">
-            <div class="overview-dialog-inner">
-              <div class="overview-dialog-head">
-                <span>
-                  <span class="overview-btn-title">Überblick</span>
-                  <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-                </span>
-                <button class="overview-dialog-close" type="button" data-overview-close aria-label="Überblick schließen">×</button>
-              </div>
-              <div class="overview-dialog-body">
+            <span class="overview-chevron" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </section>
+      <section class="overview-section" id="ueberblick" aria-label="Überblick">
+        <div class="overview-card">
+          <div class="overview-card-head">
+            <span class="overview-btn-title">Überblick</span>
+            <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
+          </div>
+          <div class="overview-card-body">
                   <p>Die Indexmiete steigt so stark wie der Verbraucherpreisindex seit deiner letzten Anpassung. Formel: neue Miete = alte Miete mal neuer Index geteilt durch alten Index.</p>
                   <ul>
                     <li><strong>Formel:</strong> Neue Miete = alte Miete × neuer Index ÷ alter Index.</li>
                     <li><strong>Regel:</strong> Die Miete darf nur steigen, wenn der Index gestiegen ist, und erst ein Jahr nach der letzten Anpassung.</li>
                     <li><strong>Stand:</strong> Der Verbraucherpreisindex für Oktober 2026 liegt bei 126,5, es gibt keine Obergrenze.</li>
                   </ul>
-              </div>
-            </div>
-          </dialog>
-          <script>(function(){var b=document.querySelector('[data-overview-open]'),d=document.querySelector('.overview-dialog');if(!b||!d)return;b.addEventListener('click',function(){d.showModal()});var c=d.querySelector('[data-overview-close]');if(c)c.addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
+          </div>
         </div>
       </section>
 

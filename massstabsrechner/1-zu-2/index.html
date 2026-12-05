@@ -54,7 +54,7 @@
       @keyframes sk-shimmer { to { transform: translateX(100%); } }
       @media (prefers-reduced-motion: reduce) { .sk-bar::after, .sk-card::after { animation: none; } }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=34">
+    <link rel="stylesheet" href="../../styles.min.css?v=35">
     
     <script type="application/ld+json">
       {
@@ -322,24 +322,13 @@
       </div>
       </section>
 
-      <section class="overview-section" aria-label="Überblick">
-        <button class="overview-btn" type="button" data-overview-open>
-          <span>
+      <section class="overview-section" id="ueberblick" aria-label="Überblick">
+        <div class="overview-card">
+          <div class="overview-card-head">
             <span class="overview-btn-title">Überblick</span>
             <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-          </span>
-          <span class="overview-chevron" aria-hidden="true">↗</span>
-        </button>
-        <dialog class="overview-dialog" aria-label="Überblick">
-          <div class="overview-dialog-inner">
-            <div class="overview-dialog-head">
-              <span>
-                <span class="overview-btn-title">Überblick</span>
-                <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-              </span>
-              <button class="overview-dialog-close" type="button" data-overview-close aria-label="Überblick schließen">×</button>
-            </div>
-            <div class="overview-dialog-body">
+          </div>
+          <div class="overview-card-body">
                 <!-- OVERVIEW-SUMMARY-START -->
                 <p>Im Maßstab 1:2 ist 1 cm auf dem Plan 2 cm in echt. Für technische Zeichnungen mittelgroßer Bauteile.</p>
                 <ul>
@@ -347,10 +336,8 @@
                   <li><strong>Merke:</strong> Erst die Einheiten angleichen, dann rechnen, sonst wird das Zehnfache herauskommen.</li>
                 </ul>
                 <!-- OVERVIEW-SUMMARY-END -->
-            </div>
           </div>
-        </dialog>
-        <script>(function(){var b=document.querySelector('[data-overview-open]'),d=document.querySelector('.overview-dialog');if(!b||!d)return;b.addEventListener('click',function(){d.showModal()});var c=d.querySelector('[data-overview-close]');if(c)c.addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
+        </div>
       </section>
 
       <section class="table-section" id="wofuer">

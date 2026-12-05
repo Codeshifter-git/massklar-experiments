@@ -19,7 +19,7 @@
     <meta name="twitter:image" content="https://massklar-rechner.de/assets/og-image.png">
     <link rel="preload" href="../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../styles.min.css?v=34">
+    <link rel="stylesheet" href="../styles.min.css?v=35">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -216,34 +216,21 @@
           <div class="ad-box">Hier könnte deine Werbung stehen</div>
         </div>
       </section>
-      <section class="overview-section" aria-label="Überblick">
-        <button class="overview-btn" type="button" data-overview-open>
-          <span>
+      <section class="overview-section" id="ueberblick" aria-label="Überblick">
+        <div class="overview-card">
+          <div class="overview-card-head">
             <span class="overview-btn-title">Überblick</span>
             <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-          </span>
-          <span class="overview-chevron" aria-hidden="true">↗</span>
-        </button>
-        <dialog class="overview-dialog" aria-label="Überblick">
-          <div class="overview-dialog-inner">
-            <div class="overview-dialog-head">
-              <span>
-                <span class="overview-btn-title">Überblick</span>
-                <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-              </span>
-              <button class="overview-dialog-close" type="button" data-overview-close aria-label="Überblick schließen">×</button>
-            </div>
-            <div class="overview-dialog-body">
+          </div>
+          <div class="overview-card-body">
                 <p>Dein Stundenlohn ist dein Monatsbrutto mal 3, geteilt durch 13 und durch deine Wochenstunden. Bei 3.000 € brutto und 40 Stunden in der Woche sind das 17,31 € brutto pro Stunde.</p>
                 <ul>
                   <li><strong>Formel:</strong> Stundenlohn = Monatsbrutto × 3 ÷ 13 ÷ Wochenstunden.</li>
                   <li><strong>Vergleich:</strong> Der gesetzliche Mindestlohn liegt 2026 bei 13,90 € und steigt zum 1. Januar 2027 auf 14,60 € je Stunde.</li>
                   <li><strong>Merke:</strong> Der Rechner zeigt dir auch den Nettostundenlohn, also was nach Steuern und Abgaben wirklich pro Stunde übrig bleibt.</li>
                 </ul>
-            </div>
           </div>
-        </dialog>
-        <script>(function(){var b=document.querySelector('[data-overview-open]'),d=document.querySelector('.overview-dialog');if(!b||!d)return;b.addEventListener('click',function(){d.showModal()});var c=d.querySelector('[data-overview-close]');if(c)c.addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
+        </div>
       </section>
 
       <section class="table-section" id="tabellen">

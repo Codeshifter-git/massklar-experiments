@@ -23,7 +23,7 @@
     </script>
     <link rel="preload" href="../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../styles.min.css?v=34">
+    <link rel="stylesheet" href="../styles.min.css?v=35">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -184,34 +184,21 @@
           <div class="ad-slot-box">Werbeplatz</div>
         </div>
       </section>
-      <section class="overview-section" aria-label="Überblick">
-        <button class="overview-btn" type="button" data-overview-open>
-          <span>
+      <section class="overview-section" id="ueberblick" aria-label="Überblick">
+        <div class="overview-card">
+          <div class="overview-card-head">
             <span class="overview-btn-title">Überblick</span>
             <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-          </span>
-          <span class="overview-chevron" aria-hidden="true">↗</span>
-        </button>
-        <dialog class="overview-dialog" aria-label="Überblick">
-          <div class="overview-dialog-inner">
-            <div class="overview-dialog-head">
-              <span>
-                <span class="overview-btn-title">Überblick</span>
-                <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-              </span>
-              <button class="overview-dialog-close" type="button" data-overview-close aria-label="Überblick schließen">×</button>
-            </div>
-            <div class="overview-dialog-body">
+          </div>
+          <div class="overview-card-body">
                 <p>Der Body-Mass-Index sagt dir, ob dein Gewicht zu deiner Größe passt: Gewicht in Kilo geteilt durch Größe in Metern mal sich selbst. Bei 175 cm und 70 kg sind das 22,9, also Normalgewicht.</p>
                 <ul>
                   <li><strong>Formel:</strong> BMI = Gewicht in kg ÷ (Größe in m × Größe in m).</li>
                   <li><strong>WHO-Tabelle:</strong> Unter 18,5 Untergewicht, 18,5 bis 24,9 Normalgewicht, 25 bis 29,9 Übergewicht, ab 30 Adipositas.</li>
                   <li><strong>Merke:</strong> Der BMI ist nur ein Richtwert, er sagt nichts über Muskeln, Fettverteilung oder Gesundheit im Einzelnen.</li>
                 </ul>
-            </div>
           </div>
-        </dialog>
-        <script>(function(){var b=document.querySelector('[data-overview-open]'),d=document.querySelector('.overview-dialog');if(!b||!d)return;b.addEventListener('click',function(){d.showModal()});var c=d.querySelector('[data-overview-close]');if(c)c.addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
+        </div>
       </section>
 
 

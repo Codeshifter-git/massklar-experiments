@@ -19,7 +19,7 @@
     <meta name="twitter:image" content="https://massklar-rechner.de/assets/og-image.png">
     <link rel="preload" href="../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../styles.min.css?v=34">
+    <link rel="stylesheet" href="../styles.min.css?v=35">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -184,34 +184,21 @@
           <div class="ad-box">Hier könnte deine Werbung stehen</div>
         </div>
       </section>
-      <section class="overview-section" aria-label="Überblick">
-        <button class="overview-btn" type="button" data-overview-open>
-          <span>
+      <section class="overview-section" id="ueberblick" aria-label="Überblick">
+        <div class="overview-card">
+          <div class="overview-card-head">
             <span class="overview-btn-title">Überblick</span>
             <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-          </span>
-          <span class="overview-chevron" aria-hidden="true">↗</span>
-        </button>
-        <dialog class="overview-dialog" aria-label="Überblick">
-          <div class="overview-dialog-inner">
-            <div class="overview-dialog-head">
-              <span>
-                <span class="overview-btn-title">Überblick</span>
-                <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-              </span>
-              <button class="overview-dialog-close" type="button" data-overview-close aria-label="Überblick schließen">×</button>
-            </div>
-            <div class="overview-dialog-body">
+          </div>
+          <div class="overview-card-body">
                 <p>Seit 1. Juli 2026 heißt die Leistung offiziell Grundsicherungsgeld, früher Bürgergeld, an der Höhe hat sich dadurch nichts geändert. Alleinstehend bekommst du 563 € Regelbedarf im Monat.</p>
                 <ul>
                   <li><strong>Regelsätze 2026:</strong> Alleinstehend 563 €, Partner 506 €, Kinder je nach Alter 357 bis 471 €.</li>
                   <li><strong>Merke:</strong> Die Sätze sind bis zum 30. Juni 2028 eingefroren, es gibt keine Erhöhung in dieser Zeit.</li>
                   <li><strong>Tipp:</strong> Dazu kommen die Kosten der Unterkunft, die das Jobcenter in angemessener Höhe übernimmt.</li>
                 </ul>
-            </div>
           </div>
-        </dialog>
-        <script>(function(){var b=document.querySelector('[data-overview-open]'),d=document.querySelector('.overview-dialog');if(!b||!d)return;b.addEventListener('click',function(){d.showModal()});var c=d.querySelector('[data-overview-close]');if(c)c.addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
+        </div>
       </section>
 
       <section class="quick-examples" id="beispiele" aria-label="Beispiele">

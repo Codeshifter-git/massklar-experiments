@@ -23,7 +23,7 @@
     </script>
     <link rel="preload" href="../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../styles.min.css?v=34">
+    <link rel="stylesheet" href="../styles.min.css?v=35">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -349,34 +349,21 @@
           <div class="ad-slot-box">Werbeplatz</div>
         </div>
       </section>
-      <section class="overview-section" aria-label="Überblick">
-        <button class="overview-btn" type="button" data-overview-open>
-          <span>
+      <section class="overview-section" id="ueberblick" aria-label="Überblick">
+        <div class="overview-card">
+          <div class="overview-card-head">
             <span class="overview-btn-title">Überblick</span>
             <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-          </span>
-          <span class="overview-chevron" aria-hidden="true">↗</span>
-        </button>
-        <dialog class="overview-dialog" aria-label="Überblick">
-          <div class="overview-dialog-inner">
-            <div class="overview-dialog-head">
-              <span>
-                <span class="overview-btn-title">Überblick</span>
-                <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-              </span>
-              <button class="overview-dialog-close" type="button" data-overview-close aria-label="Überblick schließen">×</button>
-            </div>
-            <div class="overview-dialog-body">
+          </div>
+          <div class="overview-card-body">
                 <p>Ein Zimmer mit 4,5 m Länge und 3,2 m Breite hat 14,4 m². Die Fläche rechnest du immer gleich: Länge mal Breite, und das Ergebnis ist die Quadratmeterzahl.</p>
                 <ul>
                   <li><strong>So geht es:</strong> Länge und Breite in Metern eingeben, der Rechner zeigt die Fläche in Quadratmetern.</li>
                   <li><strong>Merke:</strong> Bei der Wohnfläche nach der Wohnflächenverordnung zählen Balkone nur zu einem Viertel und Dachschrägen unter 1 m gar nicht.</li>
                   <li><strong>Tipp:</strong> Miss jeden Raum einzeln und addiere die Flächen, so vermeidest du Fehler bei verwinkelten Grundrissen.</li>
                 </ul>
-            </div>
           </div>
-        </dialog>
-        <script>(function(){var b=document.querySelector('[data-overview-open]'),d=document.querySelector('.overview-dialog');if(!b||!d)return;b.addEventListener('click',function(){d.showModal()});var c=d.querySelector('[data-overview-close]');if(c)c.addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
+        </div>
       </section>
 
 

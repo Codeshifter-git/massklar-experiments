@@ -19,7 +19,7 @@
     <meta name="twitter:image" content="https://massklar-rechner.de/assets/og-image.png">
     <link rel="preload" href="../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../styles.min.css?v=34">
+    <link rel="stylesheet" href="../styles.min.css?v=35">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -201,34 +201,21 @@
           <div class="ad-box">Hier könnte deine Werbung stehen</div>
         </div>
       </section>
-      <section class="overview-section" aria-label="Überblick">
-        <button class="overview-btn" type="button" data-overview-open>
-          <span>
+      <section class="overview-section" id="ueberblick" aria-label="Überblick">
+        <div class="overview-card">
+          <div class="overview-card-head">
             <span class="overview-btn-title">Überblick</span>
             <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-          </span>
-          <span class="overview-chevron" aria-hidden="true">↗</span>
-        </button>
-        <dialog class="overview-dialog" aria-label="Überblick">
-          <div class="overview-dialog-inner">
-            <div class="overview-dialog-head">
-              <span>
-                <span class="overview-btn-title">Überblick</span>
-                <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-              </span>
-              <button class="overview-dialog-close" type="button" data-overview-close aria-label="Überblick schließen">×</button>
-            </div>
-            <div class="overview-dialog-body">
+          </div>
+          <div class="overview-card-body">
                 <p>Verdient einer von euch deutlich mehr, bringt III/V meist mehr Netto im Monat, bei 4.000 und 2.000 € brutto sind es 112,81 € mehr als mit IV/IV. Bei ähnlichen Gehältern ist IV/IV besser.</p>
                 <ul>
                   <li><strong>Regel:</strong> Je größer der Gehaltsunterschied, desto mehr lohnt sich III/V, bei gleichen Gehältern gewinnt IV/IV.</li>
                   <li><strong>Merke:</strong> III/V bringt mehr Netto im Monat, aber oft eine Nachzahlung bei der Steuererklärung, IV/IV ist ausgeglichener.</li>
                   <li><strong>Tipp:</strong> Der Wechsel ist seit 2020 mehrmals im Jahr möglich, ein Antrag im Dezember wirkt aber erst ab Januar des Folgejahres.</li>
                 </ul>
-            </div>
           </div>
-        </dialog>
-        <script>(function(){var b=document.querySelector('[data-overview-open]'),d=document.querySelector('.overview-dialog');if(!b||!d)return;b.addEventListener('click',function(){d.showModal()});var c=d.querySelector('[data-overview-close]');if(c)c.addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
+        </div>
       </section>
 
       <section class="table-section" id="vergleich">

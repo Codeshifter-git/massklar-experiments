@@ -23,7 +23,7 @@
     </script>
     <link rel="preload" href="../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../styles.min.css?v=34">
+    <link rel="stylesheet" href="../styles.min.css?v=35">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -204,34 +204,21 @@
           <div class="ad-slot-box">Werbeplatz</div>
         </div>
       </section>
-      <section class="overview-section" aria-label="Überblick">
-        <button class="overview-btn" type="button" data-overview-open>
-          <span>
+      <section class="overview-section" id="ueberblick" aria-label="Überblick">
+        <div class="overview-card">
+          <div class="overview-card-head">
             <span class="overview-btn-title">Überblick</span>
             <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-          </span>
-          <span class="overview-chevron" aria-hidden="true">↗</span>
-        </button>
-        <dialog class="overview-dialog" aria-label="Überblick">
-          <div class="overview-dialog-inner">
-            <div class="overview-dialog-head">
-              <span>
-                <span class="overview-btn-title">Überblick</span>
-                <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-              </span>
-              <button class="overview-dialog-close" type="button" data-overview-close aria-label="Überblick schließen">×</button>
-            </div>
-            <div class="overview-dialog-body">
+          </div>
+          <div class="overview-card-body">
                 <p>Wecker 07:00, dann leg dich um 23:15 hin: 5 Zyklen à 90 Minuten plus 15 Minuten zum Einschlafen sind 7,5 Stunden Schlaf. Der Rechner rechnet deine Schlafenszeit aus der Weckzeit aus, oder andersherum.</p>
                 <ul>
                   <li><strong>Zyklen:</strong> Ein Schlafzyklus dauert etwa 90 Minuten, 5 Zyklen sind 7,5 Stunden, 6 Zyklen sind 9 Stunden.</li>
                   <li><strong>Merke:</strong> Wer am Ende eines Zyklus aufwacht, steht leichter auf als mitten im Tiefschlaf.</li>
                   <li><strong>Tipp:</strong> Rechne 15 Minuten zum Einschlafen dazu, sonst wachst du mitten im Zyklus auf.</li>
                 </ul>
-            </div>
           </div>
-        </dialog>
-        <script>(function(){var b=document.querySelector('[data-overview-open]'),d=document.querySelector('.overview-dialog');if(!b||!d)return;b.addEventListener('click',function(){d.showModal()});var c=d.querySelector('[data-overview-close]');if(c)c.addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
+        </div>
       </section>
 
 

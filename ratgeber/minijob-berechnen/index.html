@@ -66,7 +66,7 @@
       .status--plan { background: #fdf0d5; color: #7a4d00; }
       .status--open { background: #e8e6de; color: #4f5f56; }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=34">
+    <link rel="stylesheet" href="../../styles.min.css?v=35">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -240,33 +240,29 @@
           <div class="floating-note"><span class="note-icon">↗</span><span><strong>603 € brutto</strong><small>Verdienstgrenze 2026</small></span><span class="note-equals">=</span><span><strong>581,29 €</strong><small>netto im Monat</small></span></div>
           <span class="visual-orbit orbit-one"></span><span class="visual-orbit orbit-two"></span>
           <span class="hero-index">Ratgeber 14 / 14</span>
-          <button class="overview-btn overview-btn-hero" type="button" data-overview-open>
+          <a class="overview-btn overview-btn-hero" href="#ueberblick">
             <span>
               <span class="overview-btn-title">Überblick</span>
               <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
             </span>
-            <span class="overview-chevron" aria-hidden="true">↗</span>
-          </button>
-          <dialog class="overview-dialog" aria-label="Überblick">
-            <div class="overview-dialog-inner">
-              <div class="overview-dialog-head">
-                <span>
-                  <span class="overview-btn-title">Überblick</span>
-                  <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-                </span>
-                <button class="overview-dialog-close" type="button" data-overview-close aria-label="Überblick schließen">×</button>
-              </div>
-              <div class="overview-dialog-body">
+            <span class="overview-chevron" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </section>
+      <section class="overview-section" id="ueberblick" aria-label="Überblick">
+        <div class="overview-card">
+          <div class="overview-card-head">
+            <span class="overview-btn-title">Überblick</span>
+            <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
+          </div>
+          <div class="overview-card-body">
                   <p>Ein Minijob ist ein kleiner Job, bei dem du 2026 höchstens 603 € im Monat verdienst. Du selbst zahlst nur eins: 3,6 Prozent von deinem Lohn in die Rente, oder gar nichts, wenn du dich befreien lässt.</p>
                   <ul>
                     <li><strong>Grenze 2026:</strong> 603 € im Monat, ab 2027 sind es 633 €, weil der Mindestlohn auf 14,60 € steigt.</li>
                     <li><strong>Abgaben:</strong> Du zahlst 3,6 % in die Rente, der Arbeitgeber zahlt den Rest, Steuern fallen keine an.</li>
                     <li><strong>Merke:</strong> Über der Grenze wird es ein Midijob, dann steigen die Abgaben schrittweise an.</li>
                   </ul>
-              </div>
-            </div>
-          </dialog>
-          <script>(function(){var b=document.querySelector('[data-overview-open]'),d=document.querySelector('.overview-dialog');if(!b||!d)return;b.addEventListener('click',function(){d.showModal()});var c=d.querySelector('[data-overview-close]');if(c)c.addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
+          </div>
         </div>
       </section>
 
