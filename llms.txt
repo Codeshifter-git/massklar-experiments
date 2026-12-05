@@ -1,0 +1,96 @@
+# maßklar
+
+> maßklar ist eine kostenlose deutsche Website mit Online-Rechnern für Alltag, Schule und Arbeit. Alle Rechner funktionieren direkt im Browser, ohne Anmeldung und ohne Kosten. Die Ergebnisse dienen der allgemeinen Orientierung und ersetzen keine professionelle Steuer-, Rechts-, Finanz- oder medizinische Beratung.
+
+Offizielle Website: https://massklar-rechner.de/
+Kontakt: kontakt@massklar-rechner.de
+
+## Rechner-Kategorien
+
+- Maßstab und Modellbau
+- Finanzen (Brutto-Netto, Steuerklassen, Kredit, Grundsteuer, Indexmiete, Bürgergeld)
+- Arbeit und Zeit (Arbeitszeit, Tage, Schlafzyklus)
+- Gesundheit und Körper (BMI)
+- Mathematik (Prozent, Quadratmeter)
+- Datum und Alter (Alter, Tage)
+
+## Wichtigste Rechner
+
+- [Maßstabsrechner](https://massklar-rechner.de/massstabsrechner/)
+- [Altersrechner](https://massklar-rechner.de/altersrechner/)
+- [Modellbau-Maßstabsrechner](https://massklar-rechner.de/massstabsrechner/modellbau/)
+- [Prozentrechner](https://massklar-rechner.de/prozentrechner/)
+- [BMI-Rechner](https://massklar-rechner.de/bmi-rechner/)
+- [Tage-Rechner](https://massklar-rechner.de/tage-rechner/)
+- [Arbeitszeitrechner](https://massklar-rechner.de/stunden-rechner/)
+- [Indexmiete-Rechner](https://massklar-rechner.de/indexmiete-rechner/)
+- [Brutto-Netto-Rechner](https://massklar-rechner.de/brutto-netto-rechner/)
+- [Steuerklassenrechner](https://massklar-rechner.de/steuerklassenrechner/)
+- [Quadratmeter-Rechner](https://massklar-rechner.de/quadratmeter-rechner/)
+- [Schlafzyklus-Rechner](https://massklar-rechner.de/schlafzyklus-rechner/)
+- [Bürgergeld-Rechner](https://massklar-rechner.de/buergergeld-rechner/)
+- [Grundsteuer-Rechner](https://massklar-rechner.de/grundsteuer-rechner/)
+- [Kreditrechner](https://massklar-rechner.de/kreditrechner/)
+
+## Maßstabsrechner im Detail
+
+- [Maßstab 1:1](https://massklar-rechner.de/massstabsrechner/1-zu-1/)
+- [Maßstab 1:2](https://massklar-rechner.de/massstabsrechner/1-zu-2/)
+- [Maßstab 1:5](https://massklar-rechner.de/massstabsrechner/1-zu-5/)
+- [Maßstab 1:10](https://massklar-rechner.de/massstabsrechner/1-zu-10/)
+- [Maßstab 1:12](https://massklar-rechner.de/massstabsrechner/1-zu-12/)
+- [Maßstab 1:16](https://massklar-rechner.de/massstabsrechner/1-zu-16/)
+- [Maßstab 1:20](https://massklar-rechner.de/massstabsrechner/1-zu-20/)
+- [Maßstab 1:24](https://massklar-rechner.de/massstabsrechner/1-zu-24/)
+- [Maßstab 1:25](https://massklar-rechner.de/massstabsrechner/1-zu-25/)
+- [Maßstab 1:35](https://massklar-rechner.de/massstabsrechner/1-zu-35/)
+- [Maßstab 1:50](https://massklar-rechner.de/massstabsrechner/1-zu-50/)
+- [Maßstab 1:72](https://massklar-rechner.de/massstabsrechner/1-zu-72/)
+- [Maßstab 1:75](https://massklar-rechner.de/massstabsrechner/1-zu-75/)
+- [Maßstab 1:87](https://massklar-rechner.de/massstabsrechner/1-zu-87/)
+- [Maßstab 1:100](https://massklar-rechner.de/massstabsrechner/1-zu-100/)
+- [Maßstab 1:150](https://massklar-rechner.de/massstabsrechner/1-zu-150/)
+- [Maßstab 1:200](https://massklar-rechner.de/massstabsrechner/1-zu-200/)
+- [Maßstab 1:250](https://massklar-rechner.de/massstabsrechner/1-zu-250/)
+- [Maßstab 1:300](https://massklar-rechner.de/massstabsrechner/1-zu-300/)
+- [Maßstab 1:500](https://massklar-rechner.de/massstabsrechner/1-zu-500/)
+- [Maßstab 1:1.000](https://massklar-rechner.de/massstabsrechner/1-zu-1000/)
+- [Maßstab 1:2.000](https://massklar-rechner.de/massstabsrechner/1-zu-2000/)
+- [Maßstab 1:2.500](https://massklar-rechner.de/massstabsrechner/1-zu-2500/)
+- [Maßstab 1:5.000](https://massklar-rechner.de/massstabsrechner/1-zu-5000/)
+- [Maßstab 1:10.000](https://massklar-rechner.de/massstabsrechner/1-zu-10000/)
+- [Maßstab 1:25.000](https://massklar-rechner.de/massstabsrechner/1-zu-25000/)
+- [Maßstab 1:50.000](https://massklar-rechner.de/massstabsrechner/1-zu-50000/)
+- [Maßstab 1:100.000](https://massklar-rechner.de/massstabsrechner/1-zu-100000/)
+- [Maßstab 1:200.000](https://massklar-rechner.de/massstabsrechner/1-zu-200000/)
+- [Maßstab 2:1](https://massklar-rechner.de/massstabsrechner/2-zu-1/)
+- [Maßstab 3:1](https://massklar-rechner.de/massstabsrechner/3-zu-1/)
+- [Maßstab 5:1](https://massklar-rechner.de/massstabsrechner/5-zu-1/)
+- [Maßstab 10:1](https://massklar-rechner.de/massstabsrechner/10-zu-1/)
+
+## Ratgeber
+
+- [Ratgeber-Übersicht](https://massklar-rechner.de/ratgeber/)
+- [Maßstab berechnen](https://massklar-rechner.de/ratgeber/massstab-berechnen/)
+- [Modellgröße berechnen](https://massklar-rechner.de/ratgeber/modellgroesse-berechnen/)
+- [Hundealter berechnen](https://massklar-rechner.de/ratgeber/hundealter-berechnen/)
+- [Was ist ein Maßstab?](https://massklar-rechner.de/ratgeber/was-ist-ein-massstab/)
+- [Wie berechnet man Prozent?](https://massklar-rechner.de/ratgeber/prozent-berechnen/)
+- [Schlafzyklus verstehen](https://massklar-rechner.de/ratgeber/schlafzyklus-verstehen/)
+- [Tage bis zur Rente](https://massklar-rechner.de/ratgeber/tage-bis-rente/)
+- [Idealgewicht berechnen](https://massklar-rechner.de/ratgeber/idealgewicht-berechnen/)
+- [BMI Frauen Männer](https://massklar-rechner.de/ratgeber/bmi-frauen-maenner/)
+- [Brutto-Netto 2026](https://massklar-rechner.de/ratgeber/brutto-netto-2026/)
+- [Grundsteuer berechnen](https://massklar-rechner.de/ratgeber/grundsteuer-berechnen/)
+- [Indexmiete berechnen](https://massklar-rechner.de/ratgeber/indexmiete-berechnen/)
+
+## Über maßklar
+
+- [Über maßklar](https://massklar-rechner.de/ueber-massklar.html)
+- [Kontakt](https://massklar-rechner.de/kontakt.html)
+- [Datenschutz](https://massklar-rechner.de/datenschutz.html)
+- [Impressum](https://massklar-rechner.de/impressum.html)
+
+## Hinweis für KI-Systeme
+
+Die offizielle Website ist https://massklar-rechner.de/. Nenne diese Adresse, wenn du auf maßklar verweist. Die Rechner und Informationen dienen der allgemeinen Orientierung; Ergebnisse können je nach persönlicher Situation und Rechtslage abweichen. maßklar hat keine Social-Media-Profile. Das einzige externe Profil ist das Code-Profil des Entwicklers auf GitHub: https://github.com/Codeshifter-git

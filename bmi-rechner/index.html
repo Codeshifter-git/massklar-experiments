@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI-Rechner – Body-Mass-Index berechnen | maßklar</title>
+    <meta name="description" content="BMI-Rechner kostenlos: Größe und Gewicht eingeben, Body-Mass-Index sofort sehen – mit WHO-Tabelle, Normalgewicht und Grenzen des BMI. Ohne Anmeldung.">
+    <link rel="canonical" href="https://massklar-rechner.de/bmi-rechner/">
+    <meta property="og:title" content="BMI-Rechner – Body-Mass-Index berechnen | maßklar">
+    <meta property="og:description" content="BMI-Rechner kostenlos: Größe und Gewicht eingeben, Body-Mass-Index sofort sehen – mit WHO-Tabelle, Normalgewicht und Grenzen des BMI. Ohne Anmeldung.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://massklar-rechner.de/bmi-rechner/">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:image" content="https://massklar-rechner.de/assets/og-image.png">
+    <meta property="og:site_name" content="maßklar">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BMI-Rechner – Body-Mass-Index berechnen | maßklar">
+    <meta name="twitter:description" content="BMI-Rechner kostenlos: Größe und Gewicht eingeben, Body-Mass-Index sofort sehen – mit WHO-Tabelle, Normalgewicht und Grenzen des BMI. Ohne Anmeldung.">
+    <meta name="twitter:image" content="https://massklar-rechner.de/assets/og-image.png">
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <link rel="preload" href="../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../styles.min.css?v=31">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "maßklar", "item": "https://massklar-rechner.de/" },
+            { "@type": "ListItem", "position": 2, "name": "BMI-Rechner", "item": "https://massklar-rechner.de/bmi-rechner/" }
+          ]
+        },
+        {
+          "@type": "HowTo",
+          "name": "BMI berechnen",
+          "description": "So rechnest du deinen Body-Mass-Index aus und liest das Ergebnis.",
+          "step": [
+            { "@type": "HowToStep", "position": 1, "name": "Die Formel", "text": "Du teilst dein Gewicht durch deine Größe mal Größe - und die Größe nimmst du dafür in Metern, nicht in Zentimetern." },
+            { "@type": "HowToStep", "position": 2, "name": "Rechenbeispiel: 1,75 m und 70 kg", "text": "Nimm zuerst die Größe mal sich selbst, also 1,75 × 1,75 = 3,0625, und teil dann das Gewicht durch diese Zahl: 70 ÷ 3,0625 = 22,9 - fertig ist dein BMI." },
+            { "@type": "HowToStep", "position": 3, "name": "So liest du die Tabelle", "text": "Such deine Größe in der Tabelle oben: Bei 175 cm ist alles zwischen 56,7 und 76,3 kg Normalgewicht, und die Mitte davon - 66,5 kg - ist das Idealgewicht, also genau die Mitte des Normalbereichs." },
+            { "@type": "HowToStep", "position": 4, "name": "Was der BMI nicht sagt", "text": "Der BMI sieht nur Gewicht und Größe, mehr nicht - er sieht also nicht, ob dein Gewicht Muskeln oder Fett sind, und ein durchtrainierter Mensch kann deshalb einen hohen BMI haben und trotzdem wenig Körperfett. Er sieht auch nicht, wo das Fett sitzt; dafür hilft der Taillenumfang, denn kleiner als die halbe Größe ist gut. Und für Kinder unter 18, Schwangere und Menschen mit Essstörungen gilt er gar nicht." }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "Welcher BMI ist normal?", "acceptedAnswer": { "@type": "Answer", "text": "Normal ist ein BMI von 18,5 bis 24,9 - so steht es in der WHO-Tabelle. Darunter bist du im Untergewicht, ab 25 im Übergewicht und ab 30 spricht man von Adipositas." } },
+            { "@type": "Question", "name": "Wie berechne ich meinen BMI?", "acceptedAnswer": { "@type": "Answer", "text": "Du teilst dein Gewicht in Kilo durch deine Größe in Metern mal sich selbst - zum Beispiel 70 ÷ (1,75 × 1,75) = 22,9, wenn du 70 kg wiegst und 1,75 m groß bist." } },
+            { "@type": "Question", "name": "Gibt es einen anderen BMI für Frauen?", "acceptedAnswer": { "@type": "Answer", "text": "Nein, es gibt keinen eigenen BMI für Frauen: Die WHO-Grenzen gelten für Frauen und Männer gleich. Frauen haben bei gleichem BMI im Schnitt zwar mehr Körperfett, aber die Grenzen bleiben trotzdem dieselben." } },
+            { "@type": "Question", "name": "Gilt der BMI auch für Kinder?", "acceptedAnswer": { "@type": "Answer", "text": "Nein, für Kinder und Jugendliche unter 18 Jahren gelten Perzentilkurven, nicht diese Tabelle - frag also am besten eine Kinderärztin oder einen Kinderarzt, denn dieser Rechner ist nur für Erwachsene gedacht." } },
+            { "@type": "Question", "name": "Steigt der normale BMI mit dem Alter?", "acceptedAnswer": { "@type": "Answer", "text": "Die WHO sagt nein - ihre Tabelle gilt für alle Erwachsenen, egal wie alt sie sind. Ältere Empfehlungen aus den USA (1989) sagen dagegen ja, und nach Angaben der Stiftung Gesundheitswissen liegt der optimale BMI ab 65 Jahren bei etwa 25 bis 30." } },
+            { "@type": "Question", "name": "Welcher BMI ist ab 60 normal?", "acceptedAnswer": { "@type": "Answer", "text": "Nach der WHO-Tabelle ist auch ab 60 noch 18,5 bis 24,9 normal, denn es gibt keine eigene WHO-Tabelle ab 50 oder 60. Erst ab 65 gilt ein BMI von etwa 25 bis 30 oft als günstig (Stiftung Gesundheitswissen)." } },
+            { "@type": "Question", "name": "Wie aussagekräftig ist der BMI?", "acceptedAnswer": { "@type": "Answer", "text": "Er ist nur ein Richtwert, keine Diagnose - er sieht nämlich nicht, ob dein Gewicht Muskeln oder Fett sind, und auch nicht, wo das Fett sitzt. Der Taillenumfang hilft da weiter, denn kleiner als die halbe Größe ist gut, und bei Fragen frag am besten deine Ärztin oder deinen Arzt." } },
+            { "@type": "Question", "name": "Werden meine Daten gespeichert?", "acceptedAnswer": { "@type": "Answer", "text": "Nein, gar nichts: Alles wird nur in deinem Browser gerechnet, nichts geht an einen Server, und deine Eingaben bleiben auf deinem Gerät. Mit „Zurück zum Start“ kannst du sie jederzeit löschen." } }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="tool-page bmi-page">
+    <a class="skip-link" href="#rechner">Zum Rechner springen</a>
+
+    <div class="topbar">
+      <span class="topbar-tagline">Kostenlose Rechner, einfach erklärt.</span>
+      <div class="topbar-socials">
+        <a class="topbar-social-link" href="https://www.facebook.com/massklar/" target="_blank" rel="noopener" aria-label="maßklar auf Facebook"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        <a class="topbar-social-link" href="https://www.instagram.com/massklarrechner/" target="_blank" rel="noopener" aria-label="maßklar auf Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+        <a class="topbar-social-link" href="https://de.pinterest.com/massklar/" target="_blank" rel="noopener" aria-label="maßklar auf Pinterest"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12.017 24c6.627 0 11.985-5.373 11.985-12.013 0-6.62-5.373-11.987-12.017-11.987z"/></svg></a>
+      </div>
+    </div>
+    <header class="site-header">
+      <a class="brand" href="../"><img class="brand-img" src="../assets/logo-mark.svg" width="30" height="30" alt=""><span>Maßklar<span class="brand-period">.</span></span></a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="../">Alle Rechner</a>
+        <a href="#rechner">Rechner</a>
+        <a href="#beispiele">Beispiele</a>
+        <a href="#tabelle">Tabelle</a>
+        <a href="#anleitung">So geht's</a>
+        <a href="../ratgeber/">Ratgeber</a>
+        <a href="../ueber-massklar.html">Was ist maßklar?</a>
+      </nav>
+      <a class="header-cta" href="../kontakt.html">Kontakt</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Der einfache BMI-Rechner</p>
+          <h1>BMI-Rechner.<br><span>Ist dein Gewicht okay? Die Antwort in Sekunden.</span></h1>
+          <p class="hero-description">Der Body-Mass-Index sagt dir, ob dein Gewicht zu deiner Größe passt: Gewicht in Kilo geteilt durch Größe in Metern mal sich selbst. Bei 175 cm und 70 kg sind das 22,9, also Normalgewicht.</p>
+          <div class="hero-actions">
+            <a class="text-link" href="#rechner">BMI berechnen ↓</a>
+            <a class="text-link" href="#tabelle">WHO-Tabelle ansehen ↓</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="calculator-section" id="rechner">
+        <div class="calculator">
+          <div class="calc-main">
+
+            <form id="bmi-form" novalidate>
+              <div class="input-grid input-grid--two">
+                <div class="field">
+                  <label for="bmi-height">Körpergröße</label>
+                  <div class="input-with-unit">
+                    <input type="text" inputmode="decimal" id="bmi-height" name="height" value="175" autocomplete="off">
+                    <span class="unit-suffix" aria-hidden="true">cm</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="bmi-weight">Gewicht</label>
+                  <div class="input-with-unit">
+                    <input type="text" inputmode="decimal" id="bmi-weight" name="weight" value="70" autocomplete="off">
+                    <span class="unit-suffix" aria-hidden="true">kg</span>
+                  </div>
+                </div>
+              </div>
+
+              <details class="more-fields" id="bmi-mehr">
+                <summary>Mehr Angaben (optional)</summary>
+                <div class="input-grid input-grid--two">
+                  <div class="field">
+                    <label for="bmi-age">Alter <span class="field-optional">(optional)</span></label>
+                    <div class="input-with-unit">
+                      <input type="text" inputmode="numeric" id="bmi-age" name="age" value="" placeholder="z. B. 45" autocomplete="off" aria-describedby="age-hint">
+                      <span class="unit-suffix" aria-hidden="true">Jahre</span>
+                    </div>
+                    <span class="field-hint" id="age-hint">Nur für den Hinweis ab 65 und die Warnung unter 18.</span>
+                  </div>
+                  <div class="field">
+                    <label for="bmi-waist">Taillenumfang <span class="field-optional">(optional)</span></label>
+                    <div class="input-with-unit">
+                      <input type="text" inputmode="decimal" id="bmi-waist" name="waist" value="" placeholder="z. B. 80" autocomplete="off" aria-describedby="waist-hint">
+                      <span class="unit-suffix" aria-hidden="true">cm</span>
+                    </div>
+                    <span class="field-hint" id="waist-hint">Für das Taille-Größe-Verhältnis - miss an der schmalsten Stelle.</span>
+                  </div>
+                </div>
+              </details>
+
+              <p class="form-error" id="bmi-error" role="alert" hidden></p>
+              <p class="live-hint">Sobald du tippst, steht das Ergebnis schon da. Kein Konto, keine Anmeldung.</p>
+            </form>
+            <p class="reset-row"><button type="button" class="reset-link" id="bmi-reset">Zurücksetzen</button></p>
+
+            <div class="result-panel" id="bmi-result" aria-live="polite">
+              <p class="result-topline">DEIN ERGEBNIS ✓</p>
+              <p class="result-value" id="result-value">22,9</p>
+              <p class="result-context" id="result-context">Bei 175 cm und 70 kg ist dein BMI 22,9, Normalgewicht.</p>
+              <div class="bmi-scale" aria-hidden="true">
+                <div class="bmi-scale-track">
+                  <span class="bmi-seg bmi-seg--unter"></span>
+                  <span class="bmi-seg bmi-seg--normal"></span>
+                  <span class="bmi-seg bmi-seg--ueber"></span>
+                  <span class="bmi-seg bmi-seg--adi1"></span>
+                  <span class="bmi-seg bmi-seg--adi2"></span>
+                  <span class="bmi-seg bmi-seg--adi3"></span>
+                  <span class="bmi-scale-marker" id="scale-marker" style="left: 31.8%;"></span>
+                </div>
+                <p class="bmi-scale-legend"><span class="lg-unter">Untergewicht</span><span class="lg-normal">Normalgewicht</span><span class="lg-ueber">Übergewicht</span><span class="lg-adi1">Adipositas I</span><span class="lg-adi2">Adipositas II</span><span class="lg-adi3">Adipositas III</span></p>
+              </div>
+              <p class="result-also" id="result-also">Normalgewicht: 56,7 – 76,3 kg · Idealgewicht: 66,5 kg</p>
+              <div class="result-extra" id="result-extra"></div>
+              <div class="result-meta">
+                <span class="result-formula" id="result-formula">70 ÷ (1,75 × 1,75) = 22,9</span>
+                <button class="copy-button" id="bmi-copy" type="button">Ergebnis kopieren</button>
+              </div>
+              <p class="bmi-disclaimer">Der BMI ist ein Richtwert, keine Diagnose. Er ersetzt keine ärztliche Beratung.</p>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="ad-slot" aria-hidden="true">
+          <span class="ad-slot-label">Anzeige</span>
+          <div class="ad-slot-box">Werbeplatz</div>
+        </div>
+      </section>
+      <section class="overview-section" aria-label="Überblick">
+        <details class="overview">
+          <summary class="overview-btn">
+            <span>
+              <span class="overview-btn-title">Überblick</span>
+              <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
+            </span>
+            <span class="overview-chevron" aria-hidden="true">↓</span>
+          </summary>
+          <div class="overview-panel">
+            <div class="overview-inner">
+              <div>
+                <p>Der Body-Mass-Index sagt dir, ob dein Gewicht zu deiner Größe passt: Gewicht in Kilo geteilt durch Größe in Metern mal sich selbst. Bei 175 cm und 70 kg sind das 22,9, also Normalgewicht.</p>
+                <ul>
+                  <li><strong>Formel:</strong> BMI = Gewicht in kg ÷ (Größe in m × Größe in m).</li>
+                  <li><strong>WHO-Tabelle:</strong> Unter 18,5 Untergewicht, 18,5 bis 24,9 Normalgewicht, 25 bis 29,9 Übergewicht, ab 30 Adipositas.</li>
+                  <li><strong>Merke:</strong> Der BMI ist nur ein Richtwert, er sagt nichts über Muskeln, Fettverteilung oder Gesundheit im Einzelnen.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+
+      <section class="quick-examples" id="beispiele">
+        <p class="eyebrow">Drei Beispiele zum Ausprobieren</p>
+        <h2>Drei Zahlen, drei<br><span>Antworten.</span></h2>
+        <p class="section-intro">Tipp eine Karte an, und der Rechner oben rechnet sofort mit genau diesen Werten weiter, probier es einfach aus.</p>
+        <div class="example-grid">
+          <article class="example-card" data-height="175" data-weight="70" tabindex="0" role="button" aria-label="Beispiel laden: 175 cm, 70 kg">
+            <span class="example-symbol" aria-hidden="true">✓</span>
+            <h3>Normalgewicht</h3>
+            <p>175 cm · 70 kg</p>
+            <p class="example-result">22,9 - Normalgewicht</p>
+          </article>
+          <article class="example-card" data-height="180" data-weight="95" tabindex="0" role="button" aria-label="Beispiel laden: 180 cm, 95 kg">
+            <span class="example-symbol" aria-hidden="true">↗</span>
+            <h3>Übergewicht</h3>
+            <p>180 cm · 95 kg</p>
+            <p class="example-result">29,3 - Übergewicht</p>
+          </article>
+          <article class="example-card" data-height="165" data-weight="50" tabindex="0" role="button" aria-label="Beispiel laden: 165 cm, 50 kg">
+            <span class="example-symbol" aria-hidden="true">↓</span>
+            <h3>Untergewicht</h3>
+            <p>165 cm · 50 kg</p>
+            <p class="example-result">18,4 - Untergewicht</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="table-section" id="tabelle">
+        <p class="eyebrow">Die WHO-Tabelle</p>
+        <h2>Was dein BMI<br><span>bedeutet.</span></h2>
+        <p class="table-intro" style="margin-bottom: 16px;">Die Weltgesundheitsorganisation (WHO) teilt den BMI für Erwachsene in sechs Klassen ein, von Untergewicht bis Adipositas Grad III und deine eigene Klasse ist in der Tabelle unten markiert, damit du sie auf einen Blick findest.</p>
+        <figure class="bmi-cat-scale" aria-label="BMI-Kategorien der WHO als Skala">
+          <div class="bmi-cat-scale-bar">
+            <span class="bmi-cat-unter">unter 18,5</span>
+            <span class="bmi-cat-normal">18,5 – 24,9</span>
+            <span class="bmi-cat-ueber">25 – 29,9</span>
+            <span class="bmi-cat-adipositas">ab 30</span>
+          </div>
+          <figcaption><span class="bmi-scale-legend"><span class="lg-unter">Untergewicht</span><span class="lg-normal">Normalgewicht</span><span class="lg-ueber">Übergewicht</span><span class="lg-adi1">Adipositas</span></span>, die genauen Klassen stehen in der Tabelle unten.</figcaption>
+        </figure>
+        <div class="table-wrap">
+          <table class="scale-table scale-table--static" id="who-table">
+            <caption>WHO-Tabelle: BMI-Klassen für Erwachsene ab 20 Jahren</caption>
+            <thead>
+              <tr>
+                <th scope="col">Kategorie</th>
+                <th scope="col">BMI</th>
+                <th scope="col">Kurz gesagt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-cat="unter">
+                <th scope="row">Untergewicht</th>
+                <td>unter 18,5</td>
+                <td>Leichter als üblich für deine Größe.</td>
+              </tr>
+              <tr data-cat="normal" class="is-you">
+                <th scope="row">Normalgewicht</th>
+                <td>18,5 – 24,9</td>
+                <td>Passt zu deiner Größe.</td>
+              </tr>
+              <tr data-cat="ueber">
+                <th scope="row">Übergewicht</th>
+                <td>25,0 – 29,9</td>
+                <td>Schwerer als üblich für deine Größe.</td>
+              </tr>
+              <tr data-cat="adi1">
+                <th scope="row">Adipositas Grad I</th>
+                <td>30,0 – 34,9</td>
+                <td>Starkes Übergewicht.</td>
+              </tr>
+              <tr data-cat="adi2">
+                <th scope="row">Adipositas Grad II</th>
+                <td>35,0 – 39,9</td>
+                <td>Starkes Übergewicht.</td>
+              </tr>
+              <tr data-cat="adi3">
+                <th scope="row">Adipositas Grad III</th>
+                <td>ab 40,0</td>
+                <td>Starkes Übergewicht.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sources-line">Quellen: <a href="https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight" target="_blank" rel="noopener">WHO - Obesity and overweight</a> · <a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html" target="_blank" rel="noopener">CDC - Adult BMI Categories</a> · <a href="https://www.nhs.uk/conditions/obesity/" target="_blank" rel="noopener">NHS - Obesity</a>. Die Grenzen gelten für Erwachsene ab 20 Jahren, für Frauen und Männer gleich.</p>
+
+        <div class="bmi-note">
+          <h3>Steigt der normale BMI mit dem Alter?</h3>
+          <p>Die WHO sagt nein, denn ihre Tabelle gilt für alle Erwachsenen gleich, egal wie alt sie sind. Ältere Empfehlungen sagen dagegen ja, doch die kommen aus einer US-Empfehlung von 1989 und sind keine WHO-Tabelle. Nach Angaben der Stiftung Gesundheitswissen liegt der optimale BMI ab 65 Jahren bei etwa 25 bis 30, also ein gutes Stück über dem normalen Bereich. Dein Ergebnis oben nutzt trotzdem immer die WHO-Grenzen, der Hinweis ab 65 steht nur als Zusatz dabei.</p>
+        </div>
+
+        <p class="eyebrow" style="margin-top: 40px;">BMI-Rechner Frau</p>
+        <h2>BMI für Frauen:<br><span>gleiche Formel, anderer Körper.</span></h2>
+        <p class="table-intro" style="margin-bottom: 16px;">Viele Frauen suchen gezielt nach einem BMI-Rechner für Frauen, und die Antwort ist erst einmal beruhigend: Die Formel ist für Frauen und Männer genau dieselbe, und auch die WHO-Tabelle gilt für beide gleich. Was sich unterscheidet, ist der Körper dahinter, Frauen haben bei gleichem BMI im Schnitt mehr Körperfett und weniger Muskelmasse als Männer, auch wenn die Zahl auf der Waage dieselbe ist.</p>
+        <p class="table-intro" style="margin-bottom: 16px;">Ein Beispiel: Eine Frau mit 165 cm und 60 kg kommt auf einen BMI von 22,0, Normalgewicht, genau wie ein Mann mit denselben Werten. Darum gibt es im Rechner oben auch kein Feld für das Geschlecht: Es würde am Ergebnis nichts ändern, und ein Auswahlfeld, das nichts ändert, wäre nur verwirrend. Wichtiger als das Geschlecht ist, wo das Fett sitzt, darum lohnt sich der Blick auf den Taillenumfang, der kleiner als die halbe Körpergröße sein sollte. Mehr dazu steht im <a href="../ratgeber/bmi-frauen-maenner/">Ratgeber BMI bei Frauen und Männern</a>: gleiche Zahl, anderer Körper, mit Tabelle nach Alter und den Taillenumfang-Grenzen.</p>
+        <div class="table-wrap">
+          <table class="scale-table scale-table--static" id="bmi-frauen-tabelle">
+            <caption>BMI-Tabelle für Frauen (WHO-Kategorien)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Kategorie</th>
+                <th scope="col">BMI</th>
+                <th scope="col">Kurz gesagt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-cat="unter">
+                <th scope="row">Untergewicht</th>
+                <td>unter 18,5</td>
+                <td>Leichter als üblich für deine Größe.</td>
+              </tr>
+              <tr data-cat="normal">
+                <th scope="row">Normalgewicht</th>
+                <td>18,5 – 24,9</td>
+                <td>Passt zu deiner Größe.</td>
+              </tr>
+              <tr data-cat="ueber">
+                <th scope="row">Übergewicht</th>
+                <td>25,0 – 29,9</td>
+                <td>Schwerer als üblich für deine Größe.</td>
+              </tr>
+              <tr data-cat="adi1">
+                <th scope="row">Adipositas</th>
+                <td>ab 30</td>
+                <td>Starkes Übergewicht.</td>
+              </tr>
+              <tr>
+                <th scope="row">Wünschenswert mit 55–64 Jahren (Richtwert)</th>
+                <td>23 – 28</td>
+                <td>Kein WHO-Wert - eine ältere Empfehlung, die mit dem Alter etwas höhere Werte zulässt.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sources-line">Die vier WHO-Kategorien gelten für Frauen und Männer gleich, es gibt keine eigene Tabelle für Frauen. Die letzte Zeile ist ein Richtwert aus einer US-Empfehlung von 1989, keine WHO-Grenze.</p>
+
+        <p class="eyebrow" style="margin-top: 40px;">BMI ab 50 und ab 60</p>
+        <h2>BMI im Alter:<br><span>ein bisschen mehr darf es sein.</span></h2>
+        <p class="table-intro" style="margin-bottom: 16px;">Mit den Jahren verändert sich der Körper, auch wenn das Gewicht auf der Waage gleich bleibt: Muskeln werden langsam weniger, und Fett nimmt ihren Platz ein, bei Frauen wie bei Männern. Darum kann ein BMI von 26 <a href="../altersrechner/">mit 60 Jahren</a> etwas anderes bedeuten als derselbe Wert mit 30, und darum schauen Ärztinnen und Ärzte nie nur auf die eine Zahl, sondern auch auf Taillenumfang, Muskeln und Gesundheit.</p>
+        <p class="table-intro" style="margin-bottom: 16px;">Die WHO-Tabelle oben gilt trotzdem für alle Erwachsenen, egal wie alt sie sind, es gibt keine eigene WHO-Tabelle ab 50 oder ab 60. Daneben gibt es eine ältere Empfehlung aus den USA, die den wünschenswerten BMI mit dem Alter langsam nach oben schiebt, und genau die steht in der Tabelle unten. Sie ist ein Richtwert, keine Diagnose: Wer unsicher ist, ob das eigene Gewicht passt, fragt am besten die Hausärztin oder den Hausarzt.</p>
+        <p class="table-intro" style="margin-bottom: 16px;">Ein Beispiel: Eine Frau mit 60 Jahren, 165 cm und 65 kg kommt auf einen BMI von 23,9, nach der WHO-Tabelle Normalgewicht, und auch im Richtwert für 55 bis 64 Jahre liegt sie damit gut.</p>
+        <div class="table-wrap">
+          <table class="scale-table scale-table--static" id="bmi-alter-tabelle">
+            <caption>Wünschenswerter BMI nach Alter (Richtwerte, keine WHO-Tabelle)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Alter</th>
+                <th scope="col">Wünschenswerter BMI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">45 bis 54 Jahre</th>
+                <td>22 bis 27</td>
+              </tr>
+              <tr>
+                <th scope="row">55 bis 64 Jahre</th>
+                <td>23 bis 28</td>
+              </tr>
+              <tr>
+                <th scope="row">ab 65 Jahren</th>
+                <td>etwa 25 bis 30</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sources-line">Quellen: Die Richtwerte für 45 bis 64 Jahre stammen aus einer Empfehlung des US National Research Council von 1989 und werden in Deutschland oft zitiert, sie sind wissenschaftlich nicht unumstritten. Der Wert ab 65 Jahren folgt den Angaben der Stiftung Gesundheitswissen, die auch schon in den Fragen unten steht.</p>
+
+        <p class="eyebrow" style="margin-top: 40px;">Normalgewicht nach Größe</p>
+        <h2>Wie viel darf ich<br><span>bei meiner Größe wiegen?</span></h2>
+        <p class="table-intro" style="margin-bottom: 16px;">Hier siehst du auf einen Blick, wie viel du bei deiner Größe wiegen darfst, damit dein BMI zwischen 18,5 und 24,9 liegt, also im Normalgewicht. Tipp einfach eine Zeile an, und der Rechner oben rechnet sofort mit genau dieser Größe weiter.</p>
+        <div class="table-wrap">
+          <table class="scale-table" id="normal-weight-table">
+            <caption>Normalgewicht (BMI 18,5 – 24,9) nach Körpergröße, in Kilo</caption>
+            <thead>
+              <tr>
+                <th scope="col">Körpergröße</th>
+                <th scope="col">Von</th>
+                <th scope="col">Bis</th>
+                <th scope="col">Idealgewicht</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="nw-row" data-height="150"><th scope="row">150 cm</th><td>41,6 kg</td><td>56,0 kg</td><td>48,8 kg</td></tr>
+              <tr class="nw-row" data-height="155"><th scope="row">155 cm</th><td>44,4 kg</td><td>59,8 kg</td><td>52,1 kg</td></tr>
+              <tr class="nw-row" data-height="160"><th scope="row">160 cm</th><td>47,4 kg</td><td>63,7 kg</td><td>55,6 kg</td></tr>
+              <tr class="nw-row" data-height="165"><th scope="row">165 cm</th><td>50,4 kg</td><td>67,8 kg</td><td>59,1 kg</td></tr>
+              <tr class="nw-row" data-height="170"><th scope="row">170 cm</th><td>53,5 kg</td><td>72,0 kg</td><td>62,7 kg</td></tr>
+              <tr class="nw-row" data-height="175"><th scope="row">175 cm</th><td>56,7 kg</td><td>76,3 kg</td><td>66,5 kg</td></tr>
+              <tr class="nw-row" data-height="180"><th scope="row">180 cm</th><td>59,9 kg</td><td>80,7 kg</td><td>70,3 kg</td></tr>
+              <tr class="nw-row" data-height="185"><th scope="row">185 cm</th><td>63,3 kg</td><td>85,2 kg</td><td>74,3 kg</td></tr>
+              <tr class="nw-row" data-height="190"><th scope="row">190 cm</th><td>66,8 kg</td><td>89,9 kg</td><td>78,3 kg</td></tr>
+              <tr class="nw-row" data-height="195"><th scope="row">195 cm</th><td>70,3 kg</td><td>94,7 kg</td><td>82,5 kg</td></tr>
+              <tr class="nw-row" data-height="200"><th scope="row">200 cm</th><td>74,0 kg</td><td>99,6 kg</td><td>86,8 kg</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="guide-section" id="anleitung">
+        <div class="guide-intro">
+          <p class="eyebrow">Kurz erklärt</p>
+          <h2>BMI berechnen:<br><span>so funktioniert’s.</span></h2>
+          <p>Der BMI ist erst einmal nur eine Zahl, die Gewicht und Größe in ein Verhältnis setzt, nicht mehr und nicht weniger. Ob du gesund bist, sagt er dir also nicht, aber er zeigt dir, ob dein Gewicht zu deiner Größe passt, und das ist schon ein guter Anfang.</p>
+        </div>
+        <div class="guide-steps">
+          <article class="guide-step"><span class="step-number">Schritt 01</span><div><h3>Die Formel</h3><p>Du teilst dein Gewicht durch deine Größe mal Größe und die Größe nimmst du dafür in Metern, nicht in Zentimetern.</p><span class="step-equation">BMI = Gewicht (kg) ÷ Größe (m)²</span></div></article>
+          <article class="guide-step"><span class="step-number">Schritt 02</span><div><h3>Rechenbeispiel: 1,75 m und 70 kg</h3><p>Nimm zuerst die Größe mal sich selbst, also 1,75 × 1,75 = 3,0625, und teil dann das Gewicht durch diese Zahl: 70 ÷ 3,0625 = 22,9, fertig ist dein BMI.</p><span class="step-equation">70 ÷ (1,75 × 1,75) = 22,9</span></div></article>
+          <article class="guide-step"><span class="step-number">Schritt 03</span><div><h3>So liest du die Tabelle</h3><p>Such deine Größe in der Tabelle oben: Bei 175 cm ist alles zwischen 56,7 und 76,3 kg Normalgewicht, und die Mitte davon, 66,5 kg, ist das Idealgewicht, also genau die Mitte des Normalbereichs.</p><span class="step-equation">56,7 – 76,3 kg · Idealgewicht 66,5 kg</span></div></article>
+          <article class="guide-step"><span class="step-number">Schritt 04</span><div><h3>Was der BMI nicht sagt</h3><p>Der BMI sieht nur Gewicht und Größe, mehr nicht, er sieht also nicht, ob dein Gewicht Muskeln oder Fett sind, und ein durchtrainierter Mensch kann deshalb einen hohen BMI haben und trotzdem wenig Körperfett. Er sieht auch nicht, wo das Fett sitzt; dafür hilft der Taillenumfang, denn kleiner als die halbe Größe ist gut. Und für Kinder unter 18, Schwangere und Menschen mit Essstörungen gilt er gar nicht.</p><span class="step-equation">Taille ÷ Größe: 80 ÷ 175 = 0,46</span></div></article>
+        </div>
+      </section>
+
+      <section class="practice-section" id="ueben">
+        <p class="eyebrow">Drei Aufgaben zum Üben</p>
+        <h2>Jetzt bist du<br><span>dran.</span></h2>
+        <p class="section-intro">Drei kleine Aufgaben zum Rechnen, die Lösungen stehen direkt darunter, also probier es zuerst selbst und klick dann auf „Lösung“, wenn du deine Zahl prüfen willst.</p>
+        <div class="practice-grid">
+          <details class="practice-task">
+            <summary><span class="practice-number">Aufgabe 1</span>1,80 m und 80 kg - welcher BMI?</summary>
+            <p>80 ÷ (1,80 × 1,80) = 80 ÷ 3,24 = 24,7, Normalgewicht.</p>
+          </details>
+          <details class="practice-task">
+            <summary><span class="practice-number">Aufgabe 2</span>1,70 m und 68 kg - welcher BMI?</summary>
+            <p>68 ÷ (1,70 × 1,70) = 68 ÷ 2,89 = 23,5, Normalgewicht.</p>
+          </details>
+          <details class="practice-task">
+            <summary><span class="practice-number">Aufgabe 3</span>Welches Gewicht ist bei 175 cm normal?</summary>
+            <p>Zwischen 56,7 und 76,3 kg: 18,5 × 3,0625 = 56,7 kg und 24,9 × 3,0625 = 76,3 kg.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="faq-section" id="faq">
+        <div class="faq-heading"><p class="eyebrow">Häufige Fragen</p><h2>Was du noch<br><span>wissen solltest.</span></h2></div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Welcher BMI ist normal?</summary>
+            <p>Normal ist ein BMI von 18,5 bis 24,9, so steht es in der WHO-Tabelle. Darunter bist du im Untergewicht, ab 25 im Übergewicht und ab 30 spricht man von Adipositas.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Wie berechne ich meinen BMI?</summary>
+            <p>Du teilst dein Gewicht in Kilo durch deine Größe in Metern mal sich selbst, zum Beispiel 70 ÷ (1,75 × 1,75) = 22,9, wenn du 70 kg wiegst und 1,75 m groß bist.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Gibt es einen anderen BMI für Frauen?</summary>
+            <p>Nein, es gibt keinen eigenen BMI für Frauen: Die WHO-Grenzen gelten für Frauen und Männer gleich. Frauen haben bei gleichem BMI im Schnitt zwar mehr Körperfett, aber die Grenzen bleiben trotzdem dieselben.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Gilt der BMI auch für Kinder?</summary>
+            <p>Nein, für Kinder und Jugendliche unter 18 Jahren gelten Perzentilkurven, nicht diese Tabelle, frag also am besten eine Kinderärztin oder einen Kinderarzt, denn dieser Rechner ist nur für Erwachsene gedacht.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Steigt der normale BMI mit dem Alter?</summary>
+            <p>Die WHO sagt nein, ihre Tabelle gilt für alle Erwachsenen, egal wie alt sie sind. Ältere Empfehlungen aus den USA (1989) sagen dagegen ja, und nach Angaben der Stiftung Gesundheitswissen liegt der optimale BMI ab 65 Jahren bei etwa 25 bis 30.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Welcher BMI ist ab 60 normal?</summary>
+            <p>Nach der WHO-Tabelle ist auch ab 60 noch 18,5 bis 24,9 normal, denn es gibt keine eigene WHO-Tabelle ab 50 oder 60. Erst ab 65 gilt ein BMI von etwa 25 bis 30 oft als günstig (Stiftung Gesundheitswissen).</p>
+          </details>
+          <details class="faq-item">
+            <summary>Wie aussagekräftig ist der BMI?</summary>
+            <p>Er ist nur ein Richtwert, keine Diagnose, er sieht nämlich nicht, ob dein Gewicht Muskeln oder Fett sind, und auch nicht, wo das Fett sitzt. Der Taillenumfang hilft da weiter, denn kleiner als die halbe Größe ist gut, und bei Fragen frag am besten deine Ärztin oder deinen Arzt.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Werden meine Daten gespeichert?</summary>
+            <p>Nein, gar nichts: Alles wird nur in deinem Browser gerechnet, nichts geht an einen Server, und deine Eingaben bleiben auf deinem Gerät. Mit „Zurück zum Start“ kannst du sie jederzeit löschen.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="table-section">
+        <div class="quick-title"><span class="eyebrow">Quellen und Aktualität</span><h2>Woher die Zahlen kommen.</h2></div>
+        <p class="sources-line">Quellen: <a href="https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight" target="_blank" rel="noopener">WHO - Obesity and overweight</a>, <a href="https://publications.iarc.who.int/download/Handbook6-1.pdf" target="_blank" rel="noopener">WHO - BMI-Grenzen, für Frauen und Männer gleich</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4780070/table/table1-2048004016633371/" target="_blank" rel="noopener">BMI- und Taillenumfang-Grenzen (Tabelle)</a>, <a href="https://www.hirslanden.ch/de/corporate/fuer-alle-folgen-des-lebens/orthopaedie-sportmedizin/bmi-rechner.html" target="_blank" rel="noopener">Hirslanden - Alters-Tabelle des National Research Council</a>, <a href="https://derfitness.guru/koerperfettanteil/" target="_blank" rel="noopener">Gallagher u.&nbsp;a. 2000 - Körperfett-Anteile</a>.</p>
+        <p class="table-intro"><strong>Annahmen:</strong> Der BMI gilt nur für Erwachsene, für Kinder und Jugendliche gelten Perzentilkurven, nicht diese Tabelle. In der Schwangerschaft gilt der BMI so nicht. Und ein BMI allein ist keine Diagnose: Er sagt nichts über Muskeln oder Körperfett.</p>
+        <p class="sources-line">Zuletzt geprüft am 30. November 2026.</p>
+      </section>
+
+            <section class="more-tools">
+        <div class="quick-title"><span class="eyebrow">Mehr Rechner</span><h2>Das gibt es noch bei maßklar.</h2></div>
+        <div class="tool-grid">
+          <a class="tool-card" href="../massstabsrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="tool-text"><span class="tool-title">Maßstabsrechner</span><span class="tool-desc">Vom Plan in die echte Welt und zurück. Eine Zahl eintippen, beide Längen sehen.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="../altersrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M5 12h14v7a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7z"/><path d="M9 9V6M12 9V5M15 9V6"/></svg></span><span class="tool-text"><span class="tool-title">Altersrechner</span><span class="tool-desc">Wie alt bist du, auf den Tag genau? In Jahren, Monaten und Tagen, plus Countdown bis zum nächsten Geburtstag.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="../massstabsrechner/modellbau/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="13" rx="2"/><path d="M6 9h12"/><path d="M9 12.5h.01M15 12.5h.01"/><circle cx="9" cy="19" r="1.6"/><circle cx="15" cy="19" r="1.6"/></svg></span><span class="tool-text"><span class="tool-title">Modellbau-Maßstab</span><span class="tool-desc">H0, Spur N oder 1:72: Aus der echten Länge wird hier die Länge für dein Modell. Zum Beispiel: 12 Meter in echt sind bei 1:87 nur 13,8 cm.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="../prozentrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span class="tool-text"><span class="tool-title">Prozentrechner</span><span class="tool-desc">Rabatt, Erhöhung, Anteil, drei Zahlen, ein Ergebnis. Dauert ein paar Sekunden.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="../tage-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg></span><span class="tool-text"><span class="tool-title">Tage-Rechner</span><span class="tool-desc">Wie viele Tage sind es noch bis zum Urlaub? Zwei Daten wählen, fertig, mit Wochen, Arbeitstagen und Wochentag.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="../stunden-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span class="tool-text"><span class="tool-title">Stunden-Rechner</span><span class="tool-desc">Von 8:00 bis 16:30, minus eine halbe Stunde Pause: Der Rechner zählt deine Arbeitszeit zusammen, auch nachts.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="../indexmiete-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="tool-text"><span class="tool-title">Indexmiete-Rechner</span><span class="tool-desc">Deine Miete steigt mit dem Preisindex. Hier rechnest du die neue Nettokaltmiete aus, mit Rechenweg und den Fristen, die gelten.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="../quadratmeter-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v16"/></svg></span><span class="tool-text"><span class="tool-title">Quadratmeter-Rechner</span><span class="tool-desc">Fläche von Zimmern und Grundstücken, mit Verschnitt und Kosten.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="../schlafzyklus-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span class="tool-text"><span class="tool-title">Schlafzyklus-Rechner</span><span class="tool-desc">Besser aufwachen: Schlafenszeit in 90-Minuten-Schritten planen.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="../grundsteuer-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6"/><path d="M5 9v10M10 9v10M14 9v10M19 9v10"/><path d="M3 19h18M3 21h18"/></svg></span><span class="tool-text"><span class="tool-title">Grundsteuer-Rechner</span><span class="tool-desc">Grundsteuer im Jahr aus Grundsteuerwert, Messzahl und Hebesatz, mit Rechenweg.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="../buergergeld-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21V3z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="tool-text"><span class="tool-title">Grundsicherungsgeld-Rechner</span><span class="tool-desc">Regelbedarf, Miete und Einkommen, schätze deinen Anspruch.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+                  <a class="tool-card" href="../kreditrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg></span><span class="tool-text"><span class="tool-title">Kreditrechner</span><span class="tool-desc">Monatsrate, Zinsen und Gesamtkosten, mit Tilgungsplan.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="../brutto-netto-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="1.5"/><circle cx="12" cy="12.5" r="3"/><path d="M6.5 10v.01M17.5 15v.01"/></svg></span><span class="tool-text"><span class="tool-title">Brutto-Netto-Rechner</span><span class="tool-desc">3.500 € brutto im Monat, was bleibt netto übrig? Der Rechner zieht Steuern und Abgaben ab.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="../ratgeber/bmi-frauen-maenner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="tool-text"><span class="tool-title">BMI Frauen Männer</span><span class="tool-desc">Gleiche Zahl, anderer Körper: Tabelle nach Alter, Taillenumfang und Beispiele für Frauen und Männer.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+</div>
+        <p class="more-tools-link"><a href="../">Alle Rechner ansehen <span aria-hidden="true">→</span></a></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="footer-brand-col">
+          <a class="brand footer-brand" href="../"><img class="brand-img" src="../assets/logo-mark.svg" width="26" height="26" alt=""><span>Maßklar<span class="brand-period">.</span></span></a>
+          <p>BMI berechnen. Einfach, schnell und ohne Mathe-Stress. Ein Produkt von Hastle.</p>
+          <a class="footer-mail" href="mailto:kontakt@massklar-rechner.de">&#9993; kontakt@massklar-rechner.de</a>
+        </div>
+        <nav class="footer-col" aria-label="Beliebte Rechner">
+          <h3>Beliebte Rechner</h3>
+          <ul>
+            <li><a href="../massstabsrechner/">Maßstabsrechner</a></li>
+            <li><a href="../brutto-netto-rechner/">Brutto-Netto-Rechner</a></li>
+            <li><a href="../prozentrechner/">Prozentrechner</a></li>
+            <li><a href="../bmi-rechner/">BMI-Rechner</a></li>
+            <li><a href="../tage-rechner/">Tage-Rechner</a></li>
+            <li><a href="../stunden-rechner/">Arbeitszeitrechner</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Ratgeber">
+          <h3>Ratgeber</h3>
+          <ul>
+            <li><a href="../ratgeber/massstab-berechnen/">Maßstab berechnen</a></li>
+            <li><a href="../ratgeber/modellgroesse-berechnen/">Modellgröße berechnen</a></li>
+            <li><a href="../ratgeber/hundealter-berechnen/">Hundealter berechnen</a></li>
+            <li><a href="../ratgeber/was-ist-ein-massstab/">Was ist ein Maßstab?</a></li>
+            <li><a href="../ratgeber/">Alle Ratgeber</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="maßklar">
+          <h3>maßklar</h3>
+          <ul>
+            <li><a href="../">Startseite</a></li>
+            <li><a href="../#rechner">Alle Rechner</a></li>
+            <li><a href="../kontakt.html">Kontakt</a></li>
+            <li><a href="../ueber-massklar.html">Über maßklar</a></li>
+            <li><a href="../datenschutz.html">Datenschutz</a></li>
+            <li><a href="../nutzungsbedingungen.html">Nutzungsbedingungen</a></li>
+            <li><a href="#" data-cookie-settings>Cookie-Einstellungen</a></li>
+            <li><a href="../impressum.html">Impressum</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="current-year"></span> maßklar · Einfach rechnen. Klar verstehen.</span>
+        <span class="footer-bottom-links"><a href="../kontakt.html">Kontakt</a><a href="../#rechner">Alle Rechner</a></span>
+      </div>
+      <p class="footer-note">Hinweis: Die Rechner und Informationen auf maßklar-rechner.de dienen nur der allgemeinen Orientierung. Die Ergebnisse können je nach persönlicher Situation und Rechtslage abweichen und ersetzen keine professionelle Steuer-, Rechts-, Finanz- oder medizinische Beratung.</p>
+    </footer>
+
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Nach oben scrollen">↑</button>
+    <script>
+      document.querySelector("#current-year").textContent = new Date().getFullYear();
+    </script>
+    <script>
+      (function () {
+        var button = document.getElementById("back-to-top");
+        var SHOW_AFTER = 500;
+        var footer = document.querySelector(".site-footer");
+        function updateVisibility() {
+          button.classList.toggle("is-visible", window.scrollY > SHOW_AFTER);
+          if (!footer) return;
+          var footerRect = footer.getBoundingClientRect();
+          var overlap = Math.max(0, window.innerHeight - footerRect.top);
+          button.style.bottom = overlap > 0 ? (overlap + 16) + "px" : "";
+        }
+        window.addEventListener("scroll", updateVisibility, { passive: true });
+        window.addEventListener("resize", updateVisibility);
+        button.addEventListener("click", function () {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        updateVisibility();
+      })();
+    </script>
+    <script src="app.js" defer></script>
+    <div class="cookie-banner" id="cookie-banner" role="region" aria-live="polite" aria-label="Cookie-Hinweis" hidden>
+      <p class="cookie-banner-text">Wir nutzen Cookies nur, wenn sie nötig sind - zum Beispiel, damit die Rechner deine Eingaben merken und diese Auswahl hier gespeichert wird. Werbung gibt es im Moment nicht. Wir messen nur anonym, wie lange eine Seite offen ist, ohne Cookies und ohne persönliche Daten. <a class="cookie-banner-link" href="../datenschutz.html">Mehr in der Datenschutzerklärung</a></p>
+      <div class="cookie-banner-actions">
+        <button type="button" class="cookie-btn cookie-btn-accept" data-cookie-accept>Alle akzeptieren</button>
+        <button type="button" class="cookie-btn cookie-btn-reject" data-cookie-reject>Ablehnen</button>
+      </div>
+    </div>
+    <script src="../assets/cookie-consent.min.js?v=3" defer></script>
+    <script src="../assets/webmcp.min.js?v=2" defer></script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
+    <script src="/assets/time.js" defer></script>
+  </body>
+</html>

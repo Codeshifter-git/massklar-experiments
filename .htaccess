@@ -1,0 +1,42 @@
+# maßklar — advertise llms.txt to AI agents (Hostinger AI visibility, 2026-11-27).
+# The Link header tells crawlers and AI agents where the llms.txt file lives.
+# Content-Signal states how the content may be used (search yes, AI training no).
+# If this file ever breaks the site, delete it — the site works fine without it.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Link '<https://massklar-rechner.de/llms.txt>; rel="llms"'
+    Header set Content-Signal "search=yes, ai-train=no"
+  </FilesMatch>
+  # HSTS (Semrush audit 2026-11-27): tell browsers to use HTTPS only, for
+  # the apex and www. max-age 1 year, includeSubDomains.
+  Header set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  # Security headers (iSkills audit 2026-12-01, score 50): frame, MIME sniffing,
+  # permissions and referrer. HSTS preload deliberately NOT added (one-way
+  # commitment, not worth it for a young domain).
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-Content-Type-Options "nosniff"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Serve a Markdown version of the homepage when an agent asks for it
+# (Agent-ready, 2026-11-27). Only requests whose Accept header contains
+# text/markdown are rewritten; normal browsers (Accept: text/html) keep
+# getting the HTML page. The T flag sets Content-Type: text/markdown.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Dead URLs splitting the "maßstabsrechner" query (GSC 2026-12-05):
+  # these 3 URLs return 404 but still get impressions for the head term.
+  # 301 them to the hub so the ranking signal consolidates there.
+  # Absolute apex target avoids a second hop through the www rule below.
+  RewriteRule ^maßstabsrechner/?$ https://massklar-rechner.de/massstabsrechner/ [R=301,L,NC]
+  RewriteRule ^kostenloser-massstabsrechner/?$ https://massklar-rechner.de/massstabsrechner/ [R=301,L,NC]
+  RewriteRule ^maßstabsrechner-umrechner/?$ https://massklar-rechner.de/massstabsrechner/ [R=301,L,NC]
+  # Canonical host (2026-11-29): redirect www to apex. Google was splitting
+  # impressions/rankings between www and non-www; sitemap + canonicals use apex.
+  RewriteCond %{HTTP_HOST} ^www\.massklar-rechner\.de$ [NC]
+  RewriteRule ^(.*)$ https://massklar-rechner.de/$1 [R=301,L]
+  RewriteCond %{HTTP_ACCEPT} text/markdown
+  RewriteCond %{REQUEST_URI} ^/(index\.html)?$
+  RewriteRule ^(index\.html)?$ /index.md [L,T=text/markdown]
+</IfModule>
