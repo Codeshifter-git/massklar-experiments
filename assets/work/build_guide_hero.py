@@ -107,6 +107,15 @@ PHOTO_HEROES = {
                         '30 Prozent Rabatt klingt groß. Rechne nach, was du wirklich sparst.'),
  'hundealter-berechnen': ('Alter brauner Hund mit grauer Schnauze liegt auf einer Gartenbank, eine Hand streichelt sein Ohr',
                         'Graue Schnauze, ruhiger Blick. Dein Hund ist älter, als die Zahl sagt.'),
+ # Muse storyboard heroes, final 4, integrated 2026-12-18 (18/18)
+ 'bmi-frauen-maenner': ('Waage auf Badezimmerfliesen, ein Maßband hängt über der Kante des Waschbeckens',
+                        'Die Waage wartet schon. Die Zahl allein sagt noch nichts über dich.'),
+ 'idealgewicht-berechnen': ('Läuferin sitzt auf einer Parkbank und bindet ihren Schuh, Wasserflasche daneben, leerer Weg davor',
+                        'Erst die Schuhe binden, dann los. Gesund ist ein Bereich, kein Punkt.'),
+ 'schlafzyklus-verstehen': ('Wecker auf dem Nachttisch, eine Person schläft abgewandt im Bett, Mondlicht fällt auf die Decke',
+                        'Der Wecker wartet schon. Wann er klingelt, entscheidet über deinen Morgen.'),
+ 'tage-bis-rente': ('Ältere Hände streichen mit einem Stift einen Tag auf einem leeren Wandkalender durch, Garten vor dem Fenster',
+                        'Ein Strich, ein Tag weniger. So rückt die Rente näher.'),
 }
 changed=[]
 for slug,(motif,big,label,alt,cap,bg1,bg2) in GUIDES.items():
