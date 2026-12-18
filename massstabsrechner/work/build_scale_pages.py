@@ -1644,18 +1644,11 @@ def build_page(key):
                f'          <p class="diagram-real">in echt: {dg["real"]}</p>\n'
                f'        </div>\n'
                f'      </section>\n')
-    # --- Überblick: hub summary (between the markers) -> scale summary ---
-    on = d.get("meta_on", "auf dem Plan")
-    overview_summary = (
-        f'                <p>Im Maßstab {label} ist 1 cm auf dem Plan {d["one_cm"]} in echt. {d["use_line"]}</p>\n'
-        f'                <ul>\n'
-        f'                  <li>{d["example"]}</li>\n'
-        f'                  <li><strong>Merke:</strong> Bei {label} sind 10 cm {on} {d["ten_cm"]} in echt. Erst die Einheiten angleichen, dann rechnen.</li>\n'
-        f'                </ul>\n'
-    )
-    html = re.sub(r'<!-- OVERVIEW-SUMMARY-START -->.*?<!-- OVERVIEW-SUMMARY-END -->',
-                  f'<!-- OVERVIEW-SUMMARY-START -->\n{overview_summary}                <!-- OVERVIEW-SUMMARY-END -->',
-                  html, flags=re.DOTALL)
+    # --- Überblick section removed sitewide 2026-12-18 (user: no
+    # overview under the hero; the Übersicht pill covers it). Strip
+    # it if the template ever carries one again. ---
+    html = re.sub(r'[ \t]*<section class="overview-section"[^>]*>.*?</section>\n',
+                  '', html, flags=re.DOTALL)
     html = rep(html, '      </section>\n\n      <section class="quick-examples" id="beispiele">',
                '      </section>\n\n' + wofuer + diagram + '      <section class="quick-examples" id="beispiele">')
 

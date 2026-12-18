@@ -52,7 +52,7 @@
       @keyframes sk-shimmer { to { transform: translateX(100%); } }
       @media (prefers-reduced-motion: reduce) { .sk-bar::after, .sk-card::after { animation: none; } }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=58">
+    <link rel="stylesheet" href="../../styles.min.css?v=59">
     
     <script type="application/ld+json">
       {
@@ -340,25 +340,6 @@
       </div>
       </section>
 
-      <section class="overview-section" id="ueberblick" aria-label="Überblick">
-        <div class="overview-card">
-          <div class="overview-card-head">
-            <span class="overview-btn-title">Überblick</span>
-            <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-          </div>
-          <div class="overview-card-body">
-                <!-- OVERVIEW-SUMMARY-START -->
-                <p>Im Maßstab 1:2500 ist 1 cm auf dem Plan 25 m in echt. Für Flurkarten-Daten und Lagepläne.</p>
-                <ul>
-                  <li>Ein Beispiel: Eine Strecke ist auf dem Plan 6 cm lang, in echt sind das 150 m (6 × 2.500 = 15.000 cm).</li>
-                  <li><strong>Merke:</strong> Bei 1:2500 sind 10 cm auf dem Plan 250 m in echt. Erst die Einheiten angleichen, dann rechnen.</li>
-                </ul>
-                <!-- OVERVIEW-SUMMARY-END -->
-          </div>
-        </div>
-        <script>(function(){var c=document.querySelector('.overview-card');if(!c){return;}if(!('IntersectionObserver' in window)){c.classList.add('shine');return;}var o=new IntersectionObserver(function(en){if(en[0].isIntersecting){c.classList.add('shine');o.disconnect();}},{threshold:0.35});o.observe(c);})();</script>
-      </section>
-
       <section class="table-section" id="wofuer">
         <div class="quick-title"><span class="eyebrow">Im Alltag</span><h2>Wofür nutzt man den Maßstab 1:2500?</h2></div>
         <p class="table-intro">1:2500 ist ein Vermessungsmaßstab: Flurkarte und Liegenschaftskarte als Geodaten, Lagepläne in Genehmigungsverfahren wie Planfeststellung und Bauleitplanung, Schulweg- und Gemeindepläne aus dem GIS und Wasserwirtschaft, zum Beispiel Hochwasserberechnungen. Die Bayerische Vermessungsverwaltung bietet die Flurkarte als Geodaten-Download in 1:1000, 1:2500 und 1:5000 an, der gedruckte Flurkartenauszug dagegen nur in 1:250, 1:500, 1:1000 und 1:2000.</p>
@@ -464,7 +445,6 @@
           <article class="guide-step"><span class="step-number">05</span><div><h3>Wie groß ist ein Volumen?</h3><p>Bei einem Volumen nimmst du die Maßstabszahl gleich dreimal: mal sich selbst, mal sich selbst. Stell dir Eine Scheune als Würfel vor, Kante 2 cm auf dem Plan, also 8 cm³. Bei 1:2500 sind das in echt 125.000 m³.</p><span class="step-equation">8 cm³ × 2.500³ = 125.000.000.000 cm³ = 125.000 m³</span></div></article>
         </div>
       </section>
-
 
       <section class="area-section" id="flaeche">
         <div class="quick-title"><span class="eyebrow">Flächen-Rechner</span><h2>Wie groß ist die Fläche in echt?</h2></div>

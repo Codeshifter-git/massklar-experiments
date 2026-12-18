@@ -52,7 +52,7 @@
       @keyframes sk-shimmer { to { transform: translateX(100%); } }
       @media (prefers-reduced-motion: reduce) { .sk-bar::after, .sk-card::after { animation: none; } }
     </style>
-    <link rel="stylesheet" href="../styles.min.css?v=58">
+    <link rel="stylesheet" href="../styles.min.css?v=59">
     
     <script src="app.js" defer></script>
       <script type="application/ld+json">
@@ -234,24 +234,6 @@
         <div class="ad-slot-box">Werbeplatz</div>
       </div>
       </section>
-      <section class="overview-section" id="ueberblick" aria-label="Überblick">
-        <div class="overview-card">
-          <div class="overview-card-head">
-            <span class="overview-btn-title">Überblick</span>
-            <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-          </div>
-          <div class="overview-card-body">
-                <p>Dein Alter ist einfach die Zeit seit deinem Geburtsdatum, gerechnet in Jahren, Monaten und Tagen. Trag das Datum oben ein und du siehst es sofort, auf den Tag genau.</p>
-                <ul>
-                  <li><strong>So geht es:</strong> Geburtsdatum eingeben, der Rechner zeigt Jahre, Monate und Tage.</li>
-                  <li><strong>Merke:</strong> Schaltjahre sind schon eingerechnet, das Ergebnis stimmt auf den Tag genau.</li>
-                  <li><strong>Tipp:</strong> Der Rechner zeigt dir auch, an welchem Wochentag du geboren bist und wann dein nächster Geburtstag ist.</li>
-                </ul>
-          </div>
-        </div>
-        <script>(function(){var c=document.querySelector('.overview-card');if(!c){return;}if(!('IntersectionObserver' in window)){c.classList.add('shine');return;}var o=new IntersectionObserver(function(en){if(en[0].isIntersecting){c.classList.add('shine');o.disconnect();}},{threshold:0.35});o.observe(c);})();</script>
-      </section>
-
 
       <section class="guide-section" id="anleitung">
         <div class="guide-intro">

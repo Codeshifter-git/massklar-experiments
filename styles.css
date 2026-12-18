@@ -214,36 +214,6 @@ h1, h2, h3, p { margin-top: 0; }
 .table-section .quick-title { margin-bottom: 10px; }
 .table-intro { max-width: 1050px; margin: 0 auto 24px; color: #4f5f56; font-size: 15px; line-height: 1.75; }
 .content-img { max-width: 800px; margin: 28px auto 0; }
-/* Überblick - collapsible page summary (details/summary, no JS) */
-.overview-section { padding: 32px 11.2% 8px; }
-.overview-card { position: relative; overflow: hidden; max-width: 720px; margin: 0 auto; padding: 20px 22px; border: 1px solid #f0d9b5; border-left: 4px solid var(--orange); border-radius: 12px; background: #fffaf0; }
-.overview-card::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 70px; background: linear-gradient(100deg, transparent, rgba(255,255,255,.8), transparent); transform: translateX(-140px) skewX(-12deg); pointer-events: none; }
-.overview-card.shine { animation: overview-glow 1.4s ease; }
-.overview-card.shine::after { animation: overview-shine 1s ease forwards; }
-@keyframes overview-shine { from { transform: translateX(-140px) skewX(-12deg); } to { transform: translateX(1000px) skewX(-12deg); } }
-@keyframes overview-glow { 0% { box-shadow: 0 0 0 0 rgba(242,132,62,0); } 35% { box-shadow: 0 0 0 4px rgba(242,132,62,.30), 0 0 28px rgba(242,132,62,.30); } 100% { box-shadow: 0 0 0 0 rgba(242,132,62,0); } }
-@media (prefers-reduced-motion: reduce) { .overview-card.shine, .overview-card.shine::after { animation: none; } }
-.overview-card-head { margin-bottom: 12px; }
-.overview-card-head .overview-btn-title { color: var(--ink); font: 600 18px var(--display); }
-.overview-card-body p { margin: 0 0 10px; color: #4f5f56; font-size: 15px; line-height: 1.75; }
-.overview-card-body p:last-child { margin-bottom: 0; }
-.overview-card-body ul { margin: 0; padding-left: 20px; color: #4f5f56; font-size: 15px; line-height: 1.75; }
-.overview-card-body li { margin-bottom: 6px; }
-.overview-card-body li:last-child { margin-bottom: 0; }
-.overview-btn { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: 720px; margin: 0 auto; padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); color: var(--ink); font: 600 16px var(--display); cursor: pointer; text-align: left; text-decoration: none; }
-.overview-btn:hover { border-color: var(--green); }
-.overview-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
-.overview-btn-title { display: block; }
-.overview-btn-sub { display: block; margin-top: 2px; font: 400 13px var(--sans); color: var(--muted); }
-.overview-chevron { flex: none; color: var(--green); font-size: 18px; line-height: 1; }
-/* Overview button in the guide hero (right side, under the image) */
-.overview-btn-hero { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); z-index: 4; width: auto; min-width: 250px; max-width: calc(100% - 16px); box-shadow: 0 10px 28px #26352f1f; }
-@media (max-width: 900px) { .overview-section { padding: 24px 7% 8px; } }
-@media (max-width: 680px) {
-  .overview-section { padding: 20px 5% 8px; }
-  .overview-btn-hero { min-width: 0; padding: 12px 18px; }
-  .overview-btn-hero .overview-btn-sub { display: none; }
-}
 /* Topbar - slim utility bar above the header (scrolls away, only the header sticks) */
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 7.1%; background: var(--green-dark); color: #fffefa; }
 .topbar-tagline { font-size: 13px; color: rgba(255, 254, 250, .85); }
@@ -1231,7 +1201,7 @@ body.has-cookie-banner .back-to-top { display: none; }
 .author-card p{margin:0 0 10px;color:#dbe7dd;max-width:760px}
 .author-card a{color:var(--lime)}
 .author-sign{font-family:'Comic Sans MS',cursive;color:var(--orange-light)}
-@media(max-width:760px){.human-grid{grid-template-columns:1fr}.author-card{grid-template-columns:1fr}.author-avatar{width:64px;height:64px}}
+@media(max-width:760px) {.human-grid{grid-template-columns:1fr}.author-card{grid-template-columns:1fr}.author-avatar{width:64px;height:64px}}
 
 /* Inline SVG icons (pilot: home, hub, quadratmeter) - one stroke system */
 .icon { display: inline-block; flex: none; vertical-align: -3px; }
@@ -1289,7 +1259,6 @@ body.has-cookie-banner .back-to-top { display: none; }
 .ruler-section { padding: var(--space-7) 11.2% var(--space-8); }
 .guide-section { padding: var(--section-y) 15%; }
 .faq-section { padding: var(--section-y) 15%; }
-.overview-section { padding: var(--space-6) 11.2% var(--space-2); }
 .section-heading { margin-bottom: var(--space-5); }
 .examples-hint, .table-intro { margin-bottom: var(--space-5); }
 .quick-title { margin-bottom: var(--space-2); }
@@ -1368,12 +1337,6 @@ figcaption { margin-top: var(--space-2); }
 /* FAQ / practice: answer in its own row, no negative pull-up */
 .faq-list summary, .practice-task summary { gap: var(--space-4); padding: var(--space-4) 0; }
 .faq-list details p, .practice-task > p { margin: 0 var(--space-6) var(--space-5) 0; }
-/* Overview, notes, misc boxes */
-.overview-card { padding: var(--space-5); }
-.overview-card-head { margin-bottom: var(--space-3); }
-.overview-card-body p { margin-bottom: var(--space-2); }
-.overview-card-body li { margin-bottom: var(--space-2); }
-.overview-btn { gap: var(--space-4); padding: var(--space-4) var(--space-5); }
 .bmi-note, .tage-note, .stunden-note, .indexmiete-note,
 .quadratmeter-note, .schlafzyklus-note, .buergergeld-note,
 .grundsteuer-note, .kredit-note, .bruttonetto-note { margin-top: var(--space-5); padding: var(--space-5); }
@@ -1429,7 +1392,6 @@ figcaption { margin-top: var(--space-2); }
   .calc-aside .aside-title { margin-top: var(--space-2); }
   .input-grid { gap: var(--space-3); }
   .footer-main { gap: var(--space-6); padding: var(--space-7) 5% var(--space-6); }
-  .overview-section { padding: var(--space-5) 7% var(--space-2); }
   .table-wrap.table-wrap--reader { padding: 0 var(--space-3) var(--space-4); }
 }
 @media (max-width: 680px) {
@@ -1458,8 +1420,6 @@ figcaption { margin-top: var(--space-2); }
   .footer-main { gap: var(--space-6); padding: var(--space-7) 6% var(--space-6); }
   .footer-bottom { gap: var(--space-2); padding: var(--space-4) 6%; }
   .footer-note { padding: 0 6% var(--space-5); }
-  .overview-section { padding: var(--space-5) 5% var(--space-2); }
-  .overview-btn-hero { padding: var(--space-3) var(--space-4); }
   .cookie-banner { gap: var(--space-2); padding: var(--space-3) var(--space-4); }
   .cookie-btn { padding: var(--space-3) var(--space-2); }
   .tool-page .calculator-section { padding-top: var(--space-5); }
@@ -1507,10 +1467,10 @@ body { text-rendering: optimizeLegibility; }
 .guide-page .guide-hero-figure img{width:100%;height:min(420px,56.25vw);max-height:420px;object-fit:cover}
 .guide-page .guide-hero-figure figcaption{margin-top:var(--space-2)}
 .guide-page .hero-description{max-width:800px;margin:var(--space-5) 0 var(--space-4)}
-@media (max-width:900px){
+@media (max-width:900px) {
 .guide-page .guide-hero-figure img{height:min(360px,56.25vw);max-height:360px}
 }
-@media (max-width:680px){
+@media (max-width:680px) {
 .guide-page .hero{padding:var(--space-3) 4% var(--space-5)}
 .guide-page .hero h1{font-size:clamp(30px,8.5vw,36px)}
 .guide-page .guide-hero-figure{margin-top:var(--space-3)}
@@ -1520,7 +1480,7 @@ body { text-rendering: optimizeLegibility; }
 /* Hastle footer ownership */
 .guide-page .hero-copy{position:relative}
 .guide-page .footer-hastle{display:inline-flex;align-items:center;gap:var(--space-2);font-weight:700;color:var(--green)}
-@media (max-width:680px){
+@media (max-width:680px) {
 .eyebrow }
 
 /* No cards, text-led 2026-12-18 - sections read as text with dividers
@@ -1606,19 +1566,6 @@ a.tool-card:active, .example-card:active { transform: none; }
 .result-panel.flash { animation: none; }
 .result-check { border-radius: 0; background: transparent; }
 .result-panel .copy-button { border-radius: 0; background: transparent; }
-/* Overview, formula, equations: ruled text */
-.overview-card {
-  padding: var(--space-4) 0 var(--space-4) var(--space-5);
-  border: 0; border-left: 3px solid var(--orange); border-radius: 0;
-  background: transparent;
-}
-.overview-card::after { display: none; }
-.overview-btn {
-  padding: var(--space-3) 0; border: 0;
-  border-bottom: 1px solid var(--line); border-radius: 0;
-  background: transparent;
-}
-.overview-btn-hero { box-shadow: none; }
 .formula-card {
   padding: var(--space-4) 0; border: 0;
   border-top: 1px solid #426055; border-bottom: 1px solid #426055;
@@ -1695,10 +1642,7 @@ body { font-size: 17px; }
 .hero { padding: 96px max(32px, calc((100% - 1280px)/2)) 80px; }
 .hero h1 { font-size: clamp(48px, 5.6vw, 72px); line-height: 1.04; letter-spacing: -0.03em; }
 .hero-description { max-width: 560px; font-size: 20px; line-height: 1.6; }
-.tools-section, .categories-section, .why-section, .table-section,
-.quick-examples, .practice-section, .compare-section, .area-section,
-.scale-links-section, .ruler-section, .guide-section,
-.overview-section, .calculator-section {
+.tools-section, .categories-section, .why-section, .table-section, .quick-examples, .practice-section, .compare-section, .area-section, .scale-links-section, .ruler-section, .guide-section, .calculator-section {
   padding-top: 96px; padding-bottom: 96px;
   padding-left: max(32px, calc((100% - 1280px)/2));
   padding-right: max(32px, calc((100% - 1280px)/2));
@@ -1723,10 +1667,7 @@ main > section:nth-of-type(even):not(.why-section):not(.guide-section):not(.hero
 .guide-page .hero h1 { font-size: clamp(34px,4vw,44px); line-height: 1.12; }
 @media (max-width: 900px) {
   .hero { padding: 64px 20px 48px; }
-  .tools-section, .categories-section, .why-section, .table-section,
-  .quick-examples, .practice-section, .compare-section, .area-section,
-  .scale-links-section, .ruler-section, .guide-section,
-  .overview-section, .calculator-section, .faq-section, .more-tools {
+  .tools-section, .categories-section, .why-section, .table-section, .quick-examples, .practice-section, .compare-section, .area-section, .scale-links-section, .ruler-section, .guide-section, .calculator-section, .faq-section, .more-tools {
     padding-top: 64px; padding-bottom: 64px; padding-left: 20px; padding-right: 20px;
   }
   .calculator-section { padding-top: 32px; }
@@ -1755,9 +1696,9 @@ main > section:nth-of-type(even):not(.why-section):not(.guide-section):not(.hero
 
 .home-hero-figure{margin:0}.home-hero-figure img{width:100%;height:auto;display:block;border-radius:8px}.home-hero-figure figcaption{margin-top:8px;font-size:14px;line-height:1.6}
 
-.home-hero-figure{margin:0}.home-hero-figure img{width:100%;height:auto;display:block;border-radius:8px}.home-hero-figure figcaption{margin-top:8px;font-size:14px;line-height:1.6}@media(max-width:860px){.home-hero-figure img{height:140px;object-fit:cover}}
+.home-hero-figure{margin:0}.home-hero-figure img{width:100%;height:auto;display:block;border-radius:8px}.home-hero-figure figcaption{margin-top:8px;font-size:14px;line-height:1.6}@media(max-width:860px) {.home-hero-figure img{height:140px;object-fit:cover}}
 
-.home-hero-figure{margin:0}.home-hero-figure img{width:100%;height:auto;display:block;border-radius:8px}.home-hero-figure figcaption{margin-top:8px;font-size:14px;line-height:1.6}.erklaer-figure{width:min(800px,92%)}@media(max-width:860px){.home-hero-figure img{height:140px;object-fit:cover}}
+.home-hero-figure{margin:0}.home-hero-figure img{width:100%;height:auto;display:block;border-radius:8px}.home-hero-figure figcaption{margin-top:8px;font-size:14px;line-height:1.6}.erklaer-figure{width:min(800px,92%)}@media(max-width:860px) {.home-hero-figure img{height:140px;object-fit:cover}}
 
 /* Visual distinction restored 2026-12-18 - middle ground after the
    no-cards pass went too flat. Bands + light panels where the eye
@@ -1775,8 +1716,7 @@ main > section:nth-of-type(even):not(.why-section):not(.guide-section):not(.hero
 .hero { background: linear-gradient(180deg, #fbfaf3 0%, var(--paper) 100%); }
 .tools-section, .quick-examples, .table-section, .scale-links-section,
 .practice-section, .area-section, .ruler-section { background: var(--band); }
-.categories-section, .faq-section, .overview-section,
-.compare-section { background: var(--paper); }
+.categories-section, .faq-section, .compare-section { background: var(--paper); }
 .calculator-section { background: var(--band-deep); }
 .more-tools { background: var(--band); border-top: 3px solid var(--orange); }
 .why-section, .guide-section { background: var(--green-dark); }
@@ -1898,16 +1838,6 @@ a.tool-card:hover .tool-title, .example-card:hover .example-title {
 .result-panel.flash { animation: result-flash .35s ease; }
 .result-check { border-radius: 50%; background: #dce9c7; }
 .result-panel .copy-button { border-radius: 9px; background: var(--surface); }
-.overview-card {
-  padding: 22px 24px; border: 1px solid var(--panel-line);
-  border-left: 5px solid var(--orange); border-radius: 14px;
-  background: var(--surface); box-shadow: var(--panel-shadow);
-}
-.overview-btn {
-  padding: 14px 16px; border: 1px solid var(--panel-line); border-radius: 12px;
-  background: var(--surface-soft);
-}
-.overview-btn:hover { border-color: var(--green); background: var(--band); }
 .formula-card {
   padding: 20px 22px; border: 1px solid var(--panel-line);
   border-left: 5px solid var(--green); border-radius: 14px;
@@ -2021,7 +1951,7 @@ a.tool-card:hover .tool-title, .example-card:hover .example-title {
   .erklaer-figure, .human-figure, .home-hero-figure,
   .hub-hero-figure, .guide-hero-figure { padding: 8px; border-radius: 14px; }
   .author-card { padding: 20px 16px; }
-  .result-panel, .overview-card, .formula-card { padding: 16px; }
+  .result-panel, .formula-card { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   a.tool-card:hover, .example-card:hover { transform: none; }
@@ -2040,10 +1970,7 @@ a.tool-card:hover .tool-title, .example-card:hover .example-title {
 }
 /* Generous section rhythm (hero + calculator tops stay tight so
    tool and guide hero remain above the fold) */
-.tools-section, .categories-section, .why-section, .table-section,
-.quick-examples, .scale-links-section, .practice-section,
-.compare-section, .area-section, .ruler-section, .overview-section,
-.faq-section, .more-tools, .guide-section, .fazit, .quellen {
+.tools-section, .categories-section, .why-section, .table-section, .quick-examples, .scale-links-section, .practice-section, .compare-section, .area-section, .ruler-section, .faq-section, .more-tools, .guide-section, .fazit, .quellen {
   padding-top: var(--section-y-lg);
   padding-bottom: var(--section-y-lg);
 }
@@ -2065,9 +1992,7 @@ main section p {
   font-size: var(--prose-size);
   line-height: var(--prose-leading);
 }
-.table-section p, .overview-section p, .practice-section p,
-.compare-section p, .area-section p, .ruler-section p,
-.fazit p, .quellen p, .faq-section p, .guide-page .hero p {
+.table-section p, .practice-section p, .compare-section p, .area-section p, .ruler-section p, .fazit p, .quellen p, .faq-section p, .guide-page .hero p {
   max-width: 760px;
   margin-bottom: 20px;
 }
@@ -2230,7 +2155,7 @@ main table th, main table td,
   font-size: var(--prose-size);
   line-height: var(--prose-leading);
 }
-.formula-card, .overview-card, .worked-example, .example-block {
+.formula-card, .worked-example, .example-block {
   padding: 28px 32px;
   margin: 32px 0;
 }
@@ -2269,10 +2194,7 @@ main > section.author-card:nth-of-type(n) {
 }
 
 @media (max-width: 900px) {
-  .tools-section, .categories-section, .why-section, .table-section,
-  .quick-examples, .scale-links-section, .practice-section,
-  .compare-section, .area-section, .ruler-section, .overview-section,
-  .faq-section, .more-tools, .guide-section, .fazit, .quellen {
+  .tools-section, .categories-section, .why-section, .table-section, .quick-examples, .scale-links-section, .practice-section, .compare-section, .area-section, .ruler-section, .faq-section, .more-tools, .guide-section, .fazit, .quellen {
     padding-top: var(--section-y-md);
     padding-bottom: var(--section-y-md);
   }
@@ -2285,10 +2207,7 @@ main > section.author-card:nth-of-type(n) {
 }
 @media (max-width: 680px) {
   :root { --prose-size: 17px; }
-  .tools-section, .categories-section, .why-section, .table-section,
-  .quick-examples, .scale-links-section, .practice-section,
-  .compare-section, .area-section, .ruler-section, .overview-section,
-  .faq-section, .more-tools, .guide-section, .fazit, .quellen {
+  .tools-section, .categories-section, .why-section, .table-section, .quick-examples, .scale-links-section, .practice-section, .compare-section, .area-section, .ruler-section, .faq-section, .more-tools, .guide-section, .fazit, .quellen {
     padding-top: 72px;
     padding-bottom: 72px;
   }
@@ -2307,8 +2226,7 @@ main > section.author-card:nth-of-type(n) {
   figure, .guide-figure, .erklaer-figure, .human-figure { margin: 40px auto; }
   .faq-list details, .practice-task { padding: 0 20px; }
   .faq-item { padding: 22px; }
-  .human-callout, .formula-card, .overview-card,
-  .worked-example, .example-block { padding: 24px; }
+  .human-callout, .formula-card, .worked-example, .example-block { padding: 24px; }
   .author-card { margin: 56px auto; padding: 28px 22px; gap: 20px; }
   .calc-main { padding: 24px 20px 28px; }
   main table th, main table td { padding: 14px; }
@@ -2369,10 +2287,7 @@ section.author-card { margin: 0 auto; width: min(var(--measure), calc(100% - 64p
   section.author-card { width: calc(100% - 40px); }
 }
 @media (max-width: 680px) {
-  .tools-section, .categories-section, .why-section, .table-section,
-  .quick-examples, .scale-links-section, .practice-section,
-  .compare-section, .area-section, .ruler-section, .overview-section,
-  .faq-section, .more-tools, .guide-section {
+  .tools-section, .categories-section, .why-section, .table-section, .quick-examples, .scale-links-section, .practice-section, .compare-section, .area-section, .ruler-section, .faq-section, .more-tools, .guide-section {
     padding-top: 56px; padding-bottom: 56px;
   }
   .calculator-section { padding-bottom: 56px; }
@@ -2404,10 +2319,7 @@ main > section, .hero, .tool-page .hero {
   padding-left: max(var(--gutter), calc((100% - 800px) / 2));
   padding-right: max(var(--gutter), calc((100% - 800px) / 2));
 }
-.tools-section, .categories-section, .why-section, .table-section,
-.quick-examples, .scale-links-section, .practice-section,
-.compare-section, .area-section, .ruler-section, .overview-section,
-.faq-section, .more-tools, .guide-section {
+.tools-section, .categories-section, .why-section, .table-section, .quick-examples, .scale-links-section, .practice-section, .compare-section, .area-section, .ruler-section, .faq-section, .more-tools, .guide-section {
   padding-top: var(--section-y); padding-bottom: var(--section-y);
 }
 .fazit, .quellen { padding-top: clamp(36px, 4vw, 48px); padding-bottom: clamp(36px, 4vw, 48px); }
