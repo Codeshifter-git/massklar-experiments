@@ -85,6 +85,28 @@ PHOTO_HEROES = {
                         'Das Sofa sieht auf dem Plan klein aus. Miss nach, bevor du es bestellst.'),
  'modellgroesse-berechnen': ('Hände setzen mit einer Pinzette ein kleines Modellhaus auf ein Lineal, Farbtöpfe stehen dahinter',
                         'Klein sieht harmlos aus. Ein falscher Maßstab, und nichts passt zusammen.'),
+ # Flow (Nano Banana 3) heroes, integrated 2026-12-18
+ 'was-ist-ein-massstab': ('Gefaltete Landkarte auf einem Holztisch, daneben liegen Messinglineal und Lupe',
+                        'Die Karte passt auf den Tisch. Die echte Strecke nicht. Der Maßstab verbindet beide.'),
+ 'massstab-technische-zeichnung': ('Blaues Zeichenblatt mit Zahnrad, Messschieber und Stift auf einem Holztisch',
+                        'Auf dem Blatt ist das Teil klein. In der Werkstatt muss es exakt passen.'),
+ 'massstab-uebungen-mit-loesungen': ('Hand zeichnet Dreiecke und Kreise in ein Heft, daneben Taschenrechner und Geodreieck',
+                        'Üben heißt: erst selbst rechnen, dann Lösung prüfen. Nicht umgekehrt.'),
+ 'brutto-netto-2026': ('Lohnzettel, Taschenrechner, Münzen und Kaffeetasse auf einem Schreibtisch',
+                        'Brutto klingt gut. Netto entscheidet, was am Monatsende bleibt.'),
+ 'brutto-netto-2027': ('Briefumschlag, Taschenrechner, Münzen und offenes Notizbuch auf einem Holztisch',
+                        'Neues Jahr, neue Zahlen. Rechne nach, bevor du dich über mehr Netto freust.'),
+ 'grundsteuer-berechnen': ('Kleines Holzhaus, Taschenrechner, Schlüssel und Unterlagen auf einem Tisch',
+                        'Das Haus ist deins. Die Grundsteuer kommt trotzdem jedes Jahr.'),
+ # Muse storyboard heroes, integrated 2026-12-18
+ 'indexmiete-berechnen': ('Person sitzt am Küchentisch vor einem Brief, daneben Taschenrechner und Wohnungsschlüssel',
+                        'Die Miete steigt, obwohl du nichts geändert hast. Der Index entscheidet mit.'),
+ 'minijob-berechnen': ('Café-Mitarbeiterin mit Schürze zählt Münzen auf einem Holztisch, daneben ein Glas mit Trinkgeld',
+                        'Kleine Stunden, kleines Geld. Erst rechnen, dann Schicht annehmen.'),
+ 'prozent-berechnen': ('Hand hält zwei leere Preisschilder an einer Kleiderstange, andere Hand rechnet mit dem Handy',
+                        '30 Prozent Rabatt klingt groß. Rechne nach, was du wirklich sparst.'),
+ 'hundealter-berechnen': ('Alter brauner Hund mit grauer Schnauze liegt auf einer Gartenbank, eine Hand streichelt sein Ohr',
+                        'Graue Schnauze, ruhiger Blick. Dein Hund ist älter, als die Zahl sagt.'),
 }
 changed=[]
 for slug,(motif,big,label,alt,cap,bg1,bg2) in GUIDES.items():
@@ -95,9 +117,9 @@ for slug,(motif,big,label,alt,cap,bg1,bg2) in GUIDES.items():
         h=h.replace('<p class="eyebrow">','<nav class="guide-breadcrumb" aria-label="Brotkrumen"><a href="../../">Start</a><span aria-hidden="true">/</span><a href="../">Ratgeber</a></nav>\n          <p class="eyebrow">',1)
     # author/date line: keep honest dates already on page
     h=re.sub(r'Von (?:<a href="../../ueber-massklar\.html">Hastle</a>|Hastle) · Veröffentlicht',
-             'Von Muhammad Hasnan Ali, auch bekannt als Hastle · Veröffentlicht',h,count=1)
+             'Von Hastle · Veröffentlicht',h,count=1)
     h=re.sub(r'(<p class="sources-line">)Veröffentlicht',
-             r'\1Von Muhammad Hasnan Ali, auch bekannt als Hastle · Veröffentlicht',h,count=1)
+             r'\1Von Hastle · Veröffentlicht',h,count=1)
     # hero figure after hero section
     if 'guide-hero-figure' not in h:
         fig=(f'<figure class="guide-hero-figure"><img src="../../assets/guide-hero-{slug}.svg" '
@@ -113,10 +135,10 @@ for slug,(motif,big,label,alt,cap,bg1,bg2) in GUIDES.items():
         h=re.sub(r'<figure class="guide-hero-figure">.*?</figure>',fig,h,count=1,flags=re.S)
     # author card before more-tools
     if 'guide-author' not in h:
-        card=('''<section class="author-card guide-author" aria-label="Über den Autor"><div class="author-avatar" aria-hidden="true">MH</div><div>
-<h3>Muhammad Hasnan Ali, auch bekannt als Hastle, BSCS-Student</h3>
+        card=('''<section class="author-card guide-author" aria-label="Über den Autor"><div class="author-avatar" aria-hidden="true">H</div><div>
+<h3>Hastle</h3>
 <p>Ich baue maßklar allein. Kein großes Team. Keine versteckten Kosten. Jeden Rechner prüfe ich mit Beispielen, die ich von Hand nachrechne.</p>
-<p>Ein falscher Rechner ist schlimmer als gar keiner. Findest du einen Fehler, schreib mir an <a href="mailto:kontakt@massklar-rechner.de">kontakt@massklar-rechner.de</a>. Dann fixe ich ihn. <span class="author-sign">- Hasnan</span></p>
+<p>Ein falscher Rechner ist schlimmer als gar keiner. Findest du einen Fehler, schreib mir an <a href="mailto:kontakt@massklar-rechner.de">kontakt@massklar-rechner.de</a>. Dann fixe ich ihn. <span class="author-sign">- Hastle</span></p>
 </div></section>\n      ''')
         h=h.replace('<section class="more-tools">',card+'<section class="more-tools">',1)
     # opening fix
@@ -124,8 +146,8 @@ for slug,(motif,big,label,alt,cap,bg1,bg2) in GUIDES.items():
         h=re.sub(r'<p class="hero-description">.*?</p>',
                  '<p class="hero-description">'+OPENINGS[slug]+'</p>',h,count=1,flags=re.S)
     # schema Article author Person alternateName + publisher
-    person=('"author": { "@type": "Person", "name": "Muhammad Hasnan Ali", "alternateName": "Hastle", '
-            '"description": "Muhammad Hasnan Ali, auch bekannt als Hastle, BSCS-Student", '
+    person=('"author": { "@type": "Person", "name": "Hastle", "alternateName": "Hastle", '
+            '"description": "BSCS-Student", '
             '"url": "https://massklar-rechner.de/ueber-massklar.html" }, '
             '"publisher": { "@type": "Organization", "name": "maßklar", "url": "https://massklar-rechner.de/" },')
     h=re.sub(r'"author": \{ "@type": "Organization", "name": "maßklar"[^}]*\},',person,h,count=1)

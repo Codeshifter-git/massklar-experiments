@@ -118,11 +118,11 @@ def fig(src,alt,cap,prefix='../'):
 
 def author(prefix,note):
     return f'''<section class="table-section"><div class="quick-title"><span class="eyebrow">Wer dahinter steckt</span><h2>Ein Mensch baut diese Seite. Ich.</h2></div>
-<div class="author-card"><div class="author-avatar" aria-hidden="true">MH</div><div>
-<h3>Muhammad Hasnan Ali, auch bekannt als Hastle, BSCS-Student</h3>
+<div class="author-card"><div class="author-avatar" aria-hidden="true">H</div><div>
+<h3>Hastle</h3>
 <p>{note}</p>
 <p>Jeden Rechner prüfe ich mit Beispielen, die ich von Hand nachrechne. Ein falscher Rechner ist schlimmer als gar keiner. Findest du einen Fehler, schreib mir an <a href="mailto:kontakt@massklar-rechner.de">kontakt@massklar-rechner.de</a>. Dann fixe ich ihn. Stehen lassen ist keine Option.</p>
-<p>Aktualisiert: 18. Dezember 2026. <span class="author-sign">- Hasnan</span></p>
+<p>Aktualisiert: 18. Dezember 2026. <span class="author-sign">- Hastle</span></p>
 </div></div></section>'''
 
 # HUB
@@ -149,16 +149,21 @@ if 'erklaer-quadratmeter-l-raum' not in h:
 # HOME
 p=R/'index.html'; h=p.read_text()
 if 'author-card' not in h:
-    block='<div class="human-grid">'+fig('erklaer-massstab-karte.svg','Karte mit 4 Zentimeter Strecke, bei Maßstab 1 zu 25000 ist das 1 Kilometer in echt','So erklärt maßklar: erst das Bild, dann die Zahl. Du siehst sofort, was sie in echt bedeutet.','')+'</div>'+author('','Ich baue maßklar allein, als BSCS-Student unter Hastle. Kein großes Team. Keine versteckten Kosten. Nur Rechner, die ich selbst brauche und selbst prüfe.')
+    block='<div class="human-grid">'+fig('erklaer-massstab-karte.svg','Karte mit 4 Zentimeter Strecke, bei Maßstab 1 zu 25000 ist das 1 Kilometer in echt','So erklärt maßklar: erst das Bild, dann die Zahl. Du siehst sofort, was sie in echt bedeutet.','')+'</div>'+author('','Ich baue maßklar allein, als BSCS-Student. Kein großes Team. Keine versteckten Kosten. Nur Rechner, die ich selbst brauche und selbst prüfe.')
     h=h.replace('<section class="faq-section" id="fragen">', block+'<section class="faq-section" id="fragen">',1)
     p.write_text(h)
 
-# IDENTITY REFRESH (always runs, idempotent): no founder/Gründer, also known as Hastle
+# IDENTITY REFRESH (always runs, idempotent): author = Hastle only, no visible name
 for rel in ['index.html','massstabsrechner/index.html','quadratmeter-rechner/index.html']:
     p=R/rel; h=p.read_text()
-    h=h.replace('<h3>Muhammad Hasnan Ali</h3>','<h3>Muhammad Hasnan Ali, auch bekannt als Hastle, BSCS-Student</h3>')
+    h=h.replace('<h3>Muhammad Hasnan Ali, auch bekannt als Hastle, BSCS-Student</h3>','<h3>Hastle</h3>')
     h=h.replace('<p>BSCS-Student, Gründer von Hastle. Aktualisiert:','<p>Aktualisiert:')
+    h=h.replace('"name": "Muhammad Hasnan Ali", "alternateName": "Hastle", "description": "Muhammad Hasnan Ali, auch bekannt als Hastle, BSCS-Student"',
+                '"name": "Hastle", "alternateName": "Hastle", "description": "BSCS-Student"')
+    h=h.replace('<meta name="author" content="Muhammad Hasnan Ali">','<meta name="author" content="Hastle">')
+    h=h.replace('<span class="author-sign">- Hasnan</span>','<span class="author-sign">- Hastle</span>')
+    h=h.replace('<div class="author-avatar" aria-hidden="true">MH</div>','<div class="author-avatar" aria-hidden="true">H</div>')
     h=h.replace('"author": { "@type": "Person", "name": "Muhammad Hasnan Ali", "description": "BSCS-Student, Gründer von Hastle" }',
-                '"author": { "@type": "Person", "name": "Muhammad Hasnan Ali", "alternateName": "Hastle", "description": "Muhammad Hasnan Ali, auch bekannt als Hastle, BSCS-Student" }')
+                '"author": { "@type": "Person", "name": "Hastle", "alternateName": "Hastle", "description": "BSCS-Student" }')
     p.write_text(h)
 print('done')

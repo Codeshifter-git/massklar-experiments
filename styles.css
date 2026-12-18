@@ -1517,3 +1517,8 @@ body { text-rendering: optimizeLegibility; }
 .guide-page .guide-hero-figure img{height:min(240px,51.75vw);max-height:240px}
 .guide-page .hero-description{margin-top:var(--space-4)}
 }
+/* Hastle footer ownership */
+.guide-page .hero-copy{position:relative}
+.guide-page .footer-hastle{display:inline-flex;align-items:center;gap:var(--space-2);font-weight:700;color:var(--green)}
+@media (max-width:680px){
+.eyebrow }
