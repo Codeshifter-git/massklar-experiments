@@ -35,8 +35,6 @@
         setTimeout(hide, 2500);
       })();
     </script>
-    <link rel="preload" href="../../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
       /* Loading skeleton - inline so it paints before the stylesheet arrives.
          Shown by the <head> script adding .is-loading to <html>; hidden by default. */
@@ -61,7 +59,7 @@
       .example-math { color: var(--ink); font: 500 16px/1.7 var(--mono); }
       .example-math strong { color: var(--green); }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=41">
+    <link rel="stylesheet" href="../../styles.min.css?v=44">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -69,10 +67,7 @@
         "headline": "Maßstab in der technischen Zeichnung",
         "description": "Maßstab in der technischen Zeichnung: Normreihe nach DIN ISO 5455, 1:10, 1:20 und 1:50 erklärt, Schriftfeld, Beispiele und Fehler.",
         "inLanguage": "de",
-        "author": {
-          "@type": "Organization",
-          "name": "maßklar"
-        },
+        "author": { "@type": "Person", "name": "Muhammad Hasnan Ali", "alternateName": "Hastle", "description": "Muhammad Hasnan Ali, auch bekannt als Hastle, BSCS-Student", "url": "https://massklar-rechner.de/ueber-massklar.html" }, "publisher": { "@type": "Organization", "name": "maßklar", "url": "https://massklar-rechner.de/" },
         "datePublished": "2026-12-12",
         "dateModified": "2026-12-12"
       }
@@ -176,7 +171,7 @@
       }
     </script>
   </head>
-  <body>
+  <body class="guide-page">
     <div class="page-skeleton" id="page-skeleton" aria-hidden="true">
       <div class="sk-inner">
         <div class="sk-brand"><span class="sk-mark">mk</span></div>
@@ -211,10 +206,15 @@
     <main>
       <section class="hero">
         <div class="hero-copy">
+          <nav class="guide-breadcrumb" aria-label="Brotkrumen"><a href="../../">Start</a><span aria-hidden="true">/</span><a href="../">Ratgeber</a></nav>
           <p class="eyebrow"><span class="eyebrow-dot"></span> Ratgeber · Maßstab</p>
           <h1>Maßstab in der technischen Zeichnung.<br><span>Welche Zahl wann gilt.</span></h1>
+
+          <p class="sources-line">Von Muhammad Hasnan Ali, auch bekannt als Hastle · Veröffentlicht am 12. Dezember 2026 · Aktualisiert am 12. Dezember 2026</p>
+          <figure class="guide-hero-figure"><img src="../../assets/guide-hero-massstab-technische-zeichnung.svg" width="1200" height="675" alt="Technische Zeichnung eines Bauteils mit Bleistift und Maßlinie" loading="eager" fetchpriority="high"><figcaption>In der Werkstatt entscheidet eine Zahl, ob das Teil passt.</figcaption></figure>
           <p class="hero-description">Du stehst in der Werkstatt, Zeichnung in der Hand: M 1:2 steht im Schriftfeld. Das Teil ist echt 120 mm lang, auf dem Blatt 60 mm. <strong>Die Maßzahl bleibt trotzdem 120</strong>, sie nennt das echte Maß. Erlaubt sind nach DIN ISO 5455 nur diese Maßstäbe: 2:1, 5:1, 10:1, 1:1, 1:2, 1:5, 1:10, 1:20, 1:50, 1:100.</p>
-          <p class="sources-line">Von <a href="../../ueber-massklar.html">Hastle</a> · Veröffentlicht am 12. Dezember 2026 · Aktualisiert am 12. Dezember 2026</p>
+
+
           <a class="text-link" href="#normreihe">Zur Normreihe <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-visual" aria-label="Illustration einer technischen Zeichnung im Maßstab 1:20">
@@ -239,6 +239,7 @@
           </a>
         </div>
       </section>
+
       <section class="overview-section" id="ueberblick" aria-label="Überblick">
         <div class="overview-card">
           <div class="overview-card-head">
@@ -395,6 +396,11 @@
         <p class="table-intro">Die Maßstabsreihe und die Schriftfeld-Regeln auf dieser Seite stehen in diesen Normen.</p>
       </section>
 
+      <section class="author-card guide-author" aria-label="Über den Autor"><div class="author-avatar" aria-hidden="true">MH</div><div>
+<h3>Muhammad Hasnan Ali, auch bekannt als Hastle, BSCS-Student</h3>
+<p>Ich baue maßklar allein. Kein großes Team. Keine versteckten Kosten. Jeden Rechner prüfe ich mit Beispielen, die ich von Hand nachrechne.</p>
+<p>Ein falscher Rechner ist schlimmer als gar keiner. Findest du einen Fehler, schreib mir an <a href="mailto:kontakt@massklar-rechner.de">kontakt@massklar-rechner.de</a>. Dann fixe ich ihn. <span class="author-sign">- Hasnan</span></p>
+</div></section>
       <section class="more-tools">
         <div class="quick-title"><span class="eyebrow">Weiterrechnen</span><h2>Das gibt es noch bei maßklar.</h2></div>
         <div class="tool-grid">

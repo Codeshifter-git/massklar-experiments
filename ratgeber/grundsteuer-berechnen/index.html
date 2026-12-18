@@ -35,8 +35,6 @@
         setTimeout(hide, 2500);
       })();
     </script>
-    <link rel="preload" href="../../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
       /* Loading skeleton - inline so it paints before the stylesheet arrives.
          Shown by the <head> script adding .is-loading to <html>; hidden by default. */
@@ -61,7 +59,7 @@
       .example-math { color: var(--ink); font: 500 16px/1.7 var(--mono); }
       .example-math strong { color: var(--green); }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=41">
+    <link rel="stylesheet" href="../../styles.min.css?v=44">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -69,7 +67,7 @@
         "headline": "Grundsteuer berechnen: Formel, Beispiel & Hebesatz",
         "description": "Grundsteuer berechnen in 3 Schritten: Grundsteuerwert × Messzahl × Hebesatz. Mit Beispielen, Hebesatz-Tabelle 2026 und Ländermodellen.",
         "inLanguage": "de",
-        "author": { "@type": "Organization", "name": "maßklar", "url": "https://massklar-rechner.de/", "logo": "https://massklar-rechner.de/assets/logo-mark.svg" },
+        "author": { "@type": "Person", "name": "Muhammad Hasnan Ali", "alternateName": "Hastle", "description": "Muhammad Hasnan Ali, auch bekannt als Hastle, BSCS-Student", "url": "https://massklar-rechner.de/ueber-massklar.html" }, "publisher": { "@type": "Organization", "name": "maßklar", "url": "https://massklar-rechner.de/" },
         "datePublished": "2026-11-30",
         "dateModified": "2026-11-30"
       }
@@ -186,7 +184,7 @@
 }
     </script>
   </head>
-  <body>
+  <body class="guide-page">
     <div class="page-skeleton" id="page-skeleton" aria-hidden="true">
       <div class="sk-inner">
         <div class="sk-brand"><span class="sk-mark">mk</span></div>
@@ -221,10 +219,15 @@
     <main>
       <section class="hero">
         <div class="hero-copy">
+          <nav class="guide-breadcrumb" aria-label="Brotkrumen"><a href="../../">Start</a><span aria-hidden="true">/</span><a href="../">Ratgeber</a></nav>
           <p class="eyebrow"><span class="eyebrow-dot"></span> Ratgeber · Grundsteuer</p>
           <h1>Grundsteuer berechnen.<br><span>Formel, Beispiel &amp; Hebesatz - in 3 Schritten.</span></h1>
-          <p class="hero-description">Die Grundsteuer rechnest du in drei Schritten: Grundsteuerwert × Messzahl × Hebesatz. Den Grundsteuerwert stellt das Finanzamt fest, die Messzahl steht im Gesetz, für Wohnen sind es 0,31 Promille und den Hebesatz beschließt deine Gemeinde. Das Ergebnis ist der Betrag, den du pro Jahr zahlst.</p>
-          <p class="sources-line">Veröffentlicht am 30. November 2026 · Aktualisiert am 30. November 2026</p>
+
+          <p class="sources-line">Von Muhammad Hasnan Ali, auch bekannt als Hastle · Veröffentlicht am 30. November 2026 · Aktualisiert am 30. November 2026</p>
+          <figure class="guide-hero-figure"><img src="../../assets/guide-hero-grundsteuer-berechnen.svg" width="1200" height="675" alt="Haus mit Steuerbescheid und Taschenrechner" loading="eager" fetchpriority="high"><figcaption>Der Bescheid kommt. Die Rechnung dahinter ist kurz.</figcaption></figure>
+          <p class="hero-description">Der Bescheid liegt auf dem Tisch, eine Zahl, kein Weg dahin. Dabei sind es nur drei Zahlen: Grundsteuerwert mal Messzahl mal Hebesatz. <strong>Rechne sie nach, bevor du zahlst.</strong></p>
+
+
           <a class="text-link" href="#formel">Zur Formel <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-visual" aria-label="Illustration: 300.000 Euro Grundsteuerwert mal 0,31 Promille mal 500 Prozent Hebesatz sind 465 Euro Grundsteuer im Jahr">
@@ -249,6 +252,7 @@
           </a>
         </div>
       </section>
+
       <section class="overview-section" id="ueberblick" aria-label="Überblick">
         <div class="overview-card">
           <div class="overview-card-head">
@@ -511,6 +515,11 @@
 <p class="table-intro">Dazu kommt die Tabelle mit allen 16 Bundesländern, der Vergleich „dasselbe Haus, drei Gemeinden" und drei Aufgaben zum Selberrechnen mit Lösung. Alle Angaben sind eine Orientierung und keine Steuerberatung.</p>
       </section>
 
+      <section class="author-card guide-author" aria-label="Über den Autor"><div class="author-avatar" aria-hidden="true">MH</div><div>
+<h3>Muhammad Hasnan Ali, auch bekannt als Hastle, BSCS-Student</h3>
+<p>Ich baue maßklar allein. Kein großes Team. Keine versteckten Kosten. Jeden Rechner prüfe ich mit Beispielen, die ich von Hand nachrechne.</p>
+<p>Ein falscher Rechner ist schlimmer als gar keiner. Findest du einen Fehler, schreib mir an <a href="mailto:kontakt@massklar-rechner.de">kontakt@massklar-rechner.de</a>. Dann fixe ich ihn. <span class="author-sign">- Hasnan</span></p>
+</div></section>
       <section class="more-tools">
         <div class="quick-title"><span class="eyebrow">Weiterrechnen</span><h2>Das gibt es noch bei maßklar.</h2></div>
         <div class="tool-grid">

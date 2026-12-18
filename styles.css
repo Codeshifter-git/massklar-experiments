@@ -1,37 +1,6 @@
-/* Self-hosted fonts (fonts/): Bitter + DM Sans are variable fonts - one file
-   covers all weights (Bitter wght 100-900, DM Sans wght 100-1000). DM Mono is
-   static (400 + 500 only; Google Fonts has no 600 for it, so 600 in CSS keeps
-   rendering as synthesized bold, as before). No Google Fonts requests. */
-
-@font-face {
-  font-family: "Bitter";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("fonts/bitter-latin.woff2") format("woff2");
-}
-@font-face {
-  font-family: "DM Sans";
-  font-style: normal;
-  font-weight: 100 1000;
-  font-display: swap;
-  src: url("fonts/dm-sans-latin.woff2") format("woff2");
-}
-@font-face {
-  font-family: "DM Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/dm-mono-400-latin.woff2") format("woff2");
-}
-@font-face {
-  font-family: "DM Mono";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("fonts/dm-mono-500-latin.woff2") format("woff2");
-}
-
+/* System fonts: the visitor's default font, no webfont downloads.
+   Headings use the same stack, heavier weight, tighter spacing.
+   Old webfont files stay in fonts/ unused, for rollback. */
 
 :root {
   color-scheme: light;
@@ -50,9 +19,9 @@
   --orange-light-hover: #f6c79e; /* hover partner for --orange-light on dark green */
   --orange-text: #a45319; /* same orange hue, darkened for link text on light backgrounds: 4.97:1 on paper, 4.60:1 on the darkest tint (#eaece3) - WCAG AA. --orange itself is 2.07:1 on paper, decorative use only. */
   --orange-text-hover: #8c4513; /* hover partner for --orange-text: 6.40:1 on paper */
-  --mono: "DM Mono", monospace;
-  --sans: "DM Sans", sans-serif;
-  --display: "Bitter", serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -1513,4 +1482,38 @@ figcaption { margin-top: var(--space-2); }
      one line instead of wrapping digit by digit. */
   .table-wrap--reader .scale-table th,
   .table-wrap--reader .scale-table td { padding: var(--space-3) var(--space-2); }
+}
+
+/* Guide hero + author/date template */
+.guide-breadcrumb{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center;font-size:14px;color:var(--muted);margin-bottom:var(--space-4)}
+.guide-breadcrumb a{color:var(--green);text-decoration:none}
+.guide-hero-figure{width:min(800px,92%);margin:var(--space-6) auto}
+.guide-hero-figure img{width:100%;height:auto;display:block;border-radius:18px}
+.guide-hero-figure figcaption{color:var(--muted);font-size:14px;line-height:1.6;margin-top:var(--space-2);text-align:center}
+.guide-author{width:min(800px,92%)}
+
+/* System-font tuning */
+h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; }
+.hero h1 { letter-spacing: -0.03em; }
+body { text-rendering: optimizeLegibility; }
+/* Guide above fold: title + hero first */
+.guide-page .hero{min-height:0;display:block;padding:var(--space-3) max(4%,calc((100% - 800px)/2)) var(--space-5)}
+.guide-page .hero-copy{padding-bottom:0}
+.guide-page .hero-visual,.guide-page .hero .eyebrow{display:none}
+.guide-page .guide-breadcrumb{font-size:13px;margin-bottom:var(--space-2)}
+.guide-page .hero h1{font-size:clamp(34px,4vw,44px);line-height:1.12}
+.guide-page .hero .sources-line{margin:var(--space-3) 0 0;max-width:800px}
+.guide-page .guide-hero-figure{width:100%;margin:var(--space-3) 0 0}
+.guide-page .guide-hero-figure img{width:100%;height:min(420px,56.25vw);max-height:420px;object-fit:cover}
+.guide-page .guide-hero-figure figcaption{margin-top:var(--space-2)}
+.guide-page .hero-description{max-width:800px;margin:var(--space-5) 0 var(--space-4)}
+@media (max-width:900px){
+.guide-page .guide-hero-figure img{height:min(360px,56.25vw);max-height:360px}
+}
+@media (max-width:680px){
+.guide-page .hero{padding:var(--space-3) 4% var(--space-5)}
+.guide-page .hero h1{font-size:clamp(30px,8.5vw,36px)}
+.guide-page .guide-hero-figure{margin-top:var(--space-3)}
+.guide-page .guide-hero-figure img{height:min(240px,51.75vw);max-height:240px}
+.guide-page .hero-description{margin-top:var(--space-4)}
 }
