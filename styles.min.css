@@ -29,3 +29,26 @@ img, input, select, textarea { max-width: 100%; }
   .scale-table th, .scale-table td,
   .length-table th, .length-table td { padding: 10px 8px; }
 }
+
+/* Figure rows 2026-12-18 - descriptive figures own row, never in a
+   narrow grid/flex column beside a section heading. */
+.erklaer-figure, .content-img, .guide-figure {
+  display: block; float: none; clear: both;
+  width: min(800px, 100%); max-width: 800px;
+  margin: clamp(28px, 4vw, 44px) auto;
+}
+main > .erklaer-figure { width: min(800px, 92%); }
+.section-heading, .faq-heading {
+  display: block; width: 100%; max-width: none;
+}
+.section-heading > p, .faq-heading > p { margin-top: 12px; }
+.faq-section { display: block; }
+.faq-list {
+  display: grid; align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+  gap: 16px; width: 100%; max-width: none;
+}
+.faq-list .faq-item { max-width: none; margin: 0; }
+.guide-page .faq-section > .section-heading,
+.guide-page .faq-section > .faq-heading,
+.guide-page .faq-section > .faq-list { max-width: none; }
