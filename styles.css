@@ -1522,3 +1522,169 @@ body { text-rendering: optimizeLegibility; }
 .guide-page .footer-hastle{display:inline-flex;align-items:center;gap:var(--space-2);font-weight:700;color:var(--green)}
 @media (max-width:680px){
 .eyebrow }
+
+/* No cards, text-led 2026-12-18 - sections read as text with dividers
+   and spacing, not boxed cards. Only the calculator input panel keeps a
+   minimal border. This block sits last so it wins at equal specificity. */
+.site-header { box-shadow: none; }
+.tools-section, .calculator-section { background: transparent; }
+.tools-section, .categories-section, .more-tools, .quick-examples,
+.table-section, .faq-section, .practice-section, .compare-section,
+.area-section, .scale-links-section, .ruler-section {
+  border-top: 1px solid var(--line);
+}
+/* Tool / example / category / why grids: text rows with dividers */
+.tool-grid, .example-strip { gap: 0 var(--space-6); }
+.cat-grid { gap: 0 var(--space-6); }
+.why-grid { gap: 0 var(--space-6); }
+.tool-card, a.tool-card, .tool-card--soon, .example-card, .cat-card,
+.why-item {
+  min-height: 0; padding: var(--space-4) 0; border: 0;
+  border-top: 1px solid var(--line); border-radius: 0;
+  background: transparent; box-shadow: none; transform: none;
+  animation: none;
+}
+.why-item { border-top-color: #426055; }
+a.tool-card:hover, .example-card:hover {
+  transform: none; box-shadow: none;
+}
+a.tool-card:hover .tool-title, .example-card:hover .example-title {
+  color: var(--green); text-decoration: underline;
+  text-underline-offset: 3px;
+}
+a.tool-card:active, .example-card:active { transform: none; }
+.tool-icon, a.tool-card .tool-icon, .tool-card--soon .tool-icon,
+.example-symbol, .why-icon {
+  width: auto; height: auto; border-radius: 0; background: transparent;
+  color: var(--green);
+}
+.why-icon { color: var(--orange-light); margin-bottom: var(--space-2); place-items: center start; }
+.tool-badge { padding: 0; border-radius: 0; background: transparent; }
+/* Hero visuals: plain text lines, no floating boxes */
+.hub-visual { align-items: stretch; gap: 0; }
+.hub-mini, .hub-mini:nth-child(1), .hub-mini:nth-child(2),
+.hub-mini:nth-child(3) {
+  width: 100%; padding: var(--space-4) 0; border-top: 1px solid var(--line);
+  border-radius: 0; background: transparent; box-shadow: none;
+  transform: none;
+}
+.map-card {
+  border: 0; border-radius: 0; background: transparent;
+  box-shadow: none; transform: none;
+}
+.floating-note {
+  border: 0; border-radius: 0; background: transparent;
+  box-shadow: none; transform: none;
+}
+.percent-card, .bmi-card, .tage-card, .stunden-card, .indexmiete-card,
+.quadratmeter-card, .schlafzyklus-card, .bg-card, .gs-card,
+.kredit-card {
+  padding: var(--space-4) 0; border-top: 1px solid var(--line);
+  border-radius: 0; background: transparent; box-shadow: none;
+}
+/* Calculator: one minimal input panel, aside as plain text */
+.calculator {
+  border: 1px solid var(--line); border-radius: 0; background: transparent;
+  box-shadow: none;
+}
+.calc-aside { background: transparent; border-left: 1px solid var(--line); }
+.aside-art { border-radius: 0; background: transparent; }
+.target-segmented, .mode-grid { border-radius: 0; background: transparent; }
+.seg-indicator { border-radius: 0; box-shadow: none; background: #eef1e6; }
+.mode-btn { border-radius: 0; }
+.mode-btn[aria-pressed="true"] { box-shadow: none; }
+.preset-chip {
+  border: 0; border-radius: 0; background: transparent;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.preset-chip:hover { background: transparent; color: var(--green-dark); }
+/* Result: highlighted text under a rule, not a panel */
+.result-panel {
+  padding: var(--space-4) 0 0; border-top: 2px solid var(--green);
+  border-radius: 0; background: transparent;
+}
+.result-panel.flash { animation: none; }
+.result-check { border-radius: 0; background: transparent; }
+.result-panel .copy-button { border-radius: 0; background: transparent; }
+/* Overview, formula, equations: ruled text */
+.overview-card {
+  padding: var(--space-4) 0 var(--space-4) var(--space-5);
+  border: 0; border-left: 3px solid var(--orange); border-radius: 0;
+  background: transparent;
+}
+.overview-card::after { display: none; }
+.overview-btn {
+  padding: var(--space-3) 0; border: 0;
+  border-bottom: 1px solid var(--line); border-radius: 0;
+  background: transparent;
+}
+.overview-btn-hero { box-shadow: none; }
+.formula-card {
+  padding: var(--space-4) 0; border: 0;
+  border-top: 1px solid #426055; border-bottom: 1px solid #426055;
+  border-radius: 0; background: transparent;
+}
+.step-equation { padding: 0; border-radius: 0; background: transparent; }
+/* Tables: paper background, row dividers only */
+.table-wrap {
+  border-radius: 0; background: transparent; box-shadow: none;
+}
+.scale-table tbody tr:nth-child(even),
+.length-table tbody tr:nth-child(even) { background: transparent; }
+.diagram-box { border-radius: 0; background: transparent; box-shadow: none; }
+.ruler-box {
+  padding: var(--space-4) 0; border-radius: 0; background: transparent;
+  box-shadow: none;
+}
+/* Scale links: text links, not chips */
+.scale-chip {
+  padding: var(--space-2) var(--space-2); border: 0; border-radius: 0;
+  background: transparent; text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.scale-chip:hover { border: 0; color: var(--green-dark); }
+.scale-chip[aria-current="page"] {
+  background: transparent; border: 0; color: var(--ink);
+  text-decoration: none;
+}
+.scale-carousel-btn {
+  border: 0; border-radius: 0; background: transparent;
+}
+/* Notes and callouts: plain text with an accent rule */
+.bmi-note, .tage-note, .stunden-note, .indexmiete-note,
+.quadratmeter-note, .schlafzyklus-note, .buergergeld-note,
+.grundsteuer-note, .kredit-note, .bruttonetto-note, .bn-jobnote {
+  padding: var(--space-4) 0 var(--space-4) var(--space-5);
+  border-left: 3px solid var(--orange); border-radius: 0;
+  background: transparent; box-shadow: none;
+}
+.human-callout {
+  border-radius: 0; background: transparent;
+  padding: var(--space-4) 0 var(--space-4) var(--space-5);
+}
+.human-figure {
+  padding: 0; border: 0; border-radius: 0; background: transparent;
+}
+.human-figure img, .guide-hero-figure img { border-radius: 8px; }
+.more-fields, .holiday-box, .check-row, .room-row {
+  padding: var(--space-4) 0; border: 0;
+  border-top: 1px solid var(--line); border-radius: 0;
+  background: transparent;
+}
+.ad-slot { border-radius: 0; background: transparent; }
+/* Author note: minimal text block under a divider, Hastle stays */
+.author-card {
+  padding: var(--space-5) 0 0; border-top: 1px solid var(--line);
+  border-radius: 0; background: transparent; color: var(--ink);
+}
+.author-card p { color: #4f5f56; }
+.author-card a { color: var(--orange-text); }
+.author-sign { color: var(--green); }
+.author-avatar { width: 56px; height: 56px; font-size: 22px; }
+@media (max-width: 900px) {
+  .calc-aside { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 680px) {
+  .tool-card, .example-card, .why-item { padding: var(--space-4) 0; }
+  .author-card { padding: var(--space-5) 0 0; }
+}

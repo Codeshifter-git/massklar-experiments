@@ -112,10 +112,10 @@ PHOTO_HEROES = {
                         'Die Waage wartet schon. Die Zahl allein sagt noch nichts über dich.'),
  'idealgewicht-berechnen': ('Läuferin sitzt auf einer Parkbank und bindet ihren Schuh, Wasserflasche daneben, leerer Weg davor',
                         'Erst die Schuhe binden, dann los. Gesund ist ein Bereich, kein Punkt.'),
- 'schlafzyklus-verstehen': ('Wecker auf dem Nachttisch, eine Person schläft abgewandt im Bett, Mondlicht fällt auf die Decke',
-                        'Der Wecker wartet schon. Wann er klingelt, entscheidet über deinen Morgen.'),
- 'tage-bis-rente': ('Ältere Hände streichen mit einem Stift einen Tag auf einem leeren Wandkalender durch, Garten vor dem Fenster',
-                        'Ein Strich, ein Tag weniger. So rückt die Rente näher.'),
+ 'schlafzyklus-verstehen': ('Frau schläft im Bett, Wecker auf dem Nachttisch zeigt kurz vor zwölf, Vollmond vor dem Fenster',
+                        'Kurz vor zwölf, und der Wecker wartet schon. Wann er klingelt, entscheidet über deinen Morgen.'),
+ 'tage-bis-rente': ('Ältere Hände halten eine Tasse auf einer Gartenbank, Kalender daneben mit rot eingekreistem 18., Lesebrille davor',
+                        'Der 18. ist eingekreist. Ein Datum, und die Tage dazwischen werden weniger.'),
 }
 changed=[]
 for slug,(motif,big,label,alt,cap,bg1,bg2) in GUIDES.items():
