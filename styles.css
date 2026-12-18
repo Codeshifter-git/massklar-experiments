@@ -1263,3 +1263,17 @@ body.has-cookie-banner .back-to-top { display: none; }
 .author-card a{color:var(--lime)}
 .author-sign{font-family:'Comic Sans MS',cursive;color:var(--orange-light)}
 @media(max-width:760px){.human-grid{grid-template-columns:1fr}.author-card{grid-template-columns:1fr}.author-avatar{width:64px;height:64px}}
+
+/* Inline SVG icons (pilot: home, hub, quadratmeter) - one stroke system */
+.icon { display: inline-block; flex: none; vertical-align: -3px; }
+.tool-arrow, .example-arrow { display: inline-flex; align-items: center; }
+.tool-arrow .icon, .example-arrow .icon { width: 16px; height: 16px; }
+.nav-dropdown-chevron { display: inline-flex; align-items: center; }
+.nav-dropdown-chevron .icon { width: 13px; height: 13px; vertical-align: 0; }
+.result-check .icon { width: 12px; height: 12px; vertical-align: 0; }
+.example-symbol .icon { width: 19px; height: 19px; vertical-align: 0; }
+.back-to-top .icon { width: 22px; height: 22px; vertical-align: 0; }
+.scale-carousel-btn { display: inline-grid; place-items: center; }
+.scale-carousel-btn .icon { width: 18px; height: 18px; vertical-align: 0; }
+.result-meta button .icon, .hero-actions .icon, .more-tools-link .icon,
+.button-primary .icon, .text-link .icon { margin-left: 6px; }
