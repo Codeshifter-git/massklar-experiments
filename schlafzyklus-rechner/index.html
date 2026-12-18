@@ -21,7 +21,7 @@
     <script>
       document.documentElement.classList.add('js');
     </script>
-    <link rel="stylesheet" href="../styles.min.css?v=47">
+    <link rel="stylesheet" href="../styles.min.css?v=51">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -93,8 +93,8 @@
           <h1>Schlafzyklus-Rechner.<br><span>Wach auf, wenn es passt.</span></h1>
           <p class="hero-description">Wecker 07:00, dann leg dich um 23:15 hin: 5 Zyklen à 90 Minuten plus 15 Minuten zum Einschlafen sind 7,5 Stunden Schlaf. Hier rechnest du deine Schlafenszeit aus der Weckzeit aus, oder andersherum.</p>
           <div class="hero-actions">
-            <a class="text-link" href="#rechner">Schlafenszeit finden ↓</a>
-            <a class="text-link" href="#tabelle">Tabelle ansehen ↓</a>
+            <a class="text-link" href="#rechner">Schlafenszeit finden <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 V20 M6 14 L12 20 L18 14"/></svg></a>
+            <a class="text-link" href="#tabelle">Tabelle ansehen <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 V20 M6 14 L12 20 L18 14"/></svg></a>
           </div>
         </div>
       </section>
@@ -167,14 +167,14 @@
 
               <p class="form-error" id="schlafzyklus-error" role="alert" hidden></p>
               <div class="calc-actions">
-              <button class="calculate-button" type="submit" id="schlafzyklus-calc-btn">Schlafenszeit finden ↗</button>
+              <button class="calculate-button" type="submit" id="schlafzyklus-calc-btn">Schlafenszeit finden <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></button>
             </div>
               <p class="live-hint">Du musst gar nicht erst auf den Knopf drücken: Sobald du tippst, steht das Ergebnis schon da.</p>
             </form>
             <p class="reset-row"><button type="button" class="reset-link" id="schlafzyklus-reset">Zurücksetzen</button></p>
 
             <div class="result-panel" id="schlafzyklus-result" aria-live="polite">
-              <p class="result-topline">DEIN ERGEBNIS ✓</p>
+              <p class="result-topline">DEIN ERGEBNIS <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6"/></svg></p>
               <p class="result-value" id="result-value">23:15</p>
               <p class="result-context" id="result-context">Wecker 07:00, 5 Zyklen à 90 Minuten, 15 Minuten zum Einschlafen: Leg dich um 23:15 hin (am Vortag), das sind 7,5 Stunden Schlaf.</p>
               <p class="result-also" id="result-also">3 Zyklen: 02:15 Uhr · 4 Zyklen: 00:45 Uhr · 6 Zyklen: 21:45 Uhr</p>
@@ -184,7 +184,7 @@
                 <button class="copy-button" id="schlafzyklus-copy" type="button">Ergebnis kopieren</button>
               </div>
             </div>
-            <p class="calc-note">Ein Schlafzyklus dauert 70–110 Minuten, 90 ist nur der Schnitt, die Zykluslänge lässt sich oben ändern. Quellen: Dement &amp; Kleitman 1957 (<a href="https://doi.org/10.1016/0013-4694(57)90088-3" target="_blank" rel="noopener">doi.org ↗</a>) · Schlafbedarf nach Alter: Hirshkowitz et al. 2015, National Sleep Foundation (<a href="https://pubmed.ncbi.nlm.nih.gov/29073412/" target="_blank" rel="noopener">PubMed ↗</a>).</p>
+            <p class="calc-note">Ein Schlafzyklus dauert 70–110 Minuten, 90 ist nur der Schnitt, die Zykluslänge lässt sich oben ändern. Quellen: Dement &amp; Kleitman 1957 (<a href="https://doi.org/10.1016/0013-4694(57)90088-3" target="_blank" rel="noopener">doi.org <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></a>) · Schlafbedarf nach Alter: Hirshkowitz et al. 2015, National Sleep Foundation (<a href="https://pubmed.ncbi.nlm.nih.gov/29073412/" target="_blank" rel="noopener">PubMed ↗</a>).</p>
 
             <div class="schlafzyklus-note">
               <h2>Nickerchen: 20–30 Minuten</h2>
@@ -357,7 +357,9 @@
             <p class="table-intro">Schlaf und Gewicht hängen zusammen: Was deine Zahl bedeutet, ordnet der Ratgeber <a href="../ratgeber/bmi-frauen-maenner/">BMI bei Frauen und Männern</a> ein.</p>
 
       <section class="faq-section" id="faq">
-        <div class="faq-heading"><p class="eyebrow">Häufige Fragen</p><h2>Was du noch<br><span>wissen solltest.</span></h2></div>
+        <section class="fazit"><h2>Fazit</h2><p>('Schlafzyklen und Schlafbedarf sind in der Schlafforschung beschrieben, Studien findest du bei PubMed.', 'https://pubmed.ncbi.nlm.nih.gov/', 'PubMed, Studien zur Schlafforschung')</p></section>
+<figure class="erklaer-figure"><img src="../assets/erklaer-schlafzyklus-rechner-1.svg" width="800" height="520" alt="In Zyklen schlafen: Einschlafen, 90 Minuten Zyklus, Wach aufwachen" loading="lazy"><figcaption>Ein Schlafzyklus dauert etwa 90 Minuten. Am Ende wachst du leichter auf.</figcaption></figure>
+<div class="faq-heading"><p class="eyebrow">Häufige Fragen</p><h2>Was du noch<br><span>wissen solltest.</span></h2></div>
         <div class="faq-list">
           <details class="faq-item">
             <summary>Wie lange dauert ein Schlafzyklus wirklich?</summary>
@@ -390,19 +392,20 @@
         </div>
       </section>
 
-      <section class="more-tools">
+      <section class="quellen"><h2>Quellen</h2><p>Schlafzyklen und Schlafbedarf sind in der Schlafforschung beschrieben, Studien findest du bei PubMed.</p><p><a href="https://pubmed.ncbi.nlm.nih.gov/" rel="noopener">PubMed, Studien zur Schlafforschung</a></p></section>
+<section class="more-tools">
         <div class="quick-title"><span class="eyebrow">Mehr Rechner</span><h2>Das gibt es noch bei maßklar.</h2></div>
         <div class="tool-grid">
-          <a class="tool-card" href="../massstabsrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="tool-text"><span class="tool-title">Maßstabsrechner</span><span class="tool-desc">Vom Plan in die echte Welt und zurück. Eine Zahl eintippen, um beide Längen zu sehen.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../altersrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M5 12h14v7a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7z"/><path d="M9 9V6M12 9V5M15 9V6"/></svg></span><span class="tool-text"><span class="tool-title">Altersrechner</span><span class="tool-desc">Wie alt bist du, auf den Tag genau? In Jahren, Monaten und Tagen, plus Countdown bis zum nächsten Geburtstag.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../prozentrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span class="tool-text"><span class="tool-title">Prozentrechner</span><span class="tool-desc">Rabatt, Erhöhung, Anteil, drei Zahlen, ein Ergebnis. Dauert ein paar Sekunden.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../bmi-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 20h8M4 7h16"/><path d="M6 7l-2 4h4l-2-4zM18 7l-2 4h4l-2-4z"/></svg></span><span class="tool-text"><span class="tool-title">BMI-Rechner</span><span class="tool-desc">Größe und Gewicht eintippen, Body-Mass-Index sehen und gleich dazu, wo du damit stehst.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../tage-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg></span><span class="tool-text"><span class="tool-title">Tage-Rechner</span><span class="tool-desc">Wie viele Tage sind es noch bis zum Urlaub? Zwei Daten wählen, fertig, mit Wochen, Arbeitstagen und Wochentag.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../stunden-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span class="tool-text"><span class="tool-title">Stunden-Rechner</span><span class="tool-desc">Von 8:00 bis 16:30, minus eine halbe Stunde Pause: Der Rechner zählt deine Arbeitszeit zusammen, auch nachts.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="../massstabsrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="tool-text"><span class="tool-title">Maßstabsrechner</span><span class="tool-desc">Vom Plan in die echte Welt und zurück. Eine Zahl eintippen, um beide Längen zu sehen.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../altersrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M5 12h14v7a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7z"/><path d="M9 9V6M12 9V5M15 9V6"/></svg></span><span class="tool-text"><span class="tool-title">Altersrechner</span><span class="tool-desc">Wie alt bist du, auf den Tag genau? In Jahren, Monaten und Tagen, plus Countdown bis zum nächsten Geburtstag.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../prozentrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span class="tool-text"><span class="tool-title">Prozentrechner</span><span class="tool-desc">Rabatt, Erhöhung, Anteil, drei Zahlen, ein Ergebnis. Dauert ein paar Sekunden.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../bmi-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 20h8M4 7h16"/><path d="M6 7l-2 4h4l-2-4zM18 7l-2 4h4l-2-4z"/></svg></span><span class="tool-text"><span class="tool-title">BMI-Rechner</span><span class="tool-desc">Größe und Gewicht eintippen, Body-Mass-Index sehen und gleich dazu, wo du damit stehst.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../tage-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg></span><span class="tool-text"><span class="tool-title">Tage-Rechner</span><span class="tool-desc">Wie viele Tage sind es noch bis zum Urlaub? Zwei Daten wählen, fertig, mit Wochen, Arbeitstagen und Wochentag.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../stunden-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span class="tool-text"><span class="tool-title">Stunden-Rechner</span><span class="tool-desc">Von 8:00 bis 16:30, minus eine halbe Stunde Pause: Der Rechner zählt deine Arbeitszeit zusammen, auch nachts.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
 </div>
-        <p class="more-tools-link"><a href="../">Alle Rechner ansehen <span aria-hidden="true">→</span></a></p>
+        <p class="more-tools-link"><a href="../">Alle Rechner ansehen <span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 H20 M14 6 L20 12 L14 18"/></svg></span></a></p>
       </section>
-    </main>
+    <figure class="erklaer-figure"><img src="../assets/erklaer-schlafzyklus-rechner-2.svg" width="800" height="520" alt="Rückwärts vom Wecker: Weckzeit, Zyklen zurück, Schlafenszeit" loading="lazy"><figcaption>Vom Wecker rückwärts zählen. So findest du deine Schlafenszeit.</figcaption></figure></main>
 
     <footer class="site-footer">
       <div class="footer-main">
@@ -453,7 +456,7 @@
       <p class="footer-note">Hinweis: Die Rechner und Informationen auf maßklar-rechner.de dienen nur der allgemeinen Orientierung. Die Ergebnisse können je nach persönlicher Situation und Rechtslage abweichen und ersetzen keine professionelle Steuer-, Rechts-, Finanz- oder medizinische Beratung.</p>
     </footer>
 
-    <button class="back-to-top" id="back-to-top" type="button" aria-label="Nach oben scrollen">↑</button>
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Nach oben scrollen"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 V4 M6 10 L12 4 L18 10"/></svg></button>
     <script>
       document.querySelector("#current-year").textContent = new Date().getFullYear();
     </script>

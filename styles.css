@@ -1688,3 +1688,73 @@ a.tool-card:active, .example-card:active { transform: none; }
   .tool-card, .example-card, .why-item { padding: var(--space-4) 0; }
   .author-card { padding: var(--space-5) 0 0; }
 }
+
+/* ConcreteCalc structure 2026-12-18 - wide container, big section
+   heads, alternating tint, CTA band. Guide above-fold exempt. */
+body { font-size: 17px; }
+.hero { padding: 96px max(32px, calc((100% - 1280px)/2)) 80px; }
+.hero h1 { font-size: clamp(48px, 5.6vw, 72px); line-height: 1.04; letter-spacing: -0.03em; }
+.hero-description { max-width: 560px; font-size: 20px; line-height: 1.6; }
+.tools-section, .categories-section, .why-section, .table-section,
+.quick-examples, .practice-section, .compare-section, .area-section,
+.scale-links-section, .ruler-section, .guide-section,
+.overview-section, .calculator-section {
+  padding-top: 96px; padding-bottom: 96px;
+  padding-left: max(32px, calc((100% - 1280px)/2));
+  padding-right: max(32px, calc((100% - 1280px)/2));
+}
+.calculator-section { padding-top: 48px; background: #eef1e6; }
+main > section:nth-of-type(even):not(.why-section):not(.guide-section):not(.hero):not(.faq-section) {
+  background: #eef1e6;
+}
+.section-heading, .quick-title { max-width: 820px; margin-bottom: 48px; }
+.section-heading h2, .quick-title h2, .faq-heading h2 {
+  font-size: clamp(34px, 3.6vw, 46px); line-height: 1.12; letter-spacing: -0.02em;
+}
+.section-heading > p { font-size: 19px; line-height: 1.6; max-width: 720px; }
+.calculator { background: var(--white); border-radius: 12px; }
+.faq-section { padding: 96px max(32px, calc((100% - 1280px)/2)); gap: 0 72px; }
+.faq-list summary { font-size: 19px; padding: 24px 4px; }
+.faq-list details p { font-size: 16px; max-width: 760px; }
+.more-tools { background: #eef1e6; padding: 96px max(32px, calc((100% - 1280px)/2)); }
+.footer-main { padding: 80px max(32px, calc((100% - 1280px)/2)) 48px; gap: 48px; }
+.footer-bottom, .footer-note { padding-left: max(32px, calc((100% - 1280px)/2)); padding-right: max(32px, calc((100% - 1280px)/2)); }
+.guide-page .hero { padding: var(--space-3) max(4%,calc((100% - 800px)/2)) var(--space-5); }
+.guide-page .hero h1 { font-size: clamp(34px,4vw,44px); line-height: 1.12; }
+@media (max-width: 900px) {
+  .hero { padding: 64px 20px 48px; }
+  .tools-section, .categories-section, .why-section, .table-section,
+  .quick-examples, .practice-section, .compare-section, .area-section,
+  .scale-links-section, .ruler-section, .guide-section,
+  .overview-section, .calculator-section, .faq-section, .more-tools {
+    padding-top: 64px; padding-bottom: 64px; padding-left: 20px; padding-right: 20px;
+  }
+  .calculator-section { padding-top: 32px; }
+  .faq-section { gap: 32px 0; }
+  .footer-main { padding: 56px 20px 40px; }
+  .guide-page .hero { padding: var(--space-3) 4% var(--space-5); }
+  .guide-page .hero h1 { font-size: clamp(30px,8.5vw,36px); }
+}
+
+/* Hub hero photo 2026-12-18 - photo beside hero copy, calculator
+   stays above the fold. No card frame, caption under image. */
+.tool-page .hub-hero { grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr); gap: var(--space-7); align-items: center; padding: var(--space-6) max(32px, calc((100% - 1180px) / 2)) var(--space-5); }
+.hub-hero-figure { margin: 0; }
+.hub-hero-figure img { display: block; width: 100%; height: 248px; object-fit: cover; object-position: center; border-radius: 8px; }
+.hub-hero-figure figcaption { margin-top: var(--space-2); color: var(--muted); font-size: 14px; line-height: 1.5; }
+@media (max-width: 900px) {
+  .tool-page .hub-hero { grid-template-columns: 1fr; gap: var(--space-5); padding: var(--space-5) 20px var(--space-4); }
+  .hub-hero-figure img { height: 200px; }
+}
+@media (max-width: 680px) {
+  .hub-hero-figure { margin-top: var(--space-4); }
+  .hub-hero-figure img { height: 144px; }
+  .hub-hero-figure figcaption { font-size: 13px; }
+}
+.erklaer-figure{max-width:800px;margin:32px auto}.erklaer-figure img{width:100%;height:auto;display:block;border-radius:8px}.erklaer-figure figcaption{margin-top:8px}.ui-icon{vertical-align:-2px}
+
+.home-hero-figure{margin:0}.home-hero-figure img{width:100%;height:auto;display:block;border-radius:8px}.home-hero-figure figcaption{margin-top:8px;font-size:14px;line-height:1.6}
+
+.home-hero-figure{margin:0}.home-hero-figure img{width:100%;height:auto;display:block;border-radius:8px}.home-hero-figure figcaption{margin-top:8px;font-size:14px;line-height:1.6}@media(max-width:860px){.home-hero-figure img{height:140px;object-fit:cover}}
+
+.home-hero-figure{margin:0}.home-hero-figure img{width:100%;height:auto;display:block;border-radius:8px}.home-hero-figure figcaption{margin-top:8px;font-size:14px;line-height:1.6}.erklaer-figure{width:min(800px,92%)}@media(max-width:860px){.home-hero-figure img{height:140px;object-fit:cover}}

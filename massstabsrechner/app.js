@@ -115,7 +115,7 @@ function setTarget(next, { save = true } = {}) {
   calculateButton.textContent = ` ${next === "scale" ? "Maßstab" : next === "drawing" ? "Länge auf dem Plan" : "Echte Länge"} berechnen `;
   const arrow = document.createElement("span");
   arrow.setAttribute("aria-hidden", "true");
-  arrow.textContent = "↗";
+  arrow.innerHTML = '<svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>';
   calculateButton.append(arrow);
   errorMessage.hidden = true;
   if (save) saveState();
@@ -326,6 +326,7 @@ function formatRealLength(realCm) {
   return `${format(realCm)} cm`;
 }
 function renderLengthTable() {
+  if (!lengthTableScale) return;
   const scale = Number(scaleInput.value);
   if (!Number.isFinite(scale) || scale <= 0) return; // keep the last good table
   lengthTableScale.textContent = `1:${format(scale)}`;
@@ -359,6 +360,7 @@ const compareValue = document.querySelector("#compare-result-value");
 const compareContext = document.querySelector("#compare-result-context");
 const compareFormula = document.querySelector("#compare-result-formula");
 function compareScales(silent = false) {
+  if (!compareLength) return;
   compareError.hidden = true;
   const length = Number(compareLength.value);
   const scaleA = Number(compareScaleA.value);
@@ -381,11 +383,11 @@ function compareScales(silent = false) {
   compareFormula.textContent = `${format(length)} ${unit} × (${format(scaleA)} ÷ ${format(scaleB)}) = ${resultText}`;
   comparePanel.hidden = false;
 }
-for (const el of [compareLength, compareUnit, compareScaleA, compareScaleB]) {
+for (const el of [compareLength, compareUnit, compareScaleA, compareScaleB].filter(Boolean)) {
   el.addEventListener("input", () => compareScales(true));
   el.addEventListener("change", () => compareScales(true));
 }
-document.querySelector("#compare-form").addEventListener("submit", (event) => {
+document.querySelector("#compare-form")?.addEventListener("submit", (event) => {
   event.preventDefault();
   compareScales();
 });
@@ -396,10 +398,10 @@ copyButton.addEventListener("click", async (event) => {
     await navigator.clipboard.writeText(`${resultValue.textContent} - ${resultContext.textContent}`);
     // Fill-then-confirm: button fills green, then restores.
     copyButton.classList.add("copied");
-    copyButton.textContent = "Kopiert ✓";
+    copyButton.innerHTML = 'Kopiert <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6"/></svg>';
     window.setTimeout(() => {
       copyButton.classList.remove("copied");
-      copyButton.innerHTML = 'Ergebnis kopieren <span aria-hidden="true">⧉</span>';
+      copyButton.innerHTML = 'Ergebnis kopieren <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9 H20 V20 H9 Z M5 15 H4 V4 H15 V5"/></svg>';
     }, 1600);
   } catch {
     errorMessage.textContent = "Kopieren geht in diesem Browser leider nicht. Markiere das Ergebnis und kopiere es selbst.";
@@ -495,12 +497,12 @@ function loadRuler() {
   rulerSlider.value = String(value);
   renderRuler(value);
 }
-rulerSlider.addEventListener("input", () => renderRuler(Number(rulerSlider.value)));
-rulerReset.addEventListener("click", () => {
+rulerSlider?.addEventListener("input", () => renderRuler(Number(rulerSlider.value)));
+rulerReset?.addEventListener("click", () => {
   rulerSlider.value = String(RULER_DEFAULT);
   renderRuler(RULER_DEFAULT);
 });
-loadRuler();
+if (rulerSlider) loadRuler();
 
 // Link teilen: kopiert die Adresse mit den eingetippten Werten.
 const shareButton = document.querySelector("#share-button");
@@ -508,10 +510,10 @@ shareButton.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(location.href);
     shareButton.classList.add("copied");
-    shareButton.textContent = "Link kopiert ✓";
+    shareButton.innerHTML = 'Link kopiert <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6"/></svg>';
     window.setTimeout(() => {
       shareButton.classList.remove("copied");
-      shareButton.innerHTML = 'Link teilen <span aria-hidden="true">↗</span>';
+      shareButton.innerHTML = 'Link teilen <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>';
     }, 1600);
   } catch {
     errorMessage.textContent = "Kopieren geht in diesem Browser leider nicht. Kopiere die Adresse oben aus der Adressleiste.";

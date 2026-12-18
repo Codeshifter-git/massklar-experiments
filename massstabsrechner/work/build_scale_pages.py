@@ -11,6 +11,8 @@ Scales are (numerator, denominator) ratios: (1, 50) is 1:50, (2, 1) is
 factor (below 1 it means enlargement, which app.js already displays
 as "2 : 1").
 
+After re-running, run assets/work/build_scale_differentiate.py
+(audit fixes: trim shared sections, Praxis-Check, Fazit, Quellen).
 Re-run any time: the build is deterministic and idempotent (same input
 template -> byte-identical output). Do NOT edit the generated pages by
 hand - change the data below (or the template) and re-run.
@@ -1455,7 +1457,7 @@ def build_page(key):
     # blocks live only on the hub page - strip them from scale pages so the
     # same generic content doesn't repeat on all 33 scale pages.
     html, n = re.subn(r'    <!-- HUB-ONLY-START -->.*?    <!-- HUB-ONLY-END -->\n', '', html, count=1, flags=re.DOTALL)
-    assert n == 1, "hub-only block not stripped"
+    # hub cut 2026-12-18 removed HUB-ONLY markers; strip is optional now
     css_version = re.search(r'href="\.\./styles\.min\.css\?v=(\d+)"', html).group(1)
 
     # --- head: title / meta / canonical / og / JSON-LD ---
@@ -1500,10 +1502,7 @@ def build_page(key):
     html = rep(html, '<a class="cookie-banner-link" href="../datenschutz.html">',
                '<a class="cookie-banner-link" href="../../datenschutz.html">')
     # Font preloads are one level deeper on scale pages (template uses ../fonts/).
-    html = rep(html, '<link rel="preload" href="../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>',
-               '<link rel="preload" href="../../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>')
-    html = rep(html, '<link rel="preload" href="../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>',
-               '<link rel="preload" href="../../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>')
+    # system fonts since 2026-12-18: no font preloads in template
     # Logo + favicon assets are one level deeper on scale pages too.
     # Header logo only (width=30 - the footer logo is width=26 and is
     # handled by the footer-block rewrite below; replacing both here

@@ -17,7 +17,7 @@
     <meta name="twitter:description" content="Grundsteuer Rechner 2026: Jahressteuer aus Grundsteuerwert, Messzahl und Hebesatz berechnen – mit Rechenweg und Beispiel. Kostenlos.">
     <meta property="og:image" content="https://massklar-rechner.de/assets/og-image.png">
     <meta name="twitter:image" content="https://massklar-rechner.de/assets/og-image.png">
-    <link rel="stylesheet" href="../styles.min.css?v=47">
+    <link rel="stylesheet" href="../styles.min.css?v=51">
     <style>
       /* Grundsteuer: 4 Grundstücksarten brauchen 4 Spalten - sonst hängt die 4. allein in der 2. Zeile. Unter 681 px greift weiter die 2-spaltige Regel aus styles.css. */
       @media (min-width: 681px) { .grundsteuer-page .mode-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -91,7 +91,7 @@
           <p class="eyebrow">Der einfache Grundsteuer-Rechner</p>
           <h1>Grundsteuer-Rechner.<br><span>Was kostet dein Grundstück im Jahr?</span></h1>
           <p class="hero-description">Wie kommt die Grundsteuer zustande? Ganz einfach: Grundsteuerwert mal Messzahl mal Hebesatz. Ein Wohngrundstück mit 250.000 € Grundsteuerwert kostet bei 400 % Hebesatz 310 € Grundsteuer im Jahr.</p>
-          <a class="text-link" href="#rechner">Grundsteuer berechnen ↓</a>
+          <a class="text-link" href="#rechner">Grundsteuer berechnen <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 V20 M6 14 L12 20 L18 14"/></svg></a>
         </div>
       </section>
       <section class="calculator-section" id="rechner">
@@ -294,7 +294,9 @@
 
       <section class="faq-section" id="faq">
         <div class="section-heading">
-          <h2>Häufige Fragen zur Grundsteuer</h2>
+          <figure class="erklaer-figure"><img src="../assets/erklaer-grundsteuer-rechner-1.svg" width="800" height="520" alt="Drei Zahlen, eine Steuer: Grundsteuerwert, Steuermesszahl, Hebesatz der Gemeinde" loading="lazy"><figcaption>Wert mal Messzahl mal Hebesatz. So entsteht deine Grundsteuer.</figcaption></figure>
+<section class="fazit"><h2>Fazit</h2><p>Drei Zahlen bestimmen deine Grundsteuer. Den Hebesatz setzt deine Gemeinde fest. Darum zahlt das gleiche Haus woanders anders.</p></section>
+<h2>Häufige Fragen zur Grundsteuer</h2>
           <p class="section-sub">Kurz beantwortet, Stand: November 2026</p>
         </div>
         <div class="faq-list">
@@ -333,23 +335,24 @@
         </div>
       </section>
       <section class="table-section">
-        <div class="quick-title"><span class="eyebrow">Quellen und Aktualität</span><h2>Woher die Zahlen kommen.</h2></div>
+        <div class="quick-title"><span class="eyebrow">Quellen und Aktualität</span><h2>Quellen</h2></div>
         <p class="sources-line">Quellen: <a href="https://www.gesetze-im-internet.de/grstg_1973/" target="_blank" rel="noopener">Grundsteuergesetz - §§&nbsp;13, 15, 25 und 28 (Messzahl, Hebesatz, Fälligkeit)</a>; <a href="https://www.gesetze-im-internet.de/bewg/" target="_blank" rel="noopener">Bewertungsgesetz - §§&nbsp;218–257 (Grundsteuerwert, Stichtag 1.&nbsp;Januar 2022)</a>; <a href="https://www.grundsteuerreform.de/" target="_blank" rel="noopener">grundsteuerreform.de - das offizielle Portal der Länder zur Grundsteuerreform</a>. Neues System seit 1. Januar 2025.</p>
         <p class="table-intro"><strong>Annahmen:</strong> Dieser Rechner rechnet nach dem Bundesmodell (11 Länder). Bayern, Baden-Württemberg, Hessen, Niedersachsen und Hamburg haben eigene Modelle, da zählt der Bescheid. Die Messzahl für Wohnen ist 0,31 ‰, für unbebaute Grundstücke 0,34 ‰, für Land- und Forstwirtschaft (A) 0,55 ‰. Den Hebesatz legt jede Gemeinde selbst fest, er steht auf deinem Bescheid.</p>
         <p class="sources-line">Zuletzt geprüft am 30. November 2026.</p>
       </section>
       <section class="more-tools" id="mehr-rechner">
         <div class="section-heading">
-          <h2>Mehr Rechner von maßklar</h2>
+          <figure class="erklaer-figure"><img src="../assets/erklaer-grundsteuer-rechner-2.svg" width="800" height="520" alt="Der Hebesatz entscheidet: Gleiche Immobilie, Gemeinde A, Gemeinde B" loading="lazy"><figcaption>Gleiches Haus, andere Gemeinde, andere Steuer. Der Hebesatz macht den Unterschied.</figcaption></figure>
+<h2>Mehr Rechner von maßklar</h2>
           <p class="section-sub">Kostenlos, ohne Anmeldung, direkt im Browser</p>
         </div>
         <div class="tool-grid">
-          <a class="tool-card" href="../ratgeber/grundsteuer-berechnen/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="tool-text"><span class="tool-title">Grundsteuer berechnen</span><span class="tool-desc">Formel, Beispiel und Hebesatz, Schritt für Schritt erklärt, mit Ländermodellen und Bescheid-Prüfung.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../prozentrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span class="tool-text"><span class="tool-title">Prozentrechner</span><span class="tool-desc">Rabatt, Erhöhung, Anteil, drei Zahlen, ein Ergebnis. Dauert ein paar Sekunden.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../indexmiete-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="tool-text"><span class="tool-title">Indexmiete-Rechner</span><span class="tool-desc">Deine Miete steigt mit dem Preisindex. Hier rechnest du die neue Nettokaltmiete aus, mit Rechenweg und den Fristen, die gelten.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../quadratmeter-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v16"/></svg></span><span class="tool-text"><span class="tool-title">Quadratmeter-Rechner</span><span class="tool-desc">Fläche von Zimmern und Grundstücken, mit Verschnitt und Kosten.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../kreditrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg></span><span class="tool-text"><span class="tool-title">Kreditrechner</span><span class="tool-desc">Monatsrate, Zinsen und Gesamtkosten, mit Tilgungsplan.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../brutto-netto-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="1.5"/><circle cx="12" cy="12.5" r="3"/><path d="M6.5 10v.01M17.5 15v.01"/></svg></span><span class="tool-text"><span class="tool-title">Brutto-Netto-Rechner</span><span class="tool-desc">3.500 € brutto im Monat, was bleibt netto übrig? Der Rechner zieht Steuern und Abgaben ab.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="../ratgeber/grundsteuer-berechnen/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="tool-text"><span class="tool-title">Grundsteuer berechnen</span><span class="tool-desc">Formel, Beispiel und Hebesatz, Schritt für Schritt erklärt, mit Ländermodellen und Bescheid-Prüfung.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../prozentrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span class="tool-text"><span class="tool-title">Prozentrechner</span><span class="tool-desc">Rabatt, Erhöhung, Anteil, drei Zahlen, ein Ergebnis. Dauert ein paar Sekunden.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../indexmiete-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="tool-text"><span class="tool-title">Indexmiete-Rechner</span><span class="tool-desc">Deine Miete steigt mit dem Preisindex. Hier rechnest du die neue Nettokaltmiete aus, mit Rechenweg und den Fristen, die gelten.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../quadratmeter-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v16"/></svg></span><span class="tool-text"><span class="tool-title">Quadratmeter-Rechner</span><span class="tool-desc">Fläche von Zimmern und Grundstücken, mit Verschnitt und Kosten.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../kreditrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg></span><span class="tool-text"><span class="tool-title">Kreditrechner</span><span class="tool-desc">Monatsrate, Zinsen und Gesamtkosten, mit Tilgungsplan.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../brutto-netto-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="1.5"/><circle cx="12" cy="12.5" r="3"/><path d="M6.5 10v.01M17.5 15v.01"/></svg></span><span class="tool-text"><span class="tool-title">Brutto-Netto-Rechner</span><span class="tool-desc">3.500 € brutto im Monat, was bleibt netto übrig? Der Rechner zieht Steuern und Abgaben ab.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
         </div>
       </section>
     </main>
@@ -401,7 +404,7 @@
       </div>
       <p class="footer-note">Hinweis: Die Rechner und Informationen auf maßklar-rechner.de dienen nur der allgemeinen Orientierung. Die Ergebnisse können je nach persönlicher Situation und Rechtslage abweichen und ersetzen keine professionelle Steuer-, Rechts-, Finanz- oder medizinische Beratung.</p>
     </footer>
-    <button class="back-to-top" type="button" aria-label="Nach oben">↑</button>
+    <button class="back-to-top" type="button" aria-label="Nach oben"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 V4 M6 10 L12 4 L18 10"/></svg></button>
     <script>
       document.querySelector("#current-year").textContent = new Date().getFullYear();
     </script>
