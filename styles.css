@@ -2451,3 +2451,111 @@ img, svg, table { max-width: 100%; }
 @media (max-width: 900px) {
   .faq-section, .guide-section { grid-template-columns: 1fr; }
 }
+
+/* Page overview pill 2026-12-18 - fixed bottom right, panel about
+   the currently open page. Distinction panel, generous spacing. */
+.overview-pill { position: fixed; right: 16px; bottom: 16px; z-index: 55;
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 52px; padding: 12px 22px; border: 0; border-radius: 999px;
+  background: var(--green-dark); color: #fffefa;
+  font: 700 16px var(--sans); cursor: pointer;
+  box-shadow: 0 12px 28px #293e3038;
+  transition: background .2s ease, transform .2s ease; }
+.overview-pill:hover { background: var(--green); transform: translateY(-2px); }
+.overview-pill:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.overview-pill .overview-dot { width: 10px; height: 10px; border-radius: 50%;
+  background: var(--orange); flex: none; }
+.overview-panel { position: fixed; right: 16px; bottom: 80px; z-index: 56;
+  width: min(400px, calc(100vw - 32px));
+  max-height: min(640px, calc(100dvh - 112px)); overflow-y: auto;
+  background: var(--surface); color: var(--ink, #1d2925);
+  border: 1px solid var(--panel-line); border-top: 5px solid var(--orange);
+  border-radius: 20px; box-shadow: 0 24px 56px #293e3040;
+  padding: 28px 28px 24px; }
+.overview-panel[hidden] { display: none; }
+.overview-head { display: flex; align-items: flex-start; gap: 16px; }
+.overview-head h2 { font-size: 26px; line-height: 1.15; margin: 0 0 8px; }
+.overview-close { margin-left: auto; flex: none; width: 40px; height: 40px;
+  border: 1px solid var(--panel-line); border-radius: 50%;
+  background: var(--surface); color: inherit; font-size: 20px;
+  line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.overview-close:hover { background: #eef1e6; }
+.overview-close:focus-visible, .overview-panel a:focus-visible {
+  outline: 3px solid var(--orange); outline-offset: 2px; }
+.overview-panel p { font-size: 16px; line-height: 1.65; margin: 0 0 16px; }
+.overview-panel h3 { font-size: 15px; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--green);
+  margin: 24px 0 10px; }
+.overview-links { list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 4px; }
+.overview-links a { display: block; padding: 9px 12px; border-radius: 10px;
+  font-weight: 600; text-decoration: none; }
+.overview-links a:hover { background: #eef1e6; }
+.overview-how { margin: 0; padding-left: 22px; display: grid; gap: 8px;
+  font-size: 16px; line-height: 1.6; }
+.overview-foot { margin-top: 24px; padding-top: 18px;
+  border-top: 1px solid var(--panel-line); font-size: 15px; }
+.overview-foot p { margin: 0 0 8px; }
+/* Back-to-top sits above the pill, never on it (inline JS sets bottom
+   near the footer, the translate keeps the clearance). */
+.back-to-top.is-visible { transform: translateY(-68px); }
+body.has-cookie-banner .overview-pill,
+body.has-cookie-banner .overview-panel { display: none; }
+@media (max-width: 680px) {
+  .overview-pill { right: 12px; bottom: 12px; min-height: 50px;
+    padding: 11px 20px; }
+  .overview-panel { left: 0; right: 0; bottom: 0; width: auto;
+    max-height: 86dvh; border-radius: 22px 22px 0 0;
+    padding: 24px 20px 28px; }
+  .back-to-top.is-visible { transform: translateY(-64px); }
+}
+@media print { .overview-pill, .overview-panel { display: none !important; } }
+/* Page-overview panel content: type badge, summary, key chips, TOC. */
+.overview-eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--green); margin: 0 0 6px; }
+.overview-head h2.overview-page-title { font-size: 23px; line-height: 1.25; }
+.overview-type { display: inline-block; padding: 4px 12px; border-radius: 999px;
+  background: #eef1e6; border: 1px solid var(--panel-line);
+  font-size: 14px; font-weight: 700; color: var(--green-dark);
+  margin: 2px 0 14px; }
+.overview-summary { font-size: 16px; line-height: 1.65; margin: 0 0 6px; }
+.overview-meta { font-size: 14px; color: var(--muted, #5a6a61);
+  margin: 0 0 4px; }
+.overview-chips { list-style: none; margin: 14px 0 2px; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 8px; }
+.overview-chips a { display: inline-block; padding: 7px 14px;
+  border-radius: 999px; border: 1px solid var(--green);
+  font-size: 14px; font-weight: 700; text-decoration: none; }
+.overview-chips a:hover { background: var(--green); color: #fffefa; }
+.overview-toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px;
+  counter-reset: overview-toc; }
+.overview-toc a { display: flex; gap: 10px; align-items: baseline;
+  padding: 8px 12px; border-radius: 10px; font-weight: 600;
+  text-decoration: none; line-height: 1.45; }
+.overview-toc a::before { counter-increment: overview-toc;
+  content: counter(overview-toc); flex: none; min-width: 22px; height: 22px;
+  display: inline-grid; place-items: center; border-radius: 50%;
+  background: #eef1e6; color: var(--green-dark);
+  font-size: 12px; font-weight: 800; transform: translateY(3px); }
+.overview-toc a:hover { background: #eef1e6; }
+
+/* Full CSS QA fixes 2026-12-18 */
+.scale-table th, .scale-table td, .length-table th, .length-table td {
+  white-space: normal; overflow-wrap: break-word; hyphens: auto; }
+.table-wrap { max-width: 100%; }
+img, input, select, textarea { max-width: 100%; }
+.calculator, .calc-main, .calc-aside { min-width: 0; }
+.back-to-top { margin-bottom: 72px; }
+.back-to-top.is-visible { transform: translateY(0); }
+.hub-mini-label, .formula-card span, .formula-card .formula-eyebrow,
+.map-card-top, .aside-number, .art-label, .percent-card-top, .bmi-card-top,
+.tage-card-top, .stunden-card-top, .indexmiete-card-top,
+.quadratmeter-card-top, .schlafzyklus-card-top, .bg-card-top,
+.gs-card-top, .kredit-card-top { font-size: 11px; }
+@media (max-width: 680px) {
+  .back-to-top { margin-bottom: 68px; }
+  .back-to-top.is-visible { transform: translateY(0); }
+  .scale-table, .length-table { font-size: 13px; }
+  .scale-table th, .scale-table td,
+  .length-table th, .length-table td { padding: 10px 8px; }
+}

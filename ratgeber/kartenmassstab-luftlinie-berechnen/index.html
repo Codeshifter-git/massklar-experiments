@@ -59,7 +59,7 @@
       .example-math { color: var(--ink); font: 500 16px/1.7 var(--mono); }
       .example-math strong { color: var(--green); }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=55">
+    <link rel="stylesheet" href="../../styles.min.css?v=58">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -380,13 +380,13 @@
 
       <section class="table-section">
         <figure class="erklaer-figure"><img src="../../assets/erklaer-guide-kartenmassstab-luftlinie-berechnen.svg" width="800" height="520" alt="Von der Karte in die Luftlinie: Strecke auf der Karte, Mal Maßstabszahl, Kilometer in echt" loading="lazy"><figcaption>Auf der Karte sind es Zentimeter. In echt läufst du dafür Stunden.</figcaption></figure>
-<div class="quick-title"><span class="eyebrow">Zusammenfassung</span><h2>Fazit</h2></div>
+<div class="quick-title"><span class="eyebrow">Zusammenfassung</span><h2 id="fazit">Fazit</h2></div>
         <p class="table-intro">Die Luftlinie ist die gerade, kürzeste Strecke zwischen zwei Punkten, die Route ist fast immer länger. Auf der Karte misst du sie mit dem Lineal, einen kurvigen Weg mit Faden und Lineal. Dann gilt: Zentimeter mal Maßstabszahl, geteilt durch 100.000, ergibt die Kilometer.</p>
 <p class="table-intro">Bei 1:25.000 ist 1 cm genau 0,25 km, bei 1:50.000 sind es 0,5 km, bei 1:100.000 genau 1 km. Wer die Nullen in Ruhe zählt, kann auf jeder Karte sicher die Luftlinie berechnen.</p>
       </section>
 
       <section class="faq-section">
-        <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p><h2>Fragen zur Luftlinie und zur Karte.</h2></div>
+        <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p><h2 id="fragen-zur-luftlinie-und-zur-karte">Fragen zur Luftlinie und zur Karte.</h2></div>
         <div class="faq-list">
           <details><summary>Was ist der Unterschied zwischen Luftlinie und Wegstrecke?</summary><p>Die Luftlinie ist die kürzeste, gerade Verbindung zwischen zwei Punkten. Die Wegstrecke folgt Straße oder Weg mit allen Kurven und ist fast immer länger, oft grob um ein Fünftel bis zwei Fünftel.</p></details>
           <details><summary>Wie kann ich die Luftlinie messen?</summary><p>Mit dem Lineal, gerade von Punkt zu Punkt auf der Karte. Lies die Zentimeter ab und rechne sie mit dem Kartenmaßstab in Kilometer um. Bei 1:50.000 sind 12 cm zum Beispiel 6 km.</p></details>
@@ -509,5 +509,65 @@
     <script src="../../assets/webmcp.min.js?v=4" defer></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
     <script src="/assets/time.js" defer></script>
-  </body>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: Luftlinie berechnen. Mit Lineal und Kartenmaßstab.">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">Luftlinie berechnen. Mit Lineal und Kartenmaßstab.</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Ratgeber</span>
+  <p class="overview-summary">Sagen wir, du planst eine Wanderung und breitest die Papierkarte aus.</p>
+  <p class="overview-meta">Von Hastle · Veröffentlicht am 12. Dezember 2026 · Aktualisiert am 12. Dezember 2026</p>
+  <p class="overview-meta">Erklärung mit Beispielen, Fazit und Fragen.</p>
+  <ul class="overview-chips"><li><a href="#fazit">Fazit</a></li><li><a href="#fragen-zur-luftlinie-und-zur-karte">Fragen</a></li><li><a href="#quellen">Quellen</a></li></ul>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#bedeutung">Gerade durch die Luft, ohne Umweg.</a></li><li><a href="#messen">Lineal für gerade, Faden für kurvig.</a></li><li><a href="#formel">Eine Zeile, mehr ist es nicht.</a></li><li><a href="#beispiele">Drei Karten, drei Entfernungen.</a></li><li><a href="#tabelle">Zentimeter rein, Kilometer raus.</a></li><li><a href="#fehler">Drei Fehler, die fast jeder macht.</a></li><li><a href="#ueben">Jetzt bist du dran.</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#fragen-zur-luftlinie-und-zur-karte">Fragen zur Luftlinie und zur Karte.</a></li><li><a href="#quellen">Quellen</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="../../ratgeber/massstab-berechnen/">Maßstab berechnen</a></li><li><a href="../../ratgeber/modellgroesse-berechnen/">Modellgröße berechnen</a></li><li><a href="../../ratgeber/hundealter-berechnen/">Hundealter berechnen</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill 2026-12-18: open/close, Esc, focus back to
+   pill, in-page links close the panel so the section is visible. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  function setOpen(open) {
+    panel.hidden = !open;
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+  }
+  pill.addEventListener('click', function () { setOpen(panel.hidden); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+</body>
 </html>

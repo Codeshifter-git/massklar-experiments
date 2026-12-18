@@ -59,7 +59,7 @@
       .example-math { color: var(--ink); font: 500 16px/1.7 var(--mono); }
       .example-math strong { color: var(--green); }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=55">
+    <link rel="stylesheet" href="../../styles.min.css?v=58">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -435,13 +435,13 @@
 
       <section class="table-section">
         <figure class="erklaer-figure"><img src="../../assets/erklaer-guide-idealgewicht-berechnen.svg" width="800" height="520" alt="Idealgewicht ist ein Bereich: Unterer Wert, Wohlfühlbereich, Oberer Wert" loading="lazy"><figcaption>Es gibt nicht die eine richtige Zahl. Ein Bereich ist ehrlicher als ein Punkt.</figcaption></figure>
-<div class="quick-title"><span class="eyebrow">Zusammenfassung</span><h2>Fazit</h2></div>
+<div class="quick-title"><span class="eyebrow">Zusammenfassung</span><h2 id="fazit">Fazit</h2></div>
         <p class="table-intro">Es gibt kein einzelnes Idealgewicht, nur einen gesunden Bereich: der BMI von 18,5 bis 24,9. Die schnellste Rechnung ist Broca, Größe minus 100, Männer mal 0,9, Frauen mal 0,85. Bei 170 cm sind das 59,5 kg für eine Frau und 63,0 kg für einen Mann, der Bereich dazu liegt zwischen 53,5 und 72,0 kg.</p>
 <p class="table-intro">Die Formeln streiten um ein paar Kilo, weil Devine für Medikamentendosen gebaut wurde und nicht als Gesundheitsziel, nimm den Bereich als Anker. Drei Aufgaben mit Lösung helfen dir, es selbst zu rechnen.</p>
       </section>
 
       <section class="faq-section">
-        <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p><h2>Fragst du dich<br>das auch?</h2></div>
+        <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p><h2 id="fragst-du-dich-das-auch">Fragst du dich<br>das auch?</h2></div>
         <div class="faq-list">
           <details><summary>Wie berechne ich mein Idealgewicht?</summary><p>Am schnellsten mit Broca: Größe in Zentimetern minus 100, dann Männer mal 0,9 und Frauen mal 0,85. Bei 170 cm sind das 63,0 kg für einen Mann und 59,5 kg für eine Frau. Rechne danach den BMI-Bereich dazu, Größe in Metern zum Quadrat, mal 18,5 und mal 24,9 und schau, ob der Broca-Wert darin liegt.</p></details>
           <details><summary>Was ist der Unterschied zwischen Ideal- und Normalgewicht?</summary><p>Das Idealgewicht ist ein einzelner Wert aus einer Formel, zum Beispiel Broca. Das Normalgewicht ist ein Bereich: der BMI von 18,5 bis 24,9, umgerechnet in Kilo. Der Bereich sagt mehr aus als die eine Zahl, weil kein Körper genau auf einen Formelwert passt.</p></details>
@@ -452,7 +452,7 @@
       </section>
 
       <section class="table-section">
-        <div class="quick-title"><span class="eyebrow">Quellen</span><h2>Quellen</h2></div>
+        <div class="quick-title"><span class="eyebrow">Quellen</span><h2 id="quellen">Quellen</h2></div>
         <p class="sources-line">Quellen: <a href="https://pubmed.ncbi.nlm.nih.gov/11234459/" target="_blank" rel="noopener">WHO Technical Report Series 894 (2000) - der BMI-Bereich 18,5–24,9</a>; Devine, Drug Intelligence &amp; Clinical Pharmacy 1974; Robinson und Miller 1983; Hamwi 1964; Peterson u.&nbsp;a. 2016; National Research Council 1989, die Altersbereiche; <a href="https://register.awmf.org/de/leitlinien/detail/050-001" target="_blank" rel="noopener">S3-Leitlinie Adipositas 2024</a>; <a href="https://www.onmeda.de/ernaehrung/diaet/idealgewicht-id202282/" target="_blank" rel="noopener">Onmeda - Idealgewicht (ärztlich geprüft)</a>; <a href="https://www.tk.de/techniker/magazin/ernaehrung/uebergewicht-und-diaet/richtiges-gewicht-normalgewicht-2006760" target="_blank" rel="noopener">Techniker Krankenkasse - Normal- und Idealgewicht, Taillenumfang-Risikowerte</a>.</p>
         <p class="table-intro"><strong>Was hier anders ist:</strong> Kein Top-10-Konkurrent hat Übungsaufgaben, hier sind drei dabei, mit Lösung. Alle Formeln stehen nebeneinander, jedes Beispiel ist nachgerechnet, und die zwei Stellen, an denen die Quellen streiten, Lorentz für Frauen und der BMI-Bereich ab 65, stehen offen im Text statt still entschieden.</p>
         <p class="table-intro">Hinweis: Alle Werte sind Orientierungswerte und keine ärztliche Beratung. Die Formeln gelten nicht für Kinder und Jugendliche, in der Schwangerschaft oder bei Essstörungen, sprich im Zweifel mit deinem Arzt.</p>
@@ -564,5 +564,65 @@
     <script src="../../assets/webmcp.min.js?v=4" defer></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
     <script src="/assets/time.js" defer></script>
-  </body>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: Idealgewicht berechnen. Formeln, Tabelle und Beispiele.">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">Idealgewicht berechnen. Formeln, Tabelle und Beispiele.</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Ratgeber</span>
+  <p class="overview-summary">Die Waage sagt eine Zahl, der Spiegel sagt etwas anderes. Ein einzelnes Idealgewicht gibt es nicht, nur einen gesunden Bereich. Broca ist der schnelle Start: Größe minus 100.</p>
+  <p class="overview-meta">Von Hastle · Veröffentlicht am 30. November 2026 · Aktualisiert am 30. November 2026</p>
+  <p class="overview-meta">Erklärung mit Beispielen, Fazit und Fragen.</p>
+  <ul class="overview-chips"><li><a href="#fazit">Fazit</a></li><li><a href="#fragst-du-dich-das-auch">Fragen</a></li><li><a href="#quellen">Quellen</a></li></ul>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#was-ist">Was ist das Idealgewicht?</a></li><li><a href="#so-gehts">So rechnest du es aus, in vier Schritten.</a></li><li><a href="#formeln">Alle Formeln nebeneinander: Broca, Devine, Robinson, Miller, Hamwi, Lorentz.</a></li><li><a href="#tabelle">Idealgewicht nach Größe.</a></li><li><a href="#beispiele">Drei Beispiele: Idealgewicht bei 165, 170 und 175 cm.</a></li><li><a href="#warum">Warum die Formeln unterschiedliche Werte liefern.</a></li><li><a href="#alter">Idealgewicht nach Alter: der Bereich verschiebt sich.</a></li><li><a href="#grenzen">Für wen die Formeln nicht gelten.</a></li><li><a href="#erreichen">Idealgewicht erreichen: langsam ist schneller.</a></li><li><a href="#ueben">Rechne selbst - drei Aufgaben.</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#fragst-du-dich-das-auch">Fragst du dich das auch?</a></li><li><a href="#quellen">Quellen</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="../../bmi-rechner/">BMI-Rechner</a></li><li><a href="../bmi-frauen-maenner/">BMI bei Frauen und Männern</a></li><li><a href="../../prozentrechner/">Prozentrechner</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill 2026-12-18: open/close, Esc, focus back to
+   pill, in-page links close the panel so the section is visible. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  function setOpen(open) {
+    panel.hidden = !open;
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+  }
+  pill.addEventListener('click', function () { setOpen(panel.hidden); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+</body>
 </html>

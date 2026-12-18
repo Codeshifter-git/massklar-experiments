@@ -59,7 +59,7 @@
       .example-math { color: var(--ink); font: 500 16px/1.7 var(--mono); }
       .example-math strong { color: var(--green); }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=55">
+    <link rel="stylesheet" href="../../styles.min.css?v=58">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -492,13 +492,13 @@
 
       <section class="table-section">
         <figure class="erklaer-figure"><img src="../../assets/erklaer-guide-grundsteuer-berechnen.svg" width="800" height="520" alt="Drei Zahlen, eine Steuer: Grundsteuerwert, Steuermesszahl, Hebesatz der Gemeinde" loading="lazy"><figcaption>Wert mal Messzahl mal Hebesatz. So entsteht deine Grundsteuer.</figcaption></figure>
-<div class="quick-title"><span class="eyebrow">Zusammenfassung</span><h2>Fazit</h2></div>
+<div class="quick-title"><span class="eyebrow">Zusammenfassung</span><h2 id="fazit">Fazit</h2></div>
         <p class="table-intro">Die Grundsteuer ist Grundsteuerwert × Messzahl × Hebesatz, und das Ergebnis ist ein Jahresbetrag. Für Wohnen gilt die Messzahl 0,31 Promille, Promille heißt durch tausend, also 0,00031. Den Hebesatz legt deine Gemeinde fest, nimm immer den Wert für das aktuelle Jahr.</p>
 <p class="table-intro">Fünf Länder rechnen mit einem eigenen Modell, die anderen elf folgen dem Bundesmodell. Und falls der Bescheid nicht stimmt: Einspruch innerhalb eines Monats, Fehler im Wert beim Finanzamt, Fehler im Hebesatz bei der Gemeinde.</p>
       </section>
 
       <section class="faq-section">
-        <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p><h2>Fragst du dich<br>das auch?</h2></div>
+        <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p><h2 id="fragst-du-dich-das-auch">Fragst du dich<br>das auch?</h2></div>
         <div class="faq-list">
           <details><summary>Wie berechne ich die Grundsteuer?</summary><p>Grundsteuerwert × Messzahl × Hebesatz, das ist die ganze Formel. Für Wohnen ist die Messzahl 0,31 Promille, den Hebesatz legt deine Gemeinde fest. Beispiel: 300.000 Euro Grundsteuerwert mal 0,31 Promille sind 93 Euro Messbetrag, mal 500 Prozent Hebesatz sind 465 Euro im Jahr.</p></details>
           <details><summary>Wo finde ich den Hebesatz?</summary><p>Auf dem Grundsteuerbescheid deiner Gemeinde, auf der Website deiner Gemeinde oder in der Haushaltssatzung. Frag im Zweifel direkt im Rathaus nach und nimm immer den Hebesatz für das aktuelle Jahr, denn alte Tabellen im Netz zeigen oft noch Werte von vor der Reform.</p></details>
@@ -510,7 +510,7 @@
       </section>
 
       <section class="table-section">
-        <div class="quick-title"><span class="eyebrow">Quellen</span><h2>Quellen</h2></div>
+        <div class="quick-title"><span class="eyebrow">Quellen</span><h2 id="quellen">Quellen</h2></div>
         <p class="sources-line">Quellen: <a href="https://www.gesetze-im-internet.de/grstg_1973/" target="_blank" rel="noopener">Grundsteuergesetz - §§&nbsp;13, 15, 25 und 28 (Messzahl, Hebesatz, Fälligkeit)</a>; <a href="https://www.gesetze-im-internet.de/bewg/" target="_blank" rel="noopener">Bewertungsgesetz - §§&nbsp;218–257 (Grundsteuerwert, Stichtag 1.&nbsp;Januar 2022)</a>; <a href="https://www.grundsteuerreform.de/" target="_blank" rel="noopener">grundsteuerreform.de - das offizielle Portal der Länder zur Grundsteuerreform</a>. Hebesätze (Stand 2026): nebenkostenprofi.de, rechenportal.de, finom.co und hypofriend.de; Beispiele mit älterem Hebesatz sind im Text mit Jahr und Quelle markiert.</p>
         <p class="table-intro"><strong>Was hier anders ist:</strong> Hier stehen nur Hebesätze mit Jahr und Quelle, die alten Werte von vor der Reform (Berlin 810 %, Hamburg 540 %, München 535 %) sind als veraltet markiert, statt sie kommentarlos in eine Tabelle zu schreiben.</p>
 <p class="table-intro">Dazu kommt die Tabelle mit allen 16 Bundesländern, der Vergleich „dasselbe Haus, drei Gemeinden" und drei Aufgaben zum Selberrechnen mit Lösung. Alle Angaben sind eine Orientierung und keine Steuerberatung.</p>
@@ -622,5 +622,65 @@
     <script src="../../assets/webmcp.min.js?v=4" defer></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
     <script src="/assets/time.js" defer></script>
-  </body>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: Grundsteuer berechnen. Formel, Beispiel &amp; Hebesatz - in 3 Schritten.">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">Grundsteuer berechnen. Formel, Beispiel &amp; Hebesatz - in 3 Schritten.</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Ratgeber</span>
+  <p class="overview-summary">Der Bescheid liegt auf dem Tisch, eine Zahl, kein Weg dahin. Dabei sind es nur drei Zahlen: Grundsteuerwert mal Messzahl mal Hebesatz. Rechne sie nach, bevor du zahlst.</p>
+  <p class="overview-meta">Von Hastle · Veröffentlicht am 30. November 2026 · Aktualisiert am 30. November 2026</p>
+  <p class="overview-meta">Erklärung mit Beispielen, Fazit und Fragen.</p>
+  <ul class="overview-chips"><li><a href="#fazit">Fazit</a></li><li><a href="#fragst-du-dich-das-auch">Fragen</a></li><li><a href="#quellen">Quellen</a></li></ul>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#kurz">Erst mal das Wichtigste.</a></li><li><a href="#formel">Drei Schritte, mehr nicht.</a></li><li><a href="#messzahl">Die Messzahl - sie steht im Gesetz.</a></li><li><a href="#hebesatz">Der Hebesatz - die einzige Zahl vor Ort.</a></li><li><a href="#laender">Die Ländermodelle - 5 eigene, 11 Bundesmodell.</a></li><li><a href="#beispiele">Drei Beispiele, der ganze Rechenweg.</a></li><li><a href="#vergleich">Der Hebesatz macht den Unterschied.</a></li><li><a href="#fehler">Prüf das zuerst - es spart Geld.</a></li><li><a href="#reform">Die Reform in drei Sätzen.</a></li><li><a href="#bescheid">Drei Bescheide - und eine Frist.</a></li><li><a href="#ueben">Rechne selbst nach.</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#fragst-du-dich-das-auch">Fragst du dich das auch?</a></li><li><a href="#quellen">Quellen</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="../../grundsteuer-rechner/">Grundsteuer-Rechner</a></li><li><a href="../brutto-netto-2026/">Brutto-Netto 2026</a></li><li><a href="../indexmiete-berechnen/">Indexmiete berechnen</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill 2026-12-18: open/close, Esc, focus back to
+   pill, in-page links close the panel so the section is visible. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  function setOpen(open) {
+    panel.hidden = !open;
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+  }
+  pill.addEventListener('click', function () { setOpen(panel.hidden); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+</body>
 </html>

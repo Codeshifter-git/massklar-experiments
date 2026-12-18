@@ -52,7 +52,7 @@
       @keyframes sk-shimmer { to { transform: translateX(100%); } }
       @media (prefers-reduced-motion: reduce) { .sk-bar::after, .sk-card::after { animation: none; } }
     </style>
-    <link rel="stylesheet" href="styles.min.css?v=55">
+    <link rel="stylesheet" href="styles.min.css?v=58">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -223,5 +223,63 @@
     <script src="assets/webmcp.min.js?v=4" defer></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
     <script src="/assets/time.js" defer></script>
-  </body>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: Datenschutz">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">Datenschutz</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Rechtliches</span>
+  <p class="overview-summary">Kurz und ehrlich: maßklar braucht kein Konto und keine Anmeldung. Hier steht, was wir nicht speichern, was der Hoster speichert – und an wen du dich wenden kannst.</p>
+  <p class="overview-meta">Die Angaben stehen direkt auf dieser Seite.</p>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#inhalt">Was wir speichern – und was nicht.</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="kontakt.html">Kontakt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="ueber-massklar.html">Über maßklar</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill 2026-12-18: open/close, Esc, focus back to
+   pill, in-page links close the panel so the section is visible. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  function setOpen(open) {
+    panel.hidden = !open;
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+  }
+  pill.addEventListener('click', function () { setOpen(panel.hidden); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+</body>
 </html>

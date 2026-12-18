@@ -57,7 +57,7 @@
       .preset-button:hover { background: #d7ed7b; }
       .preset-button.is-active { background: #245c48; color: #f5f4ed; }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=55">
+    <link rel="stylesheet" href="../../styles.min.css?v=58">
     
     <script src="app.js" defer></script>
       <script type="application/ld+json">
@@ -437,11 +437,11 @@
         </div>
       </section>
 
-      <section class="fazit"><div class="fazit-panel"><h2>Fazit</h2><p>Echte Länge durch Maßstab teilen, fertig. Größere Zahl heißt kleineres Modell. Miss das Modell nach, bevor du baust.</p></div></section>
+      <section class="fazit"><div class="fazit-panel"><h2 id="fazit">Fazit</h2><p>Echte Länge durch Maßstab teilen, fertig. Größere Zahl heißt kleineres Modell. Miss das Modell nach, bevor du baust.</p></div></section>
 <section class="faq-section">
         <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p><figure class="erklaer-figure"><img src="../../assets/erklaer-massstabsrechner-modellbau-1.svg" width="800" height="520" alt="Echt wird Modell: Echte Länge, Durch Maßstab teilen, Modelllänge" loading="lazy"><figcaption>Echte Länge durch die Maßstabszahl teilen. Fertig ist die Modelllänge.</figcaption></figure>
 
-<h2>Fragst du dich<br>das auch?</h2></div>
+<h2 id="fragst-du-dich-das-auch">Fragst du dich<br>das auch?</h2></div>
         <div class="faq-list">
           <details><summary>Was ist eine Nenngröße?</summary><p>Eine Nenngröße ist der Name für eine Baugröße bei der Modelleisenbahn, H0, N, TT und so weiter. Dahinter steckt immer ein fester Maßstab: H0 ist 1:87, Spur N ist 1:160. Wenn du deine Nenngröße kennst, kennst du deinen Maßstab.</p></details>
           <details><summary>Welcher Maßstab passt zu meiner Modelleisenbahn?</summary><p>Das hängt von deiner Anlage ab: H0 (1:87) ist die beliebteste Baugröße in Deutschland, groß genug zum Anfassen, klein genug fürs Wohnzimmer. Spur N (1:160) passt auf noch weniger Platz, TT (1:120) liegt dazwischen.</p></details>
@@ -463,7 +463,7 @@
         <p class="table-intro"><a href="../">Zum Maßstabsrechner für Karten und Grundrisse <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 H20 M14 6 L20 12 L14 18"/></svg></a></p>
       </section>
 
-            <section class="quellen"><div class="quellen-panel"><h2>Quellen</h2><p>Modellbahn-Maßstäbe folgen den NEM-Normen des MOROP-Verbands.</p><p><a href="https://www.morop.org/" rel="noopener">MOROP, NEM-Normen</a></p></div></section>
+            <section class="quellen"><div class="quellen-panel"><h2 id="quellen">Quellen</h2><p>Modellbahn-Maßstäbe folgen den NEM-Normen des MOROP-Verbands.</p><p><a href="https://www.morop.org/" rel="noopener">MOROP, NEM-Normen</a></p></div></section>
 <section class="more-tools">
         <div class="quick-title"><span class="eyebrow">Mehr Rechner</span><h2>Das gibt es noch bei maßklar.</h2></div>
         <div class="tool-grid">
@@ -567,5 +567,64 @@
     <script src="../../assets/webmcp.min.js?v=4" defer></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
     <script src="/assets/time.js" defer></script>
-  </body>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: Modellbau-Maßstab. Für deine Bahn, dein Schiff, dein Flugzeug.">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">Modellbau-Maßstab. Für deine Bahn, dein Schiff, dein Flugzeug.</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Rechner</span>
+  <p class="overview-summary">Ein Modell ist die echte Länge geteilt durch den Maßstab. Bei 1:72 ist ein 4,5 m langes Flugzeug im Modell 62,5 mm lang.</p>
+  <p class="overview-meta">Rechner oben, Erklärung und Beispiele darunter.</p>
+  <ul class="overview-chips"><li><a href="#rechner">Zum Rechner</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#fragst-du-dich-das-auch">Fragen</a></li><li><a href="#quellen">Quellen</a></li></ul>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#beispiele">Drei Beispiele aus der Werkstatt.</a></li><li><a href="#nenngroessen">Welche Baugröße hast du?</a></li><li><a href="#schiffe">Dein Schiff fährt im Modell langsamer. Warum?</a></li><li><a href="#anleitung">Modellbau-Maßstab: so funktioniert’s.</a></li><li><a href="#ueben">Üben wie in der Werkstatt.</a></li><li><a href="#vergleichen">Gleicher Plan, anderer Maßstab.</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#fragst-du-dich-das-auch">Fragst du dich das auch?</a></li><li><a href="#massstaebe">Jeden Maßstab einzeln erklärt.</a></li><li><a href="#quellen">Quellen</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="../">Maßstabsrechner</a></li><li><a href="../../altersrechner/">Altersrechner</a></li><li><a href="../../prozentrechner/">Prozentrechner</a></li><li><a href="../../tage-rechner/">Tage-Rechner</a></li><li><a href="../../quadratmeter-rechner/">Quadratmeter-Rechner</a></li><li><a href="../../brutto-netto-rechner/">Brutto-Netto-Rechner</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill 2026-12-18: open/close, Esc, focus back to
+   pill, in-page links close the panel so the section is visible. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  function setOpen(open) {
+    panel.hidden = !open;
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+  }
+  pill.addEventListener('click', function () { setOpen(panel.hidden); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+</body>
 </html>

@@ -78,7 +78,7 @@
         .solutions summary { list-style: none; }
       }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=55">
+    <link rel="stylesheet" href="../../styles.min.css?v=58">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -413,14 +413,14 @@
 
       <section class="table-section">
         <figure class="erklaer-figure"><img src="../../assets/erklaer-guide-massstab-uebungen-mit-loesungen.svg" width="800" height="520" alt="Üben mit System: Aufgabe lesen, Formel wählen, Ergebnis prüfen" loading="lazy"><figcaption>Erst die Formel, dann die Zahlen. Am Ende prüfen, ob das Ergebnis Sinn ergibt.</figcaption></figure>
-<div class="quick-title"><span class="eyebrow">Zusammenfassung</span><h2>Fazit</h2></div>
+<div class="quick-title"><span class="eyebrow">Zusammenfassung</span><h2 id="fazit">Fazit</h2></div>
         <p class="table-intro">Der Maßstab sagt, wie viel kleiner ein Plan ist als die Wirklichkeit: Bei 1:100 ist 1 cm auf dem Papier genau 1 m in echt.</p>
 <p class="table-intro">Von der Karte in die Wirklichkeit rechnest du mal die Maßstabszahl, von der Wirklichkeit auf die Karte teilst du durch sie, und den Maßstab selbst findest du, indem du die echte Länge durch die Planlänge teilst.</p>
 <p class="table-intro">Vorher immer alles in Zentimeter umrechnen, nachher in Meter oder Kilometer. Mit den 15 Aufgaben auf diesem Arbeitsblatt, von leicht bis schwer und jede Lösung mit Rechenweg, sitzt die Regel danach in der Hand und nicht nur im Kopf.</p>
       </section>
 
       <section class="faq-section">
-        <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p><h2>Fragen zu den Maßstab-Übungen.</h2></div>
+        <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p><h2 id="fragen-zu-den-massstab-uebungen">Fragen zu den Maßstab-Übungen.</h2></div>
         <div class="faq-list">
           <details><summary>Wie berechnet man den Maßstab auf einer Karte?</summary><p>Die Regel: echte Länge geteilt durch die Länge auf der Karte, beide in Zentimeter. Sind es auf der Karte 5 cm und in echt 250 m, also 25.000 cm, dann rechnest du 25.000 geteilt durch 5 und bekommst 5.000.</p>
 <p>Der Maßstab ist 1:5.000. Steht der Maßstab schon auf der Karte, nimmst du die gemessene Strecke mal die Maßstabszahl.</p></details>
@@ -545,5 +545,65 @@
     <script src="../../assets/webmcp.min.js?v=4" defer></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
     <script src="/assets/time.js" defer></script>
-  </body>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: Maßstab Übungen mit Lösungen. 15 Aufgaben zum Ausdrucken.">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">Maßstab Übungen mit Lösungen. 15 Aufgaben zum Ausdrucken.</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Ratgeber</span>
+  <p class="overview-summary">Sagen wir, es ist Nachmittag, die Hausaufgaben liegen auf dem Küchentisch und auf dem Blatt steht nur: Maßstab 1:100, Strecke 6 cm, wie lang in echt? Oder du bist Lehrkraft und brauchst für morgen früh ein Blatt, das einfach funktioniert.</p>
+  <p class="overview-meta">Von Hastle · Veröffentlicht am 12. Dezember 2026 · Aktualisiert am 12. Dezember 2026</p>
+  <p class="overview-meta">Erklärung mit Beispielen, Fazit und Fragen.</p>
+  <ul class="overview-chips"><li><a href="#fazit">Fazit</a></li><li><a href="#fragen-zu-den-massstab-uebungen">Fragen</a></li></ul>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#regel">Die Regel passt auf einen Satz.</a></li><li><a href="#arbeitsblatt">Übungen: Maßstab berechnen in 15 Aufgaben.</a></li><li><a href="#loesungen">Erst rechnen, dann vergleichen.</a></li><li><a href="#tipps">So wird aus dem Blatt eine gute Stunde.</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#fragen-zu-den-massstab-uebungen">Fragen zu den Maßstab-Übungen.</a></li><li><a href="#quellen">Woher die Einordnung kommt.</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="../../ratgeber/modellgroesse-berechnen/">Modellgröße berechnen</a></li><li><a href="../../ratgeber/massstab-technische-zeichnung/">Maßstab technische Zeichnung</a></li><li><a href="../../ratgeber/hundealter-berechnen/">Hundealter berechnen</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill 2026-12-18: open/close, Esc, focus back to
+   pill, in-page links close the panel so the section is visible. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  function setOpen(open) {
+    panel.hidden = !open;
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+  }
+  pill.addEventListener('click', function () { setOpen(panel.hidden); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+</body>
 </html>

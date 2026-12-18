@@ -59,7 +59,7 @@
       .example-math { color: var(--ink); font: 500 16px/1.7 var(--mono); }
       .example-math strong { color: var(--green); }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=55">
+    <link rel="stylesheet" href="../../styles.min.css?v=58">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -439,7 +439,7 @@
 
       <section class="table-section">
         <figure class="erklaer-figure"><img src="../../assets/erklaer-guide-brutto-netto-2026.svg" width="800" height="520" alt="Vom Brutto zum Netto 2026: Brutto im Vertrag, Steuern und Abgaben, Netto auf dem Konto" loading="lazy"><figcaption>Vom Brutto gehen erst Steuern und Abgaben ab. Übrig bleibt dein Netto.</figcaption></figure>
-<div class="quick-title"><span class="eyebrow">Zusammenfassung</span><h2>Fazit</h2></div>
+<div class="quick-title"><span class="eyebrow">Zusammenfassung</span><h2 id="fazit">Fazit</h2></div>
         <p class="table-intro">Vom Brutto gehen Lohnsteuer und vier Sozialabgaben ab, bei 3.000 € brutto bleiben in Steuerklasse I 2.054,42 € netto, also 68,5 Prozent. Die Steuerklasse ändert nur den monatlichen Abzug, nicht die Jahressteuer: In Klasse III bleiben bei 4.000 € brutto 2.928,17 €, in Klasse I 2.605,50 €.</p>
 <p class="table-intro">Der Grundfreibetrag 2026 liegt bei 12.348 €, die Beitragsbemessungsgrenze bei 5.812,50 € für Kranken- und Pflegeversicherung und 8.450 € für Renten- und Arbeitslosenversicherung. Alle Zahlen gelten für 2026, der Programmablaufplan 2027 ist noch nicht veröffentlicht.</p>
       </section>
@@ -447,7 +447,7 @@
             <p class="table-intro">Ganz unten fängt es anders an: Bis 603 € im Monat ist es ein Minijob, fast ohne Abzüge. Wie das geht, zeigt der <a href="../minijob-berechnen/">Minijob-Ratgeber mit allen Grenzen</a>. Und wie viel Prozent vom Brutto übrig bleibt, rechnest du mit den <a href="../prozent-berechnen/">drei Prozent-Formeln</a> nach.</p>
 
       <section class="faq-section">
-        <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p><h2>Fragst du dich<br>das auch?</h2></div>
+        <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p><h2 id="fragst-du-dich-das-auch">Fragst du dich<br>das auch?</h2></div>
         <div class="faq-list">
           <details><summary>Wie viel Netto bleibt von 3.000 € brutto?</summary><p>In Steuerklasse I bleiben von 3.000 € brutto 2.054,42 € netto übrig, kinderlos, ohne Kirchensteuer, mit einem Zusatzbeitrag von 2,9 %. In Steuerklasse III sind es 2.312,17 €, in Steuerklasse V nur 1.721,84 €.</p></details>
           <details><summary>Wie berechne ich vom Brutto das Netto?</summary><p>Netto = Brutto − Lohnsteuer − Solidaritätszuschlag − Kirchensteuer − Kranken-, Pflege-, Renten- und Arbeitslosenversicherung. Die Lohnsteuer rechnet sich nach dem amtlichen Programmablaufplan 2026, die Sozialabgaben nach den Sätzen und Grenzen 2026.</p></details>
@@ -458,7 +458,7 @@
       </section>
 
       <section class="table-section">
-        <div class="quick-title"><span class="eyebrow">Quellen</span><h2>Quellen</h2></div>
+        <div class="quick-title"><span class="eyebrow">Quellen</span><h2 id="quellen">Quellen</h2></div>
         <p class="sources-line">Quellen: <a href="https://www.bundesfinanzministerium.de/Datenportal/Daten/frei-nutzbare-produkte/Anwendungen/Programmablaufplan-2026/Programmablaufplan-2026.html" target="_blank" rel="noopener">Bundesfinanzministerium - Programmablaufplan 2026</a> · <a href="https://www.aok.de/fk/sozialversicherung/beitraege-zur-sozialversicherung/grundlagen-der-beitragsberechnung/" target="_blank" rel="noopener">AOK - Beiträge zur Sozialversicherung 2026</a> · <a href="https://www.ihk.de/pfalz/innovation-umwelt-und-existenzgruendung/steuern-und-oeffentliche-finanzen/steuern/lohnsteuer/sozialversicherung-rechengroessen-und-beitragssaetze-6981604" target="_blank" rel="noopener">IHK Pfalz - Sozialversicherung: Rechengrößen und Beitragssätze 2026</a> · <a href="https://www.finanzamt.nrw.de/steuerinfos/privatpersonen/familien-und-kinder/kindergeld-und-steuerliche-freibetraege" target="_blank" rel="noopener">Finanzamt NRW - Kindergeld und steuerliche Freibeträge</a> · § 32a EStG (Einkommensteuertarif 2026). Gilt für 2026. Der Programmablaufplan 2027 ist noch nicht veröffentlicht.</p>
         <p class="table-intro"><strong>Was hier anders ist:</strong> Hier findest du die Zahlen mit Rechenweg, jede Beispielrechnung steht Zeile für Zeile da, und der Brutto-Netto-Rechner rechnet nach dem amtlichen Programmablaufplan 2026, nicht nach einer Schätzung. Wo andere Tabellen sich widersprechen, steht hier die Methode dabei.</p>
       </section>
@@ -569,5 +569,65 @@
     <script src="../../assets/webmcp.min.js?v=4" defer></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
     <script src="/assets/time.js" defer></script>
-  </body>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: Brutto-Netto 2026. Was bleibt vom Gehalt übrig?">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">Brutto-Netto 2026. Was bleibt vom Gehalt übrig?</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Ratgeber</span>
+  <p class="overview-summary">Bei 3.000 € brutto bleiben in Steuerklasse I etwa 2.054 € netto, rund 68,5 Prozent. Ab gehen Lohnsteuer, Soli, Kirchensteuer und vier Sozialabgaben. Der Rechner unten nutzt den amtlichen Programmablaufplan 2026, der für 2027 ist noch nicht veröffentlicht.</p>
+  <p class="overview-meta">Von Hastle · Veröffentlicht am 30. November 2026 · Aktualisiert am 30. November 2026</p>
+  <p class="overview-meta">Erklärung mit Beispielen, Fazit und Fragen.</p>
+  <ul class="overview-chips"><li><a href="#fazit">Fazit</a></li><li><a href="#fragst-du-dich-das-auch">Fragen</a></li><li><a href="#quellen">Quellen</a></li></ul>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#rechenweg">Vier Schritte, zum Netto.</a></li><li><a href="#abzuege">Was vom Brutto abgeht.</a></li><li><a href="#steuerklassen">Steuerklassen I–VI: welche passt zu dir?</a></li><li><a href="#tabelle">Brutto-Netto-Tabelle 2026: 1.000 bis 6.000 €.</a></li><li><a href="#beispiel-3000">3.000 € brutto, Steuerklasse I.</a></li><li><a href="#beispiel-4000">4.000 € brutto - Klasse I gegen Klasse III.</a></li><li><a href="#beispiel-kirche">4.000 € brutto mit Kirchensteuer.</a></li><li><a href="#annahmen">Was der Rechner kann - und was nicht.</a></li><li><a href="#sonderfaelle">Minijob, Midijob, Azubi, Teilzeit.</a></li><li><a href="#ueben">Rechne selbst nach.</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#fragst-du-dich-das-auch">Fragst du dich das auch?</a></li><li><a href="#quellen">Quellen</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="../../brutto-netto-rechner/">Brutto-Netto-Rechner</a></li><li><a href="../../kreditrechner/">Kreditrechner</a></li><li><a href="../../ratgeber/brutto-netto-2027/">Brutto-Netto 2027</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill 2026-12-18: open/close, Esc, focus back to
+   pill, in-page links close the panel so the section is visible. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  function setOpen(open) {
+    panel.hidden = !open;
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+  }
+  pill.addEventListener('click', function () { setOpen(panel.hidden); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+</body>
 </html>

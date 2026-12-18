@@ -21,7 +21,7 @@
     <script>
       document.documentElement.classList.add('js');
     </script>
-    <link rel="stylesheet" href="../styles.min.css?v=55">
+    <link rel="stylesheet" href="../styles.min.css?v=58">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -425,7 +425,7 @@
 
             <p class="table-intro">Du arbeitest im Minijob? Dann zählt nicht nur die Zeit, sondern die Grenze: Der <a href="../minijob-rechner/">Minijob-Rechner zeigt deine Höchststunden</a> bei deinem Stundenlohn.</p>
 
-      <section class="fazit"><div class="fazit-panel"><h2>Fazit</h2><p>Arbeitszeit ist Start bis Ende minus Pause. Auch über Mitternacht. Schreib sie auf, sonst verschenkst du Stunden.</p></div></section>
+      <section class="fazit"><div class="fazit-panel"><h2 id="fazit">Fazit</h2><p>Arbeitszeit ist Start bis Ende minus Pause. Auch über Mitternacht. Schreib sie auf, sonst verschenkst du Stunden.</p></div></section>
 <section class="faq-section" id="faq">
         
 <figure class="erklaer-figure"><img src="../assets/erklaer-stunden-rechner-1.svg" width="800" height="520" alt="Arbeitszeit zusammenzählen: Start, Pause abziehen, Ende" loading="lazy"><figcaption>Start bis Ende minus Pause. So entsteht deine Arbeitszeit.</figcaption></figure>
@@ -462,7 +462,7 @@
         </div>
       </section>
 
-            <section class="quellen"><div class="quellen-panel"><h2>Quellen</h2><p>Arbeitszeit und Pausen regelt das Arbeitszeitgesetz (ArbZG).</p><p><a href="https://www.gesetze-im-internet.de/arbzg/" rel="noopener">Arbeitszeitgesetz bei Gesetze im Internet</a></p></div></section>
+            <section class="quellen"><div class="quellen-panel"><h2 id="quellen">Quellen</h2><p>Arbeitszeit und Pausen regelt das Arbeitszeitgesetz (ArbZG).</p><p><a href="https://www.gesetze-im-internet.de/arbzg/" rel="noopener">Arbeitszeitgesetz bei Gesetze im Internet</a></p></div></section>
 <section class="more-tools">
         <div class="quick-title"><span class="eyebrow">Mehr Rechner</span><h2>Das gibt es noch bei maßklar.</h2></div>
         <div class="tool-grid">
@@ -563,5 +563,64 @@
     <script src="../assets/webmcp.min.js?v=4" defer></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
     <script src="/assets/time.js" defer></script>
-  </body>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: Arbeitszeitrechner. Stunden zwischen zwei Uhrzeiten berechnen.">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">Arbeitszeitrechner. Stunden zwischen zwei Uhrzeiten berechnen.</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Rechner</span>
+  <p class="overview-summary">Von 08:30 bis 17:15 Uhr sind es 8 Stunden und 45 Minuten, minus 45 Minuten Pause bleiben genau 8,00 Arbeitsstunden. Hier rechnest du die Zeit zwischen zwei Uhrzeiten, ziehst die Pause ab und siehst das Ergebnis auch in Dezimalstunden.</p>
+  <p class="overview-meta">Rechner oben, Erklärung und Beispiele darunter.</p>
+  <ul class="overview-chips"><li><a href="#rechner">Zum Rechner</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#quellen">Quellen</a></li></ul>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#beispiele">Drei Zahlen, drei Antworten.</a></li><li><a href="#tabelle">Minuten, Dezimal, Industrieminuten.</a></li><li><a href="#tabelle">Wie viel sind 5 Minuten?</a></li><li><a href="#anleitung">Stunden rechnen: so funktioniert’s.</a></li><li><a href="#ueben">Jetzt bist du dran.</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#faq">Was du noch wissen solltest.</a></li><li><a href="#quellen">Quellen</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="../massstabsrechner/">Maßstabsrechner</a></li><li><a href="../altersrechner/">Altersrechner</a></li><li><a href="../prozentrechner/">Prozentrechner</a></li><li><a href="../tage-rechner/">Tage-Rechner</a></li><li><a href="../schlafzyklus-rechner/">Schlafzyklus-Rechner</a></li><li><a href="../brutto-netto-rechner/">Brutto-Netto-Rechner</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill 2026-12-18: open/close, Esc, focus back to
+   pill, in-page links close the panel so the section is visible. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  function setOpen(open) {
+    panel.hidden = !open;
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+  }
+  pill.addEventListener('click', function () { setOpen(panel.hidden); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+</body>
 </html>

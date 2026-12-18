@@ -17,7 +17,7 @@
     <meta name="twitter:description" content="Steuerklassenrechner 2026: III/V, IV/IV oder IV/IV mit Faktor - vergleiche das Netto für euch beide, mit Faktor und Nachzahlung. Kostenlos, ohne Anmeldung.">
     <meta property="og:image" content="https://massklar-rechner.de/assets/og-image.png">
     <meta name="twitter:image" content="https://massklar-rechner.de/assets/og-image.png">
-    <link rel="stylesheet" href="../styles.min.css?v=55">
+    <link rel="stylesheet" href="../styles.min.css?v=58">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -345,7 +345,7 @@
       </section>
             <p class="table-intro">Im Minijob brauchst du keine Steuerklasse, der Arbeitgeber zahlt pauschal: Wie das läuft, steht im <a href="../ratgeber/minijob-berechnen/">Ratgeber Minijob berechnen</a>.</p>
 
-      <section class="fazit"><div class="fazit-panel"><h2>Fazit</h2><p>Die Steuerklasse ändert nur den Monat, nicht das Jahr. Am Ende gleicht die Steuererklärung alles aus. Wähle die Kombination, die monatlich hilft.</p></div></section>
+      <section class="fazit"><div class="fazit-panel"><h2 id="fazit">Fazit</h2><p>Die Steuerklasse ändert nur den Monat, nicht das Jahr. Am Ende gleicht die Steuererklärung alles aus. Wähle die Kombination, die monatlich hilft.</p></div></section>
 <section class="faq-section" id="faq">
         <div class="section-heading">
           <figure class="erklaer-figure"><img src="../assets/erklaer-steuerklassenrechner-1.svg" width="800" height="520" alt="Steuerklasse wirkt nur monatlich: Klasse wählen, Lohnsteuer im Monat, Ausgleich am Jahresende" loading="lazy"><figcaption>Die Klasse ändert nur den Monat. Am Jahresende gleicht die Steuererklärung aus.</figcaption></figure>
@@ -380,7 +380,7 @@
         </div>
       </section>
       <section class="table-section">
-        <div class="quick-title"><span class="eyebrow">Quellen und Aktualität</span><h2>Quellen</h2></div>
+        <div class="quick-title"><span class="eyebrow">Quellen und Aktualität</span><h2 id="quellen">Quellen</h2></div>
         <ul class="quellen-list"><li>Quellen: <a href="https://www.bundesfinanzministerium.de/Datenportal/Daten/frei-nutzbare-produkte/Anwendungen/Programmablaufplan-2026/Programmablaufplan-2026.html?nn=194318" target="_blank" rel="noopener">Bundesfinanzministerium - Programmablaufplan 2026</a></li><li><a href="https://www.gesetze-im-internet.de/estg/__39f.html" target="_blank" rel="noopener">§ 39f EStG (Faktorverfahren)</a></li><li><a href="https://www.gesetze-im-internet.de/estg/__39.html" target="_blank" rel="noopener">§ 39 Abs. 6 EStG (Wechsel, 30. November)</a></li><li><a href="https://www.gesetze-im-internet.de/estg/__46.html" target="_blank" rel="noopener">§ 46 Abs. 2 Nr. 3a EStG (Steuererklärung Pflicht)</a></li><li><a href="https://www.gesetze-im-internet.de/estg/__32a.html" target="_blank" rel="noopener">§ 32a Abs. 5 EStG (Splittingtarif)</a></li><li>§ 2c Abs. 3 BEEG (Elterngeld)</li><li>§ 153 SGB III (Arbeitslosengeld)</li><li>§ 47 SGB V (Krankengeld). Gilt für 2026, der Programmablaufplan 2027 ist noch nicht veröffentlicht.</li></ul>
         <p class="table-intro"><strong>Annahmen:</strong> Die Beispiele auf dieser Seite rechnen mit kinderlos, ohne Kirchensteuer, Zusatzbeitrag 2,9 %, beide rentenversicherungspflichtig, Nordrhein-Westfalen. Im Rechner oben kannst du alles ändern. Die Steuererklärung-Schätzung rechnet nur mit Arbeitslohn und Pauschbeträgen (Arbeitnehmer-Pauschbetrag 1.230 € je Partner, Sonderausgaben-Pauschbetrag 36 €) und mit Günstigerprüfung zwischen Kinderfreibetrag und Kindergeld.</p>
 <p class="table-intro">Soli und Kirchensteuer sind in der Schätzung nicht drin. Nicht drin: Freibeträge außer Kinderfreibetrag, Einmalzahlungen wie Weihnachtsgeld, Werbungskosten über 1.230 €, andere Einkünfte.</p>
@@ -484,5 +484,64 @@
     <script src="../assets/webmcp.min.js?v=4" defer></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
     <script src="/assets/time.js" defer></script>
-  </body>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: Steuerklassenrechner. III/V oder IV/IV - was bringt euch mehr?">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">Steuerklassenrechner. III/V oder IV/IV - was bringt euch mehr?</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Rechner</span>
+  <p class="overview-summary">Verdient einer deutlich mehr, bringt III/V meist mehr Netto: Bei 4.000 und 2.000 € brutto sind es 112,81 € mehr als mit IV/IV. Bei je 3.000 € liegt III/V dagegen 74,83 € darunter. Die Jahressteuer bleibt gleich, mit III/V kommt oft eine Nachzahlung.</p>
+  <p class="overview-meta">Rechner oben, Erklärung und Beispiele darunter.</p>
+  <ul class="overview-chips"><li><a href="#rechner">Zum Rechner</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#faq">Fragen</a></li><li><a href="#quellen">Quellen</a></li></ul>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#vergleich">Alle Kombinationen im Vergleich</a></li><li><a href="#beispiele">Steuerklassen: drei Beispiele aus dem Leben</a></li><li><a href="#tabellen">Ab welchem Gehaltsunterschied lohnt sich III/V?</a></li><li><a href="#anleitung">So funktioniert der Steuerklassenrechner</a></li><li><a href="#ueben">Üben: drei schnelle Aufgaben</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#faq">Häufige Fragen zum Steuerklassenrechner</a></li><li><a href="#quellen">Quellen</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="../brutto-netto-rechner/">Brutto-Netto-Rechner</a></li><li><a href="../ratgeber/brutto-netto-2026/">Brutto-Netto 2026</a></li><li><a href="../prozentrechner/">Prozentrechner</a></li><li><a href="../tage-rechner/">Tage-Rechner</a></li><li><a href="../indexmiete-rechner/">Indexmiete-Rechner</a></li><li><a href="../kreditrechner/">Kreditrechner</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill 2026-12-18: open/close, Esc, focus back to
+   pill, in-page links close the panel so the section is visible. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  function setOpen(open) {
+    panel.hidden = !open;
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+  }
+  pill.addEventListener('click', function () { setOpen(panel.hidden); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+</body>
 </html>

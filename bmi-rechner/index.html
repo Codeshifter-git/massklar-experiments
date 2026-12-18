@@ -21,7 +21,7 @@
     <script>
       document.documentElement.classList.add('js');
     </script>
-    <link rel="stylesheet" href="../styles.min.css?v=55">
+    <link rel="stylesheet" href="../styles.min.css?v=58">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -442,7 +442,7 @@
 
             <p class="table-intro">Die Zahl allein sagt nicht alles: Im Ratgeber steht, wie du dein <a href="../ratgeber/idealgewicht-berechnen/">Idealgewicht nach Broca und Devine berechnest</a> und was der BMI-Bereich dazu sagt.</p>
 
-      <section class="fazit"><div class="fazit-panel"><h2>Fazit</h2><p>Der BMI ist eine grobe Zahl, kein Urteil. Er ordnet ein, mehr nicht. Muskeln und Körperbau sieht die Formel nicht.</p></div></section>
+      <section class="fazit"><div class="fazit-panel"><h2 id="fazit">Fazit</h2><p>Der BMI ist eine grobe Zahl, kein Urteil. Er ordnet ein, mehr nicht. Muskeln und Körperbau sieht die Formel nicht.</p></div></section>
 <section class="faq-section" id="faq">
         
 <figure class="erklaer-figure"><img src="../assets/erklaer-bmi-rechner-1.svg" width="800" height="520" alt="BMI aus Gewicht und Größe: Gewicht, Größe im Quadrat, BMI-Wert" loading="lazy"><figcaption>Gewicht durch Größe zum Quadrat. Das ist die ganze BMI-Formel.</figcaption></figure>
@@ -484,7 +484,7 @@
       </section>
 
       <section class="table-section">
-        <div class="quick-title"><span class="eyebrow">Quellen und Aktualität</span><h2>Quellen</h2></div>
+        <div class="quick-title"><span class="eyebrow">Quellen und Aktualität</span><h2 id="quellen">Quellen</h2></div>
         <p class="sources-line">Quellen: <a href="https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight" target="_blank" rel="noopener">WHO - Obesity and overweight</a>, <a href="https://publications.iarc.who.int/download/Handbook6-1.pdf" target="_blank" rel="noopener">WHO - BMI-Grenzen, für Frauen und Männer gleich</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4780070/table/table1-2048004016633371/" target="_blank" rel="noopener">BMI- und Taillenumfang-Grenzen (Tabelle)</a>, <a href="https://www.hirslanden.ch/de/corporate/fuer-alle-folgen-des-lebens/orthopaedie-sportmedizin/bmi-rechner.html" target="_blank" rel="noopener">Hirslanden - Alters-Tabelle des National Research Council</a>, <a href="https://derfitness.guru/koerperfettanteil/" target="_blank" rel="noopener">Gallagher u.&nbsp;a. 2000 - Körperfett-Anteile</a>.</p>
         <p class="table-intro"><strong>Annahmen:</strong> Der BMI gilt nur für Erwachsene, für Kinder und Jugendliche gelten Perzentilkurven, nicht diese Tabelle. In der Schwangerschaft gilt der BMI so nicht. Und ein BMI allein ist keine Diagnose: Er sagt nichts über Muskeln oder Körperfett.</p>
         <p class="sources-line">Zuletzt geprüft am 30. November 2026.</p>
@@ -590,5 +590,64 @@
     <script src="../assets/webmcp.min.js?v=4" defer></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
     <script src="/assets/time.js" defer></script>
-  </body>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: BMI-Rechner. Ist dein Gewicht okay? Die Antwort in Sekunden.">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">BMI-Rechner. Ist dein Gewicht okay? Die Antwort in Sekunden.</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Rechner</span>
+  <p class="overview-summary">Der Body-Mass-Index sagt dir, ob dein Gewicht zu deiner Größe passt: Gewicht in Kilo geteilt durch Größe in Metern mal sich selbst. Bei 175 cm und 70 kg sind das 22,9, also Normalgewicht.</p>
+  <p class="overview-meta">Rechner oben, Erklärung und Beispiele darunter.</p>
+  <ul class="overview-chips"><li><a href="#rechner">Zum Rechner</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#quellen">Quellen</a></li></ul>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#beispiele">Drei Zahlen, drei Antworten.</a></li><li><a href="#tabelle">Was dein BMI bedeutet.</a></li><li><a href="#tabelle">BMI für Frauen: gleiche Formel, anderer Körper.</a></li><li><a href="#tabelle">BMI im Alter: ein bisschen mehr darf es sein.</a></li><li><a href="#tabelle">Wie viel darf ich bei meiner Größe wiegen?</a></li><li><a href="#anleitung">BMI berechnen: so funktioniert’s.</a></li><li><a href="#ueben">Jetzt bist du dran.</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#faq">Was du noch wissen solltest.</a></li><li><a href="#quellen">Quellen</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="../massstabsrechner/">Maßstabsrechner</a></li><li><a href="../altersrechner/">Altersrechner</a></li><li><a href="../prozentrechner/">Prozentrechner</a></li><li><a href="../tage-rechner/">Tage-Rechner</a></li><li><a href="../schlafzyklus-rechner/">Schlafzyklus-Rechner</a></li><li><a href="../ratgeber/bmi-frauen-maenner/">BMI Frauen Männer</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill 2026-12-18: open/close, Esc, focus back to
+   pill, in-page links close the panel so the section is visible. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  function setOpen(open) {
+    panel.hidden = !open;
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+  }
+  pill.addEventListener('click', function () { setOpen(panel.hidden); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+</body>
 </html>

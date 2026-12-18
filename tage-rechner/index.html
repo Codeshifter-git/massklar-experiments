@@ -21,7 +21,7 @@
     <script>
       document.documentElement.classList.add('js');
     </script>
-    <link rel="stylesheet" href="../styles.min.css?v=55">
+    <link rel="stylesheet" href="../styles.min.css?v=58">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -364,7 +364,7 @@
         </div>
       </section>
 
-      <section class="fazit"><div class="fazit-panel"><h2>Fazit</h2><p>('Kalender- und Datumsrechnung nach dem gregorianischen Kalender, Feiertage je Bundesland.', 'https://www.destatis.de/', 'Destatis')</p></div></section>
+      <section class="fazit"><div class="fazit-panel"><h2 id="fazit">Fazit</h2><p>('Kalender- und Datumsrechnung nach dem gregorianischen Kalender, Feiertage je Bundesland.', 'https://www.destatis.de/', 'Destatis')</p></div></section>
 <section class="faq-section" id="faq">
         
 <figure class="erklaer-figure"><img src="../assets/erklaer-tage-rechner-1.svg" width="800" height="520" alt="Tage zwischen zwei Daten: Startdatum, Enddatum, Tage dazwischen" loading="lazy"><figcaption>Zwei Daten wählen, Tage ablesen. Auch über Monatsgrenzen hinweg.</figcaption></figure>
@@ -397,7 +397,7 @@
         </div>
       </section>
 
-            <section class="quellen"><div class="quellen-panel"><h2>Quellen</h2><p>Kalender- und Datumsrechnung nach dem gregorianischen Kalender, Feiertage je Bundesland.</p><p><a href="https://www.destatis.de/" rel="noopener">Destatis</a></p></div></section>
+            <section class="quellen"><div class="quellen-panel"><h2 id="quellen">Quellen</h2><p>Kalender- und Datumsrechnung nach dem gregorianischen Kalender, Feiertage je Bundesland.</p><p><a href="https://www.destatis.de/" rel="noopener">Destatis</a></p></div></section>
 <section class="more-tools">
         <div class="quick-title"><span class="eyebrow">Mehr Rechner</span><h2>Das gibt es noch bei maßklar.</h2></div>
         <div class="tool-grid">
@@ -498,5 +498,64 @@
     <script src="../assets/webmcp.min.js?v=4" defer></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
     <script src="/assets/time.js" defer></script>
-  </body>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: Tage-Rechner. Tage zwischen zwei Daten zählen.">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">Tage-Rechner. Tage zwischen zwei Daten zählen.</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Rechner</span>
+  <p class="overview-summary">Vom 12. Juli bis zum 30. Juli 2027 sind es 18 Tage, oder 19, wenn du beide Tage mitzählst, und genau da stolpern die meisten. Hier rechnest du Tage zwischen zwei Daten, addierst Tage zu einem Datum oder zählst bis zu einem Termin.</p>
+  <p class="overview-meta">Rechner oben, Erklärung und Beispiele darunter.</p>
+  <ul class="overview-chips"><li><a href="#rechner">Zum Rechner</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#quellen">Quellen</a></li></ul>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#beispiele">Drei Zahlen, drei Antworten.</a></li><li><a href="#tabelle">So viele Tage hat ein Jahr.</a></li><li><a href="#tabelle">Wie lange ist das wirklich?</a></li><li><a href="#anleitung">Tage zählen: so funktioniert’s.</a></li><li><a href="#ueben">Jetzt bist du dran.</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#faq">Was du noch wissen solltest.</a></li><li><a href="#quellen">Quellen</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="../massstabsrechner/">Maßstabsrechner</a></li><li><a href="../altersrechner/">Altersrechner</a></li><li><a href="../prozentrechner/">Prozentrechner</a></li><li><a href="../stunden-rechner/">Stunden-Rechner</a></li><li><a href="../schlafzyklus-rechner/">Schlafzyklus-Rechner</a></li><li><a href="../ratgeber/tage-bis-rente/">Tage bis zur Rente</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill 2026-12-18: open/close, Esc, focus back to
+   pill, in-page links close the panel so the section is visible. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  function setOpen(open) {
+    panel.hidden = !open;
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+  }
+  pill.addEventListener('click', function () { setOpen(panel.hidden); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+</body>
 </html>

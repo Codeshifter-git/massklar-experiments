@@ -17,7 +17,7 @@
     <meta name="twitter:description" content="Brutto Netto Rechner 2026: Aus deinem Bruttogehalt wird dein Nettogehalt – mit allen Abzügen und Rechenweg. Kostenlos, ohne Anmeldung.">
     <meta property="og:image" content="https://massklar-rechner.de/assets/og-image.png">
     <meta name="twitter:image" content="https://massklar-rechner.de/assets/og-image.png">
-    <link rel="stylesheet" href="../styles.min.css?v=55">
+    <link rel="stylesheet" href="../styles.min.css?v=58">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -367,7 +367,7 @@
       </section>
             <p class="table-intro">Du verdienst nur wenig im Monat? Bis 603 € ist es ein Minijob, ab 2027 bis 633 €: Der <a href="../minijob-rechner/">Minijob-Rechner rechnet Grenze und Rentenbeitrag</a> aus.</p>
 
-      <section class="fazit"><div class="fazit-panel"><h2>Fazit</h2><p>Brutto ist nicht dein Geld. Erst nach Steuern und Abgaben weißt du, was bleibt. Rechne mit deinem echten Gehalt, nicht mit der Zahl im Vertrag.</p></div></section>
+      <section class="fazit"><div class="fazit-panel"><h2 id="fazit">Fazit</h2><p>Brutto ist nicht dein Geld. Erst nach Steuern und Abgaben weißt du, was bleibt. Rechne mit deinem echten Gehalt, nicht mit der Zahl im Vertrag.</p></div></section>
 <section class="faq-section" id="faq">
         <div class="section-heading">
           <figure class="erklaer-figure"><img src="../assets/erklaer-brutto-netto-rechner-1.svg" width="800" height="520" alt="Vom Brutto zum Netto: Brutto, Steuern und Abgaben, Netto" loading="lazy"><figcaption>Vom Brutto gehen erst Steuern und Abgaben ab. Was übrig bleibt, ist dein Netto.</figcaption></figure>
@@ -421,7 +421,7 @@
         <p class="table-intro">Vergleiche das Ergebnis mit deiner Gehaltsabrechnung. Dort stehen dieselben Posten Zeile für Zeile. Kleine Unterschiede kommen meist von Freibeträgen, Einmalzahlungen oder einem anderen Zusatzbeitrag.</p>
       </section>
       <section class="table-section">
-        <div class="quick-title"><span class="eyebrow">Quellen und Aktualität</span><h2>Quellen</h2></div>
+        <div class="quick-title"><span class="eyebrow">Quellen und Aktualität</span><h2 id="quellen">Quellen</h2></div>
         <p class="sources-line">Quellen: <a href="https://www.bundesfinanzministerium.de/Datenportal/Daten/frei-nutzbare-produkte/Anwendungen/Programmablaufplan-2026/Programmablaufplan-2026.html?nn=194318" target="_blank" rel="noopener">Bundesfinanzministerium - Programmablaufplan 2026</a> · <a href="https://www.aok.de/fk/sozialversicherung/beitraege-zur-sozialversicherung/grundlagen-der-beitragsberechnung/" target="_blank" rel="noopener">AOK - Beiträge zur Sozialversicherung 2026</a> · <a href="https://www.ihk.de/pfalz/innovation-umwelt-und-existenzgruendung/steuern-und-oeffentliche-finanzen/steuern/lohnsteuer/sozialversicherung-rechengroessen-und-beitragssaetze-6981604" target="_blank" rel="noopener">IHK Pfalz - Sozialversicherung: Rechengrößen und Beitragssätze 2026</a> · <a href="https://www.finanzamt.nrw.de/steuerinfos/privatpersonen/familien-und-kinder/kindergeld-und-steuerliche-freibetraege" target="_blank" rel="noopener">Finanzamt NRW - Kindergeld und steuerliche Freibeträge</a> · § 32a EStG (Einkommensteuertarif 2026). Gilt für 2026, der Programmablaufplan 2027 ist noch nicht veröffentlicht.</p>
         <p class="table-intro"><strong>Annahmen:</strong> Die Tabellen und Beispiele auf dieser Seite rechnen mit Steuerklasse I, kinderlos, ohne Kirchensteuer und einem Zusatzbeitrag von 2,9 %. Im Rechner oben kannst du alles ändern. Nicht drin: Freibeträge, Einmalzahlungen wie Weihnachtsgeld, Firmenwagen und private Krankenversicherung.</p>
         <p class="sources-line">Zuletzt geprüft am 30. November 2026.</p>
@@ -522,5 +522,64 @@
     <script src="../assets/webmcp.min.js?v=4" defer></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
     <script src="/assets/time.js" defer></script>
-  </body>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: Brutto-Netto-Rechner. Was bleibt von deinem Gehalt übrig?">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">Brutto-Netto-Rechner. Was bleibt von deinem Gehalt übrig?</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Rechner</span>
+  <p class="overview-summary">Was vom Gehalt wirklich übrig bleibt? Bei 3.500 € brutto im Monat sind es 2.333,25 € netto, der Rest geht für Lohnsteuer und Sozialabgaben weg. Gerechnet nach dem amtlichen Programmablaufplan 2026, also genau so wie bei deinem Arbeitgeber.</p>
+  <p class="overview-meta">Rechner oben, Erklärung und Beispiele darunter.</p>
+  <ul class="overview-chips"><li><a href="#rechner">Zum Rechner</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#faq">Fragen</a></li><li><a href="#quellen">Quellen</a></li></ul>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#beispiele">Brutto-Netto: drei Beispiele aus dem Leben</a></li><li><a href="#tabellen">Netto-Tabelle, Steuerklassen und Sozialabgaben</a></li><li><a href="#anleitung">So funktioniert der Brutto-Netto-Rechner</a></li><li><a href="#ueben">Üben: drei schnelle Aufgaben</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#faq">Häufige Fragen zum Brutto-Netto-Rechner</a></li><li><a href="#quellen">Quellen</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="../prozentrechner/">Prozentrechner</a></li><li><a href="../stunden-rechner/">Arbeitszeitrechner</a></li><li><a href="../buergergeld-rechner/">Grundsicherungsgeld-Rechner</a></li><li><a href="../kreditrechner/">Kreditrechner</a></li><li><a href="../ratgeber/brutto-netto-2027/">Brutto-Netto 2027</a></li><li><a href="../steuerklassenrechner/">Steuerklassenrechner</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill 2026-12-18: open/close, Esc, focus back to
+   pill, in-page links close the panel so the section is visible. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  function setOpen(open) {
+    panel.hidden = !open;
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+  }
+  pill.addEventListener('click', function () { setOpen(panel.hidden); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+</body>
 </html>

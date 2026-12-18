@@ -55,7 +55,7 @@
       @keyframes sk-shimmer { to { transform: translateX(100%); } }
       @media (prefers-reduced-motion: reduce) { .sk-bar::after, .sk-card::after { animation: none; } }
     </style>
-    <link rel="stylesheet" href="styles.min.css?v=55">
+    <link rel="stylesheet" href="styles.min.css?v=58">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -347,7 +347,7 @@
       </section>
 
       <section class="why-section">
-        <div class="quick-title"><span class="eyebrow">Quellen</span><h2>Geprüft, nicht geraten.</h2></div>
+        <div class="quick-title"><span class="eyebrow">Quellen</span><h2 id="geprueft-nicht-geraten">Geprüft, nicht geraten.</h2></div>
         <p class="why-intro">Alle Ergebnisse sind geprüft und getestet, damit bei deinen Rechnungen kein Fehler passiert. Hier sind die wichtigsten Quellen, der Rest steht auf den Seiten der Rechner selbst.</p>
         <div class="why-grid">
           <article class="why-item"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span><h3>Brutto-Netto</h3><p>Steuern und Abgaben folgen dem <a href="https://www.bundesfinanzministerium.de/Datenportal/Daten/frei-nutzbare-produkte/Anwendungen/Programmablaufplan-2026/Programmablaufplan-2026.html?nn=194318">Programmablaufplan 2026 des Bundesfinanzministeriums</a>. Solange es keinen Plan für 2027 gibt, bleibt es bei diesem.</p></article>
@@ -489,5 +489,65 @@
     <script src="assets/webmcp.min.js?v=4" defer></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
     <script src="/assets/time.js" defer></script>
-  </body>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: Alle Rechner. Ganz einfach.">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">Alle Rechner. Ganz einfach.</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Startseite</span>
+  <p class="overview-summary">Bei maßklar findest du kostenlose Rechner für Schule, Arbeit und Alltag, vom Maßstab bis zum Brutto-Netto. Du tippst einfach zwei Zahlen ein und siehst das Ergebnis sofort.</p>
+  <p class="overview-meta">Von Hastle, zuletzt geprüft am 2. Dezember 2026.</p>
+  <p class="overview-meta">Alle Rechner und Ratgeber auf einen Blick.</p>
+  <ul class="overview-chips"><li><a href="#fragen">Fragen</a></li></ul>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#rechner">Alle Rechner auf einen Blick.</a></li><li><a href="#kategorien">Finde schneller, was du suchst.</a></li><li><a href="#geprueft-nicht-geraten">Geprüft, nicht geraten.</a></li><li><a href="#ratgeber">Erst lesen, dann rechnen.</a></li><li><a href="#fragen">Häufige Fragen</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="massstabsrechner/">Maßstabsrechner</a></li><li><a href="altersrechner/">Altersrechner</a></li><li><a href="massstabsrechner/modellbau/">Modellbau-Maßstab</a></li><li><a href="prozentrechner/">Prozentrechner</a></li><li><a href="bmi-rechner/">BMI-Rechner</a></li><li><a href="tage-rechner/">Tage-Rechner</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill 2026-12-18: open/close, Esc, focus back to
+   pill, in-page links close the panel so the section is visible. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  function setOpen(open) {
+    panel.hidden = !open;
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+  }
+  pill.addEventListener('click', function () { setOpen(panel.hidden); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+</body>
 </html>

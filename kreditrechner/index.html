@@ -17,7 +17,7 @@
     <meta name="twitter:description" content="Kreditrechner 2026: Monatsrate, Zinsen und Gesamtkosten für deinen Kredit berechnen – mit Tilgungsplan und Rechenweg. Kostenlos.">
     <meta property="og:image" content="https://massklar-rechner.de/assets/og-image.png">
     <meta name="twitter:image" content="https://massklar-rechner.de/assets/og-image.png">
-    <link rel="stylesheet" href="../styles.min.css?v=55">
+    <link rel="stylesheet" href="../styles.min.css?v=58">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -295,7 +295,7 @@
       </section>
             <p class="table-intro">Zinsen sind Prozentrechnung: Wer die Grundlagen einmal sauber sehen will, findet sie im Ratgeber <a href="../ratgeber/prozent-berechnen/">Prozent berechnen mit den drei Formeln</a>.</p>
 
-      <section class="fazit"><div class="fazit-panel"><h2>Fazit</h2><p>Die Monatsrate ist nur ein Teil der Wahrheit. Zinsen gesamt zeigen, was der Kredit wirklich kostet. Vergleiche immer beide Zahlen.</p></div></section>
+      <section class="fazit"><div class="fazit-panel"><h2 id="fazit">Fazit</h2><p>Die Monatsrate ist nur ein Teil der Wahrheit. Zinsen gesamt zeigen, was der Kredit wirklich kostet. Vergleiche immer beide Zahlen.</p></div></section>
 <section class="faq-section" id="faq">
         <div class="section-heading">
           <figure class="erklaer-figure"><img src="../assets/erklaer-kreditrechner-1.svg" width="800" height="520" alt="So entsteht deine Rate: Kreditsumme, Zins und Laufzeit, Monatsrate" loading="lazy"><figcaption>Summe, Zins und Laufzeit zusammen ergeben deine Monatsrate.</figcaption></figure>
@@ -340,7 +340,7 @@
         <p class="table-intro">Läuft schon ein alter, teurer Kredit, kann eine Umschuldung helfen: neuer Kredit, alte Schuld weg, oft kleinere Rate. Rechne beide Angebote oben durch und vergleiche die Gesamtkosten.</p>
       </section>
       <section class="table-section">
-        <div class="quick-title"><span class="eyebrow">Quellen und Aktualität</span><h2>Quellen</h2></div>
+        <div class="quick-title"><span class="eyebrow">Quellen und Aktualität</span><h2 id="quellen">Quellen</h2></div>
         <p class="sources-line">Quellen: Der Monatszins kommt aus dem effektiven Jahreszins, nach der Preisangabenverordnung (PAngV): Monatszins = (1 + effektiver Jahreszins)<sup>1/12</sup> − 1, also hoch ein Zwölftel, nicht einfach geteilt durch 12. Der effektive Jahreszins enthält alle Kosten, vergleiche immer ihn, nicht den Sollzins.</p>
         <p class="table-intro"><strong>Annahmen:</strong> Der Rechner geht von einer gleichbleibenden Rate aus. Eine Sondertilgung kannst du oben eintragen, leer lassen heißt keine. Vorfälligkeitsentschädigung und Restschuldversicherung rechnet er nicht mit. Das Ergebnis ist ein Richtwert, verbindlich ist der effektive Jahreszins im Angebot der Bank.</p>
         <p class="sources-line">Quelle zum Vergleichszins: <a href="https://statistiken.bundesbank.de/statistiken-en/timeseries/BBIM1/M.DE.B.A2B.A.C.A.2250.EUR.N" target="_blank" rel="noopener">Deutsche Bundesbank, MFI-Zinsstatistik, effektiver Jahreszins neuer Konsumentenkredite, Oktober 2026: 9,17 % (vorläufig)</a>. Zuletzt geprüft am 14. Dezember 2026.</p>
@@ -441,5 +441,64 @@
     <script src="../assets/webmcp.min.js?v=4" defer></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
     <script src="/assets/time.js" defer></script>
-  </body>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: Kreditrechner. Was kostet dein Kredit im Monat?">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">Kreditrechner. Was kostet dein Kredit im Monat?</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Rechner</span>
+  <p class="overview-summary">Wenn du dir Geld leihst, sagen wir von einer Bank, kommt ein Prozentsatz obendrauf. Das Ganze nennt man einen Kredit. Du zahlst mehr zurück, als du dir geliehen hast. Bei 10.000 €, 5,99% effektivem Jahreszins und 48 Monaten sind das 234,08 € im Monat.</p>
+  <p class="overview-meta">Rechner oben, Erklärung und Beispiele darunter.</p>
+  <ul class="overview-chips"><li><a href="#rechner">Zum Rechner</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#faq">Fragen</a></li><li><a href="#quellen">Quellen</a></li></ul>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#beispiele">Kredit: drei Beispiele aus dem Leben</a></li><li><a href="#tabellen">Tilgungsplan und Raten im Vergleich</a></li><li><a href="#anleitung">So funktioniert der Kreditrechner</a></li><li><a href="#ueben">Üben: drei schnelle Aufgaben</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#faq">Häufige Fragen zum Kredit</a></li><li><a href="#quellen">Quellen</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="../prozentrechner/">Prozentrechner</a></li><li><a href="../tage-rechner/">Tage-Rechner</a></li><li><a href="../indexmiete-rechner/">Indexmiete-Rechner</a></li><li><a href="../quadratmeter-rechner/">Quadratmeter-Rechner</a></li><li><a href="../grundsteuer-rechner/">Grundsteuer-Rechner</a></li><li><a href="../brutto-netto-rechner/">Brutto-Netto-Rechner</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill 2026-12-18: open/close, Esc, focus back to
+   pill, in-page links close the panel so the section is visible. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  function setOpen(open) {
+    panel.hidden = !open;
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+  }
+  pill.addEventListener('click', function () { setOpen(panel.hidden); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+</body>
 </html>

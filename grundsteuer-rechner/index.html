@@ -17,7 +17,7 @@
     <meta name="twitter:description" content="Grundsteuer Rechner 2026: Jahressteuer aus Grundsteuerwert, Messzahl und Hebesatz berechnen – mit Rechenweg und Beispiel. Kostenlos.">
     <meta property="og:image" content="https://massklar-rechner.de/assets/og-image.png">
     <meta name="twitter:image" content="https://massklar-rechner.de/assets/og-image.png">
-    <link rel="stylesheet" href="../styles.min.css?v=55">
+    <link rel="stylesheet" href="../styles.min.css?v=58">
     <style>
       /* Grundsteuer: 4 Grundstücksarten brauchen 4 Spalten - sonst hängt die 4. allein in der 2. Zeile. Unter 681 px greift weiter die 2-spaltige Regel aus styles.css. */
       @media (min-width: 681px) { .grundsteuer-page .mode-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -292,7 +292,7 @@
       </section>
             <p class="table-intro">Grundsteuer ist nur ein Teil der Hauskosten: Steigt deine Miete mit dem Preisindex, hilft der Ratgeber <a href="../ratgeber/indexmiete-berechnen/">Indexmiete berechnen mit VPI-Tabelle</a>.</p>
 
-      <section class="fazit"><div class="fazit-panel"><h2>Fazit</h2><p>Drei Zahlen bestimmen deine Grundsteuer. Den Hebesatz setzt deine Gemeinde fest. Darum zahlt das gleiche Haus woanders anders.</p></div></section>
+      <section class="fazit"><div class="fazit-panel"><h2 id="fazit">Fazit</h2><p>Drei Zahlen bestimmen deine Grundsteuer. Den Hebesatz setzt deine Gemeinde fest. Darum zahlt das gleiche Haus woanders anders.</p></div></section>
 <section class="faq-section" id="faq">
         <div class="section-heading">
           <figure class="erklaer-figure"><img src="../assets/erklaer-grundsteuer-rechner-1.svg" width="800" height="520" alt="Drei Zahlen, eine Steuer: Grundsteuerwert, Steuermesszahl, Hebesatz der Gemeinde" loading="lazy"><figcaption>Wert mal Messzahl mal Hebesatz. So entsteht deine Grundsteuer.</figcaption></figure>
@@ -336,7 +336,7 @@
         </div>
       </section>
       <section class="table-section">
-        <div class="quick-title"><span class="eyebrow">Quellen und Aktualität</span><h2>Quellen</h2></div>
+        <div class="quick-title"><span class="eyebrow">Quellen und Aktualität</span><h2 id="quellen">Quellen</h2></div>
         <p class="sources-line">Quellen: <a href="https://www.gesetze-im-internet.de/grstg_1973/" target="_blank" rel="noopener">Grundsteuergesetz - §§&nbsp;13, 15, 25 und 28 (Messzahl, Hebesatz, Fälligkeit)</a>; <a href="https://www.gesetze-im-internet.de/bewg/" target="_blank" rel="noopener">Bewertungsgesetz - §§&nbsp;218–257 (Grundsteuerwert, Stichtag 1.&nbsp;Januar 2022)</a>; <a href="https://www.grundsteuerreform.de/" target="_blank" rel="noopener">grundsteuerreform.de - das offizielle Portal der Länder zur Grundsteuerreform</a>. Neues System seit 1. Januar 2025.</p>
         <p class="table-intro"><strong>Annahmen:</strong> Dieser Rechner rechnet nach dem Bundesmodell (11 Länder). Bayern, Baden-Württemberg, Hessen, Niedersachsen und Hamburg haben eigene Modelle, da zählt der Bescheid. Die Messzahl für Wohnen ist 0,31 ‰, für unbebaute Grundstücke 0,34 ‰, für Land- und Forstwirtschaft (A) 0,55 ‰. Den Hebesatz legt jede Gemeinde selbst fest, er steht auf deinem Bescheid.</p>
         <p class="sources-line">Zuletzt geprüft am 30. November 2026.</p>
@@ -437,5 +437,64 @@
     <script src="../assets/webmcp.min.js?v=4" defer></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
     <script src="/assets/time.js" defer></script>
-  </body>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: Grundsteuer-Rechner. Was kostet dein Grundstück im Jahr?">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">Grundsteuer-Rechner. Was kostet dein Grundstück im Jahr?</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Rechner</span>
+  <p class="overview-summary">Wie kommt die Grundsteuer zustande? Ganz einfach: Grundsteuerwert mal Messzahl mal Hebesatz. Ein Wohngrundstück mit 250.000 € Grundsteuerwert kostet bei 400% Hebesatz 310 € Grundsteuer im Jahr.</p>
+  <p class="overview-meta">Rechner oben, Erklärung und Beispiele darunter.</p>
+  <ul class="overview-chips"><li><a href="#rechner">Zum Rechner</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#faq">Fragen</a></li><li><a href="#quellen">Quellen</a></li></ul>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#beispiele">Grundsteuer: drei Beispiele aus dem Leben</a></li><li><a href="#tabellen">Messzahl, Hebesatz und die anderen Länder</a></li><li><a href="#anleitung">So funktioniert der Grundsteuer-Rechner</a></li><li><a href="#ueben">Üben: drei schnelle Aufgaben</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#faq">Häufige Fragen zur Grundsteuer</a></li><li><a href="#quellen">Quellen</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="../ratgeber/grundsteuer-berechnen/">Grundsteuer berechnen</a></li><li><a href="../prozentrechner/">Prozentrechner</a></li><li><a href="../indexmiete-rechner/">Indexmiete-Rechner</a></li><li><a href="../quadratmeter-rechner/">Quadratmeter-Rechner</a></li><li><a href="../kreditrechner/">Kreditrechner</a></li><li><a href="../brutto-netto-rechner/">Brutto-Netto-Rechner</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill 2026-12-18: open/close, Esc, focus back to
+   pill, in-page links close the panel so the section is visible. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  function setOpen(open) {
+    panel.hidden = !open;
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+  }
+  pill.addEventListener('click', function () { setOpen(panel.hidden); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+</body>
 </html>

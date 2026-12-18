@@ -59,7 +59,7 @@
       .example-math { color: var(--ink); font: 500 16px/1.7 var(--mono); }
       .example-math strong { color: var(--green); }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=55">
+    <link rel="stylesheet" href="../../styles.min.css?v=58">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -403,7 +403,7 @@
       </section>
 
       <section class="table-section">
-        <div class="quick-title"><span class="eyebrow">Zusammenfassung</span><h2>Fazit</h2></div>
+        <div class="quick-title"><span class="eyebrow">Zusammenfassung</span><h2 id="fazit">Fazit</h2></div>
         <p class="table-intro">Ein Maßstab sagt, wie stark etwas verkleinert oder vergrößert wurde. Es gibt drei Arten: Zahlenmaßstab, grafischen Maßstab und Wortmaßstab. Wichtig ist die Falle: 1:25.000 ist der größere Maßstab als 1:50.000, weil weniger verkleinert wurde.</p>
 <p class="table-intro">Bei Flächen nimmst du die Maßstabszahl zum Quadrat, bei Volumen hoch drei. Die Tabelle der gängigen Maßstäbe und die Vergrößerung (N:1) stehen hier.</p>
       </section>
@@ -412,7 +412,7 @@
 
       <section class="faq-section">
         <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p><p>Praxis dazu: <a href="../messfehler-werkstatt-vermeiden/">7 Messfehler in der Werkstatt vermeiden</a>.</p>
-<h2>Fragst du dich<br>das auch?</h2></div>
+<h2 id="fragst-du-dich-das-auch">Fragst du dich<br>das auch?</h2></div>
         <div class="faq-list">
           <details><summary>Welcher Maßstab ist größer, 1:25.000 oder 1:50.000?</summary><p>1 : 25.000, das klingt erst mal falsch, weil 50.000 doch die größere Zahl ist.</p>
 <p>Aber je kleiner die Zahl nach dem Doppelpunkt, desto größer ist der Maßstab, und desto mehr Details siehst du.</p>
@@ -431,12 +431,12 @@
       </section>
 
       <section class="table-section">
-        <div class="quick-title"><span class="eyebrow">Was hier anders ist</span><h2>Mehr als nur die Formel.</h2></div>
+        <div class="quick-title"><span class="eyebrow">Was hier anders ist</span><h2 id="mehr-als-nur-die-formel">Mehr als nur die Formel.</h2></div>
         <p class="table-intro">Hier stehen alle drei Arten nebeneinander, Zahlenmaßstab, grafischer Maßstab und Wortmaßstab, dazu die Tabelle der gängigen Maßstäbe, die Vergrößerung (N&nbsp;:&nbsp;1) und die Falle, dass 1&nbsp;:&nbsp;25.000 der größere Maßstab ist als 1&nbsp;:&nbsp;50.000.</p>
       </section>
 
       <section class="table-section">
-<div class="quick-title"><span class="eyebrow">Quellen und Aktualität</span><h2>Woher die Angaben kommen.</h2></div>
+<div class="quick-title"><span class="eyebrow">Quellen und Aktualität</span><h2 id="woher-die-angaben-kommen">Woher die Angaben kommen.</h2></div>
         <p class="sources-line">Quellen: <a href="https://de.wikipedia.org/wiki/Ma%C3%9Fstab_(Kartografie)" target="_blank" rel="noopener">Maßstab (Kartografie) - Verhältnis von Kartenstrecke zu Naturstrecke</a> · <a href="https://www.morop.org/images/NEM_register/NEM_E/nem010_en_2011.pdf" target="_blank" rel="noopener">MOROP NEM 010 - Maßstäbe der Modelleisenbahn, H0 ist 1:87</a>. Zuletzt geprüft am 15. Dezember 2026.</p>
       </section>
 
@@ -545,5 +545,65 @@
     <script src="../../assets/webmcp.min.js?v=4" defer></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
     <script src="/assets/time.js" defer></script>
-  </body>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: Was ist ein Maßstab? Ganz einfach erklärt.">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">Was ist ein Maßstab? Ganz einfach erklärt.</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Ratgeber</span>
+  <p class="overview-summary">Der See sieht nah aus, zwei Fingerbreit. Aber sind das 500 m oder 5 km? Das sagt dir die kleine Zahl in der Ecke: 1 cm auf der Karte sind 250 m in echt bei 1: 25.000. Diese Zahl heißt Maßstab. Es gibt 3 Arten: Zahlenmaßstab, grafischer Maßstab und Wortmaßstab.</p>
+  <p class="overview-meta">Von Hastle · Veröffentlicht am 16. November 2026 · Aktualisiert am 2. Dezember 2026</p>
+  <p class="overview-meta">Erklärung mit Beispielen, Fazit und Fragen.</p>
+  <ul class="overview-chips"><li><a href="#fazit">Fazit</a></li><li><a href="#fragst-du-dich-das-auch">Fragen</a></li></ul>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#was-ist">Eine Zahl, die sagt: so viel kleiner.</a></li><li><a href="#arten">Drei Arten - alle sagen dasselbe.</a></li><li><a href="#wo">Fast überall, wo etwas gezeichnet ist.</a></li><li><a href="#tabelle">Welche Maßstäbe gibt es?</a></li><li><a href="#vergrosserung">Manchmal wird größer gezeichnet.</a></li><li><a href="#gross-klein">Großer oder kleiner Maßstab?</a></li><li><a href="#flaechen-volumen">Flächen und Volumen.</a></li><li><a href="#ueben">Jetzt bist du dran.</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#fragst-du-dich-das-auch">Fragst du dich das auch?</a></li><li><a href="#mehr-als-nur-die-formel">Mehr als nur die Formel.</a></li><li><a href="#woher-die-angaben-kommen">Woher die Angaben kommen.</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="../../massstabsrechner/">Maßstabsrechner</a></li><li><a href="../../ratgeber/massstab-berechnen/">Maßstab berechnen</a></li><li><a href="../../ratgeber/modellgroesse-berechnen/">Modellgröße berechnen</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill 2026-12-18: open/close, Esc, focus back to
+   pill, in-page links close the panel so the section is visible. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  function setOpen(open) {
+    panel.hidden = !open;
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+  }
+  pill.addEventListener('click', function () { setOpen(panel.hidden); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+</body>
 </html>

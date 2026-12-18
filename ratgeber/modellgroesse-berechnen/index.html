@@ -59,7 +59,7 @@
       .example-math { color: var(--ink); font: 500 16px/1.7 var(--mono); }
       .example-math strong { color: var(--green); }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=55">
+    <link rel="stylesheet" href="../../styles.min.css?v=58">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -360,13 +360,13 @@
 
       <section class="table-section">
         <figure class="erklaer-figure"><img src="../../assets/erklaer-guide-modellgroesse-berechnen.svg" width="800" height="520" alt="Echt wird Modell: Echte Länge, Durch Maßstab teilen, Modelllänge" loading="lazy"><figcaption>Echte Länge durch die Maßstabszahl teilen. Fertig ist die Modelllänge.</figcaption></figure>
-<div class="quick-title"><span class="eyebrow">Zusammenfassung</span><h2>Fazit</h2></div>
+<div class="quick-title"><span class="eyebrow">Zusammenfassung</span><h2 id="fazit">Fazit</h2></div>
         <p class="table-intro">Die Nenngröße sagt, wie stark ein Modell verkleinert ist: H0 ist 1:87 mit 16,5 mm Spurweite, Z ist 1:220 mit 6,5 mm. Fläche rechnet sich zum Quadrat, Gewicht hoch drei, ein Modell ist also viel leichter, als es aussieht.</p>
 <p class="table-intro">Bei Schiffen gilt die Wurzel aus dem Maßstab für die Geschwindigkeit. Die komplette Tabelle für alle acht Baugrößen steht hier.</p>
       </section>
 
       <section class="faq-section">
-        <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p><h2>Fragst du dich<br>das auch?</h2></div>
+        <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p><h2 id="fragst-du-dich-das-auch">Fragst du dich<br>das auch?</h2></div>
         <div class="faq-list">
           <details><summary>Wie berechne ich eine Modellgröße?</summary><p>Du teilst einfach die echte Länge durch den Maßstab, mehr ist es wirklich nicht: Ein Auto von 4,5 m wird in 1:72 zu 4.500 mm ÷ 72 = 62,5 mm.</p></details>
           <details><summary>Welcher Maßstab passt zu meiner Modelleisenbahn?</summary><p>H0 (1:87) ist die beliebteste Baugröße in Deutschland, weil sie groß genug zum Anfassen und trotzdem klein genug fürs Wohnzimmer ist. Spur N (1:160) passt auf noch weniger Platz, und TT (1:120) liegt dazwischen.</p></details>
@@ -377,7 +377,7 @@
       </section>
 
       <section class="table-section">
-        <div class="quick-title"><span class="eyebrow">Quellen</span><h2>Quellen</h2></div>
+        <div class="quick-title"><span class="eyebrow">Quellen</span><h2 id="quellen">Quellen</h2></div>
         <p class="sources-line">Quellen: <a href="https://www.morop.org/images/NEM_register/NEM_E/nem010_en_2011.pdf" target="_blank" rel="noopener">MOROP, NEM 010 - Maßstäbe, Nenngrößen, Spurweiten</a> (die Nenngrößen-Tabelle). Die Schiffsregel folgt der Froude-Ähnlichkeit aus der Physik.</p>
         <p class="table-intro"><strong>Was hier anders ist:</strong> Die eigene Recherche hat gezeigt: Kein deutscher Rechner deckt Geschwindigkeit und Gewicht ab. Hier stehen beide Regeln, Fläche zum Quadrat, Gewicht hoch drei, Schiffe mit der Wurzel aus dem Maßstab, dazu die komplette Nenngrößen-Tabelle für alle acht Baugrößen.</p>
       </section>
@@ -488,5 +488,65 @@
     <script src="../../assets/webmcp.min.js?v=4" defer></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
     <script src="/assets/time.js" defer></script>
-  </body>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: Modellgröße berechnen. Echte Länge geteilt durch Maßstab - fertig.">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">Modellgröße berechnen. Echte Länge geteilt durch Maßstab - fertig.</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Ratgeber</span>
+  <p class="overview-summary">Das Flugzeug im Laden ist winzig, 62,5 mm nur. In echt ist es 4,5 m lang. 1: 72 heißt: echte Länge durch 72. So rechnest du jede Modellgröße, ohne zu raten.</p>
+  <p class="overview-meta">Von Hastle · Veröffentlicht am 16. November 2026 · Aktualisiert am 28. November 2026</p>
+  <p class="overview-meta">Erklärung mit Beispielen, Fazit und Fragen.</p>
+  <ul class="overview-chips"><li><a href="#fazit">Fazit</a></li><li><a href="#fragst-du-dich-das-auch">Fragen</a></li><li><a href="#quellen">Quellen</a></li></ul>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#formel">Teilen. Mehr ist es nicht.</a></li><li><a href="#beispiele">Vier Rechnungen, die du kennen solltest.</a></li><li><a href="#nenngroessen">Welche Baugröße hast du?</a></li><li><a href="#flaeche">Fläche, Gewicht und Schiffe rechnen anders.</a></li><li><a href="#ueben">Jetzt bist du dran.</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#fragst-du-dich-das-auch">Fragst du dich das auch?</a></li><li><a href="#quellen">Quellen</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="../../massstabsrechner/modellbau/">Modellbau-Maßstab</a></li><li><a href="../../ratgeber/massstab-berechnen/">Maßstab berechnen</a></li><li><a href="../../ratgeber/hundealter-berechnen/">Hundealter berechnen</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill 2026-12-18: open/close, Esc, focus back to
+   pill, in-page links close the panel so the section is visible. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  function setOpen(open) {
+    panel.hidden = !open;
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+  }
+  pill.addEventListener('click', function () { setOpen(panel.hidden); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+</body>
 </html>

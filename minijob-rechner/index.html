@@ -17,7 +17,7 @@
     <meta name="twitter:description" content="Minijob-Rechner 2026 und 2027: Verdienst, Höchststunden, Rentenbeitrag und Arbeitgeberkosten. Grenze 603 €, ab 2027 633 €. Kostenlos, ohne Anmeldung.">
     <meta property="og:image" content="https://massklar-rechner.de/assets/og-image.png">
     <meta name="twitter:image" content="https://massklar-rechner.de/assets/og-image.png">
-    <link rel="stylesheet" href="../styles.min.css?v=55">
+    <link rel="stylesheet" href="../styles.min.css?v=58">
     <script type="application/ld+json">
 {
       "@context": "https://schema.org",
@@ -448,7 +448,7 @@
         </div>
       </section>
       <section class="table-section">
-        <div class="quick-title"><span class="eyebrow">Quellen und Aktualität</span><h2>Quellen</h2></div>
+        <div class="quick-title"><span class="eyebrow">Quellen und Aktualität</span><h2 id="quellen">Quellen</h2></div>
         <p class="sources-line">Quellen: <a href="https://www.minijob-zentrale.de/" target="_blank" rel="noopener">Minijob-Zentrale</a> · <a href="https://magazin.minijob-zentrale.de/minijob-mindestlohn-2026-2027/" target="_blank" rel="noopener">Minijob-Zentrale Magazin - Grenze 2026/2027</a> · <a href="https://www.gesetze-im-internet.de/sgb_4/__8.html" target="_blank" rel="noopener">§ 8 SGB IV (Grenze)</a> · <a href="https://www.bmas.de/" target="_blank" rel="noopener">BMAS (Mindestlohn)</a>. Zuletzt geprüft am 14. Dezember 2026.</p>
         <p class="table-intro"><strong>Annahmen:</strong> Gewerblich oder Privathaushalt wie oben gewählt, Pauschsteuer zahlt der Arbeitgeber, gesetzlich krankenversichert. Für 2027 sind die Umlagen wie 2026 angenommen, die Krankenpauschale 17,5 % ist beschlossen, die Pauschsteuer bleibt 2 %.</p>
         <p class="sources-line">Veröffentlicht am 14. Dezember 2026.</p>
@@ -547,5 +547,64 @@
     <script src="../assets/webmcp.min.js?v=4" defer></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
     <script src="/assets/time.js" defer></script>
-  </body>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: Minijob-Rechner. Wie viele Stunden gehen noch?">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">Minijob-Rechner. Wie viele Stunden gehen noch?</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Rechner</span>
+  <p class="overview-summary">Sagen wir, du jobbst im Café für 15 € die Stunde, zehn Stunden in der Woche. Das sind 650 € im Monat, und damit bist du schon über der Minijob-Grenze von 603 € im Jahr 2026. Der Minijob-Rechner zeigt dir Verdienst, Höchststunden und was nach dem Rentenbeitrag übrig bleibt.</p>
+  <p class="overview-meta">Rechner oben, Erklärung und Beispiele darunter.</p>
+  <ul class="overview-chips"><li><a href="#rechner">Zum Rechner</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#faq">Fragen</a></li><li><a href="#quellen">Quellen</a></li></ul>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#stunden-tabelle">Wie viele Stunden darf ich im Minijob arbeiten?</a></li><li><a href="#grenze">Die Grenze: 603 € in 2026, 633 € in 2027</a></li><li><a href="#netto">603 € brutto oder netto?</a></li><li><a href="#arbeitgeber">Was kostet der Minijob den Arbeitgeber?</a></li><li><a href="#mehrere-jobs">Zwei Minijobs und Weihnachtsgeld</a></li><li><a href="#ueberschreitung">Zweimal im Jahr mehr verdienen geht</a></li><li><a href="#beispiele">Drei Beispiele zum Nachrechnen</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#faq">Häufige Fragen zum Minijob</a></li><li><a href="#quellen">Quellen</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="../stunden-rechner/">Arbeitszeitrechner</a></li><li><a href="../prozentrechner/">Prozentrechner</a></li><li><a href="../kreditrechner/">Kreditrechner</a></li><li><a href="../buergergeld-rechner/">Grundsicherungsgeld-Rechner</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill 2026-12-18: open/close, Esc, focus back to
+   pill, in-page links close the panel so the section is visible. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  function setOpen(open) {
+    panel.hidden = !open;
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+  }
+  pill.addEventListener('click', function () { setOpen(panel.hidden); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+</body>
 </html>
