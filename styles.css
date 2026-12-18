@@ -1248,3 +1248,18 @@ body.has-cookie-banner .back-to-top { display: none; }
 .nav-more-menu a { display: block; padding: 10px 12px; border-radius: 8px; color: var(--ink); white-space: nowrap; }
 .nav-more-menu a:hover { background: var(--paper); color: var(--green); }
 .nav-more.open .nav-more-menu, .nav-more:focus-within .nav-more-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+
+/* Human-touch pilot 2026-12-18 */
+.human-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:min(1050px,92%);margin:28px auto}
+.human-figure{margin:0;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:14px}
+.human-figure img{width:100%;height:auto;display:block;border-radius:12px}
+.human-figure figcaption{color:var(--muted);font-size:14px;line-height:1.6;margin-top:10px}
+.human-callout{color:var(--ink);width:min(1050px,92%);margin:22px auto;background:#fff7e8;border-left:5px solid var(--orange);border-radius:14px;padding:18px 22px}
+.human-callout p{margin:0;max-width:760px}
+.author-card{display:grid;grid-template-columns:84px 1fr;gap:20px;max-width:1050px;margin:24px auto;background:var(--green-dark);color:#fffefa;border-radius:20px;padding:26px}
+.author-avatar{width:84px;height:84px;border-radius:50%;background:var(--lime);color:var(--green-dark);display:grid;place-items:center;font:700 30px var(--display)}
+.author-card h3{margin:0 0 6px;font:600 22px var(--display)}
+.author-card p{margin:0 0 10px;color:#dbe7dd;max-width:760px}
+.author-card a{color:var(--lime)}
+.author-sign{font-family:'Comic Sans MS',cursive;color:var(--orange-light)}
+@media(max-width:760px){.human-grid{grid-template-columns:1fr}.author-card{grid-template-columns:1fr}.author-avatar{width:64px;height:64px}}

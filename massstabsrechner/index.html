@@ -55,7 +55,7 @@
       @keyframes sk-shimmer { to { transform: translateX(100%); } }
       @media (prefers-reduced-motion: reduce) { .sk-bar::after, .sk-card::after { animation: none; } }
     </style>
-    <link rel="stylesheet" href="../styles.min.css?v=38">
+    <link rel="stylesheet" href="../styles.min.css?v=39">
     
     <script src="app.js" defer></script>
       <script type="application/ld+json">
@@ -741,7 +741,7 @@
       </section>
 
 
-      <section class="area-section" id="flaeche">
+      <div class="human-grid"><figure class="human-figure"><img src="../assets/erklaer-massstab-karte.svg" alt="Karte mit 4 Zentimeter Strecke, bei Maßstab 1 zu 25000 ist das 1 Kilometer in echt" width="800" height="520" loading="lazy"><figcaption>Du misst 4 cm auf der Karte. Mal 250 m. Fertig: 1 km in echt. Mehr ist es nicht.</figcaption></figure><figure class="human-figure"><img src="../assets/erklaer-massstab-formel.svg" alt="Formel als Bild, 3 Zentimeter auf dem Plan mal 100 sind 3 Meter in echt" width="800" height="520" loading="lazy"><figcaption>Die ganze Formel in einem Bild. Mal nehmen heißt größer. Teilen heißt kleiner. Das war es schon.</figcaption></figure></div><div class="human-callout"><p><strong>Aus dem echten Leben:</strong> Dein Zimmer ist auf dem Plan 10 cm lang. Bei 1:50 sind das 5 m. Jetzt weißt du, ob dein Bett passt. Prüfen ist billiger als tragen.</p></div><section class="area-section" id="flaeche">
         <div class="quick-title"><span class="eyebrow">Flächen-Rechner</span><h2>Wie groß ist die Fläche in echt?</h2></div>
         <p class="table-intro">Eine Fläche auf dem Plan ist viel kleiner als in echt, sie wächst mit dem Quadrat der Maßstabszahl. Tipp die Plan-Fläche und den Maßstab ein.</p>
         <form class="area-grid" id="area-form" novalidate>
@@ -1015,7 +1015,7 @@
         <p class="table-intro">Auf Landkarten hilft dir die Maßstabsleiste beim Ablesen, ganz ohne Rechnen. Auf dem Globus steht der Maßstab meist unten am Fuß.</p>
       </section>
 
-      <section class="why-section" id="quellen">
+      <div class="human-grid"><figure class="human-figure"><img src="../assets/erklaer-massstab-fehler.svg" alt="Flächen Fehler, bei Maßstab 1 zu 100 muss man 100 mal 100 rechnen" width="800" height="520" loading="lazy"><figcaption>Hier stolpern fast alle. Bei einer Fläche zählt die Zahl doppelt. Nicht mal 100. Sondern mal 100 mal 100.</figcaption></figure></div><section class="why-section" id="quellen">
         <div class="quick-title"><span class="eyebrow">Woher die Zahlen kommen</span><h2>Geprüft, nicht geraten.</h2></div>
         <p class="why-intro">Die Maßstäbe auf dieser Seite stehen in Normen und amtlichen Karten, nicht ausgedacht, sondern nachgeschlagen.</p>
         <div class="why-grid">
@@ -1060,11 +1060,13 @@
         </div>
       </section>
 
-            <section class="table-section">
-        <div class="quick-title"><span class="eyebrow">Wer dahinter steckt</span><h2>Gebaut und geprüft von Muhammad Hasnan Ali.</h2></div>
-        <p class="table-intro">Ich bin BSCS-Student und baue maßklar unter <a href="../ueber-massklar.html">Hastle</a>. Jeden Rechner baue und prüfe ich selbst, Formel für Formel. Findest du einen Fehler, schreib mir an <a href="mailto:kontakt@massklar-rechner.de">kontakt@massklar-rechner.de</a>. Dann fixe ich ihn, statt ihn stehen zu lassen.</p>
-        <p class="sources-line">Autor: Muhammad Hasnan Ali, BSCS-Student, Hastle. Aktualisiert: 18. Dezember 2026.</p>
-      </section>
+            <section class="table-section"><div class="quick-title"><span class="eyebrow">Wer dahinter steckt</span><h2>Ein Mensch baut diese Seite. Ich.</h2></div>
+<div class="author-card"><div class="author-avatar" aria-hidden="true">MH</div><div>
+<h3>Muhammad Hasnan Ali</h3>
+<p>Ich bin selbst an Maßstäben hängen geblieben. Die Zahl steht auf dem Plan. Aber was heißt sie in echt, in Metern, in Schritten? Genau dafür habe ich diese Seite gebaut.</p>
+<p>Jeden Rechner prüfe ich mit Beispielen, die ich von Hand nachrechne. Ein falscher Rechner ist schlimmer als gar keiner. Findest du einen Fehler, schreib mir an <a href="mailto:kontakt@massklar-rechner.de">kontakt@massklar-rechner.de</a>. Dann fixe ich ihn. Stehen lassen ist keine Option.</p>
+<p>BSCS-Student, Gründer von Hastle. Aktualisiert: 18. Dezember 2026. <span class="author-sign">- Hasnan</span></p>
+</div></div></section>
 
       <section class="more-tools">
         <div class="quick-title"><span class="eyebrow">Mehr Rechner</span><h2>Das gibt es noch bei maßklar.</h2></div>
