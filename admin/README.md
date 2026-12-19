@@ -12,13 +12,17 @@ It never writes to the repo or the live site by itself.
 ## What you can do
 
 - Search / filter all 79 pages and articles (list from `admin/pages.json`).
-- Edit the page title and meta description.
-- Click into any block and change the text directly.
-- Move blocks: drag the handle, or use the up/down buttons (phone friendly).
-- Duplicate or delete blocks, add a new text block, edit raw HTML if needed.
-- Tick **Not correct** on the whole page or on any block, and write what is
-  not correct. Flagged blocks get a red border and a count in the header.
-- Preview tab shows the full page with real styles.
+- The page opens **exactly as it looks on the site** (real styles, images,
+  layout) in the editor canvas. Click any text to edit it in place.
+- Hover or tap a section to get its toolbar: drag **⠿ Move** to move the
+  section, or use ↑ ↓ (phone friendly). Duplicate ⧉, delete ✕, **+ Section**
+  adds a new section after the selected one.
+- **⚑ Report** on any section (or **Report page** in the toolbar) opens a
+  panel with a **Not correct** checkbox and a "what is not correct" box.
+  Flagged sections get a red outline and a count in the toolbar.
+- **Edit / Preview** toggle: preview is the clean page, nothing editable.
+  **Desktop / Phone** toggle checks both widths. Header and footer are
+  locked. Page title and meta description live under **Page settings**.
 - **+ New article** starts a guide draft (hero, section, Fazit).
 - Drafts auto-save in your browser (localStorage), per page. A dot in the
   page list means a draft exists. Discard draft reloads the original.
@@ -45,4 +49,6 @@ It never writes to the repo or the live site by itself.
 - A static page cannot write to GitHub, so export + apply.py is the save path.
 - New articles get a bare template (no site header/footer/nav yet) - Turtle
   wires those in when the article is built for real.
-- Editing inside a block keeps its HTML; heavy restructuring is raw-HTML work.
+- Editing keeps the section HTML; heavy restructuring inside a section is
+  still code work. Calculator inputs can be clicked but their values are not
+  saved - only text, section order and reports are.
