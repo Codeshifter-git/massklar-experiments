@@ -3,16 +3,14 @@
 
 Inserts the toggle before the header CTA, loads assets/lang.js, appends
 toggle CSS to styles.css + styles.min.css and bumps the stylesheet
-cache version. Skips the two pages with uncommitted updates
-(buergergeld-rechner, ratgeber/brutto-netto-2027) so their pending
-changes stay untouched; rerun after they are committed.
+cache version. All 79 pages carry the toggle since 2026-12-19.
 Idempotent: pages already carrying the toggle are left alone.
 """
 import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-SKIP = {"buergergeld-rechner/index.html", "ratgeber/brutto-netto-2027/index.html"}
+SKIP = set()  # held pages finished 2026-12-19, toggle on all 79
 
 TOGGLE = (
     '<div class="lang-toggle" role="group" aria-label="Sprache / Language">'
@@ -59,10 +57,10 @@ def main():
             prefix = m.group(1)
             s = s.replace(
                 "</body>",
-                f'    <script src="{prefix}assets/lang.js?v=1" defer></script>\n  </body>',
+                f'    <script src="{prefix}assets/lang.js?v=3" defer></script>\n  </body>',
                 1,
             )
-        s = re.sub(r"styles\.min\.css(\?v=\d+)?", "styles.min.css?v=63", s)
+        s = re.sub(r"styles\.min\.css(\?v=\d+)?", "styles.min.css?v=64", s)
         if s != orig:
             page.write_text(s, encoding="utf-8")
             changed.append(rel)

@@ -2673,3 +2673,11 @@ main table th, main table td, .scale-table th, .scale-table td,
 .lang-toggle .lang-sep { color: #b9c0ba; }
 @media (max-width: 640px) { .lang-toggle { margin-right: 8px; font-size: 13px; } }
 
+
+/* Phone header with En | De toggle + long guide CTA (2026-12-19) */
+@media (max-width: 640px) {
+  .header-cta { white-space: nowrap; padding: 8px 10px; font-size: 13px; }
+  .header-cta span { padding-left: 4px; }
+  .lang-toggle { margin-left: 8px; margin-right: 6px; }
+  .brand { gap: 7px; font-size: 18px; }
+}

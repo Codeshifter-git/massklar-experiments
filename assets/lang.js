@@ -133,6 +133,18 @@
     [/^Länge auf dem Plan berechnen$/, "Calculate length on the plan"],
     [/^Länge auf der Zeichnung berechnen$/, "Calculate length on the drawing"],
     [/^Modell-Länge berechnen$/, "Calculate model length"],
+    [/^Zum Leben bleiben: (.+?) im Monat \(Anspruch \+ Einkommen \+ Kindergeld\)\.$/,
+     "Left to live on: $1 per month (entitlement + income + child benefit)."],
+    [/^Kein Anspruch nach dieser Rechnung - dein Einkommen deckt den Bedarf\. Zum Leben bleiben: (.+?) im Monat\.$/,
+     "No entitlement by this calculation, your income covers the need. Left to live on: $1 per month."],
+    [/^(Alleinstehend|Mit Partner), (.+?) Warmmiete, (.+?): (.+?) Regelbedarf( \+ .+? Mehrbedarf)?( \+ .+? Sofortzuschlag)? \+ (.+?) Miete = (.+?) Bedarf\.$/,
+     function (m, hh, warm, eink, rb, mb, sofo, rent, bedarf) {
+       var e = eink.replace("kein Einkommen", "no income").replace(" Brutto", " gross");
+       return (hh === "Alleinstehend" ? "Single" : "With partner") + ", " + warm + " warm rent, " + e + ": " +
+         rb + " standard need" + (mb ? mb.replace("Mehrbedarf", "additional need") : "") +
+         (sofo ? sofo.replace("Sofortzuschlag", "immediate supplement") : "") +
+         " + " + rent + " rent = " + bedarf + " need.";
+     }],
     [/^Maßstab berechnen$/, "Calculate scale"]
 
   ];
