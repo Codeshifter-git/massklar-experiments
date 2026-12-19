@@ -72,6 +72,7 @@ iframe#stage{width:100%;height:100%;border:0;background:#fff}
   <span id="saveState"></span>
   <span class="sp"></span>
   <button id="btnNew">+ New article</button>
+  <button id="btnSend" class="report">⚑ Send report to Turtle</button>
   <button id="btnFeedback">Export feedback</button>
   <button id="btnExport" class="primary">Export page HTML</button>
 </header>
@@ -103,9 +104,10 @@ iframe#stage{width:100%;height:100%;border:0;background:#fff}
   <textarea id="drawerNote" placeholder="What is not correct? Write it plainly, e.g. number is wrong, text unclear, image does not fit..."></textarea>
   <div class="row">
     <button id="drawerDone" class="primary">Done</button>
+    <button id="drawerSend" class="report">⚑ Send report to Turtle</button>
     <button id="drawerCopy">Copy feedback</button>
   </div>
-  <p class="muted" style="font-size:14px">Saved with your draft. Export feedback (top bar) gives Turtle the full list.</p>
+  <p class="muted" style="font-size:14px">Saved with your draft. <b>Send report</b> opens GitHub with the report filled in - press <b>Submit new issue</b> there and Turtle checks for it every 15 minutes. The repo is public, so the issue is public: no private info in reports.</p>
 </section>
 <script>
 "use strict";
@@ -131,10 +133,12 @@ async function init(){
   $("#btnNew").onclick=newArticle;
   $("#btnExport").onclick=exportPage;
   $("#btnFeedback").onclick=exportFeedback;
+  $("#btnSend").onclick=sendReport;
   $("#btnPages").onclick=()=>{$("#side").classList.toggle("open");$("#scrim").classList.toggle("open",$("#side").classList.contains("open"));};
   $("#scrim").onclick=closeOverlays;
   $("#drawerDone").onclick=closeOverlays;
   $("#drawerCopy").onclick=copyFeedback;
+  $("#drawerSend").onclick=sendReport;
   $("#drawerFlag").onchange=e=>setDrawerFlag(e.target.checked);
   $("#drawerNote").oninput=e=>setDrawerNote(e.target.value);
   frame().addEventListener("load",onStageLoad);
@@ -206,6 +210,7 @@ function renderWork(restored){
     <label>Meta description</label><textarea id="fMeta" rows="2">${esc(cur.meta)}</textarea>
     <div class="row">
       <button id="exp2" class="primary">Export page HTML</button>
+      <button id="sendFb" class="report">⚑ Send report to Turtle</button>
       <button id="expFb">Export feedback (.md)</button>
       <button id="copyFb">Copy feedback</button>
       ${cur.isNew?"":'<button id="discard2" style="color:var(--red)">Discard draft, reload original</button>'}
@@ -223,7 +228,7 @@ function renderWork(restored){
   $("#btnAdd").onclick=addSection;
   $("#btnPageReport").onclick=()=>openDrawer("page");
   $("#btnSettings").onclick=()=>set.classList.toggle("open");
-  $("#exp2").onclick=exportPage;$("#expFb").onclick=exportFeedback;$("#copyFb").onclick=copyFeedback;
+  $("#exp2").onclick=exportPage;$("#expFb").onclick=exportFeedback;$("#copyFb").onclick=copyFeedback;$("#sendFb").onclick=sendReport;
   updateFlagCount();
   renderStage();
 }
@@ -499,6 +504,22 @@ function exportFeedback(){
   if(!cur){alert("Open a page first.");return;}
   const base=(cur.isNew?(cur.slug||"new-article"):cur.path.replace(/\//g,"__").replace(/\.html$/,""));
   download(base+"-feedback.md",feedbackText(),"text/markdown");
+}
+/* Send report: prefilled GitHub issue in the experiments repo.
+   No token in this page (anyone could steal it). Hasnan submits with his
+   own GitHub login; Turtle polls open [Admin report] issues every 15 min
+   with admin/check_reports.py. Repo is public, so issues are public. */
+function sendReport(){
+  if(!cur){alert("Open a page first.");return;}
+  const text=feedbackText();
+  const n=(cur.pageFlag?1:0)+cur.blocks.filter(b=>b.flag).length;
+  if(!n){alert("Nothing marked not correct yet.\n\nTick “Not correct” on the page or a section and write what is wrong, then send.");return;}
+  const where=cur.isNew?"new article "+(cur.slug||""):cur.path;
+  const title="[Admin report] "+where+" - "+n+" not correct";
+  let body=text+"\n---\nSent from the maßklar editor (experiments). Turtle: check, fix in experiments, report back in chat.\n";
+  if(body.length>6000)body=body.slice(0,5900)+"\n\n[Report trimmed to fit the link. Full text: Export feedback in the editor.]\n";
+  const url="https://github.com/Codeshifter-git/massklar-experiments/issues/new?title="+encodeURIComponent(title)+"&body="+encodeURIComponent(body);
+  window.open(url,"_blank","noopener");
 }
 async function copyFeedback(){
   if(!cur)return;

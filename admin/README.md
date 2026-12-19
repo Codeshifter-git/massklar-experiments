@@ -20,6 +20,10 @@ It never writes to the repo or the live site by itself.
 - **⚑ Report** on any section (or **Report page** in the toolbar) opens a
   panel with a **Not correct** checkbox and a "what is not correct" box.
   Flagged sections get a red outline and a count in the toolbar.
+  **⚑ Send report to Turtle** (top bar, report panel, page settings)
+  opens GitHub with the report filled in as an issue - press
+  **Submit new issue** and Turtle checks for it every 15 minutes
+  (`admin/check_reports.py`). See `admin/reports/README.md`.
 - **Edit / Preview** toggle: preview is the clean page, nothing editable.
   **Desktop / Phone** toggle checks both widths. Header and footer are
   locked. Page title and meta description live under **Page settings**.
@@ -44,9 +48,28 @@ It never writes to the repo or the live site by itself.
 
 `python3 admin/build_manifest.py` regenerates `admin/pages.json`.
 
+## Why reports go through a GitHub issue (options checked)
+
+- **GitHub token in the editor page: no.** A static page's code is public;
+  anyone could copy the token and write to the repo.
+- **Prefilled GitHub issue: chosen.** Free, no backend, no secret in the
+  page. Hasnan submits with his own login; Turtle's checker reads open
+  `[Admin report]` issues from his machine (gh CLI login already there,
+  token never leaves it; the unauthenticated public API rate-limits this
+  machine's shared IP, verified 2026-12-19). Cost: one extra click on
+  GitHub, and issues are public like the repo.
+- **Supabase / Cloudflare Worker / form services: possible later, needs
+  Hasnan.** Each needs an account/project he creates and a secret stored
+  server-side (Worker secret, Supabase row-level security insert-only).
+  That buys one-click sending without the GitHub tab. Not set up - no
+  credentials were available and none should be pasted into chat or code.
+- **Local endpoint on Turtle's machine: no.** The editor is served over
+  https from GitHub Pages; it cannot reach a private local server.
+
 ## Limits (honest)
 
-- A static page cannot write to GitHub, so export + apply.py is the save path.
+- A static page cannot write to GitHub by itself, so page edits still go
+  export + apply.py, and reports go through the prefilled issue above.
 - New articles get a bare template (no site header/footer/nav yet) - Turtle
   wires those in when the article is built for real.
 - Editing keeps the section HTML; heavy restructuring inside a section is
