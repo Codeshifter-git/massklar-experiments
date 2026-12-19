@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>maßklar Editor (experiments)</title>
+<style>
+:root{--bg:#f4f5f7;--panel:#fff;--ink:#17202b;--muted:#5b6a7a;--line:#d9dee6;--blue:#1457c8;--red:#c0392b;--redbg:#fdf0ee;--green:#14713c}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+header.top{background:#17202b;color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:30}
+header.top b{font-size:18px}header.top .tag{background:#2c3e55;border-radius:99px;padding:2px 10px;font-size:13px}
+header.top .sp{flex:1}
+button{font:inherit;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--blue)}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button.danger{color:var(--red)}button:disabled{opacity:.45;cursor:default}
+.layout{display:grid;grid-template-columns:320px 1fr;min-height:calc(100vh - 53px)}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:14px;overflow:auto;max-height:calc(100vh - 53px);position:sticky;top:53px}
+aside input[type=search],aside select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-bottom:10px}
+.pg{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 6px;background:none}
+.pg:hover{background:#eef3fc}.pg.on{background:#e3edfd}
+.pg .t{font-weight:600;font-size:15px}.pg .p{color:var(--muted);font-size:12.5px;word-break:break-all}
+.pg .k{font-size:11px;background:#eef3fc;color:var(--blue);border-radius:99px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.pg .dot{color:var(--red);font-weight:700}
+main.work{padding:18px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:20px}.muted{color:var(--muted);font-size:14px}
+label.f{display:block;font-weight:600;margin:12px 0 4px}
+input[type=text],textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.tabs button.on{background:var(--ink);color:#fff}
+.block{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:12px;overflow:hidden}
+.block.flagged{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.block.dragging{opacity:.4}.block.over{outline:2px dashed var(--blue)}
+.bhead{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#f8f9fb;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.handle{cursor:grab;font-size:18px;padding:2px 6px;user-select:none;touch-action:none}
+.blabel{font-weight:600;flex:1;min-width:140px;font-size:15px}
+.blabel small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+.bhead button{padding:4px 9px;font-size:14px}
+.bbody{padding:14px 16px;max-height:340px;overflow:auto}
+.bbody[contenteditable=true]{outline:none}.bbody:focus{box-shadow:inset 0 0 0 2px var(--blue)}
+.bbody img{max-width:100%;height:auto}
+.flagrow{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-top:1px solid var(--line);background:#fff}
+.block.flagged .flagrow{background:var(--redbg)}
+.flagrow label{font-weight:700;color:var(--red);display:flex;gap:7px;align-items:center;white-space:nowrap;padding-top:8px;cursor:pointer}
+.flagrow input[type=checkbox]{width:19px;height:19px;accent-color:var(--red)}
+.flagrow textarea{display:none;min-height:44px}
+.block.flagged .flagrow textarea{display:block}
+.pageflag{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel);margin-bottom:14px}
+.pageflag.on{border-color:var(--red);background:var(--redbg)}
+.pageflag label{font-weight:700;color:var(--red);display:flex;gap:8px;align-items:center;cursor:pointer}
+.pageflag input[type=checkbox]{width:20px;height:20px;accent-color:var(--red)}
+.pageflag textarea{display:none;margin-top:10px}.pageflag.on textarea{display:block}
+iframe#preview{width:100%;height:78vh;border:1px solid var(--line);border-radius:12px;background:#fff}
+.banner{background:#fff7e0;border:1px solid #e5c65b;border-radius:10px;padding:10px 14px;margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ok{color:var(--green);font-weight:600}.err{color:var(--red);font-weight:600}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.badge{background:var(--red);color:#fff;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:700}
+details.raw{border-top:1px solid var(--line)}details.raw summary{padding:8px 12px;cursor:pointer;color:var(--muted);font-size:14px}
+details.raw textarea{border:0;border-radius:0;font:13px/1.45 ui-monospace,monospace;min-height:130px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}aside{position:static;max-height:44vh;border-right:0;border-bottom:1px solid var(--line)}main.work{padding:12px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <b>maßklar Editor</b><span class="tag">experiments only</span>
+  <span class="sp"></span>
+  <span id="saveState" class="muted" style="color:#b9c6d6"></span>
+  <button id="btnNew">+ New article</button>
+  <button id="btnFeedback">Export feedback</button>
+  <button id="btnExport" class="primary">Export page HTML</button>
+</header>
+<div class="layout">
+  <aside>
+    <input type="search" id="q" placeholder="Search pages and articles...">
+    <select id="kind"><option value="">All types</option></select>
+    <div id="list" class="muted">Loading pages...</div>
+  </aside>
+  <main class="work" id="work">
+    <div class="card"><h2>Pick a page on the left</h2>
+    <p class="muted">Edit text directly in a block. Drag blocks by the ⠿ handle (or use ↑ ↓) to move them.
+    Tick <b style="color:var(--red)">Not correct</b> on anything wrong and write what is wrong - it is saved with your draft and exported as feedback.
+    Drafts save automatically in this browser. Nothing here changes the live site: export the HTML, then apply it to the repo with <code>admin/apply.py</code> (see admin/README.md).</p></div>
+  </main>
+</div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+let pages=[],cur=null; // cur: {path,title,meta,doc,blocks:[{el,flag,note}],pageFlag,pageNote,isNew,slug}
+const draftKey=p=>"massklar-admin:"+p;
+const ROOT=new URL("../",location.href);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+async function init(){
+  try{pages=await (await fetch(new URL("pages.json",location.href))).json();}
+  catch(e){$("#list").innerHTML='<span class="err">pages.json not loaded. Serve the repo over http (python3 -m http.server) - file:// cannot fetch pages.</span>';return;}
+  const kinds=[...new Set(pages.map(p=>p.kind))];
+  $("#kind").innerHTML='<option value="">All types</option>'+kinds.map(k=>`<option>${esc(k)}</option>`).join("");
+  renderList();
+  $("#q").addEventListener("input",renderList);
+  $("#kind").addEventListener("change",renderList);
+  $("#btnNew").onclick=newArticle;
+  $("#btnExport").onclick=exportPage;
+  $("#btnFeedback").onclick=exportFeedback;
+}
+function hasDraft(p){return !!localStorage.getItem(draftKey(p));}
+function renderList(){
+  const q=$("#q").value.toLowerCase(),k=$("#kind").value;
+  const rows=pages.filter(p=>(!k||p.kind===k)&&(!q||(p.title+" "+p.path).toLowerCase().includes(q)));
+  $("#list").innerHTML=rows.length?rows.map(p=>
+    `<button class="pg${cur&&cur.path===p.path?" on":""}" data-path="${esc(p.path)}">
+     <span class="t">${esc(p.title.replace(/ \| maßklar$/,""))}</span><span class="k">${esc(p.kind)}</span>${hasDraft(p.path)?' <span class="dot" title="Draft saved">●</span>':""}
+     <span class="p">${esc(p.path)}</span></button>`).join("")
+    :'<p class="muted">No pages match.</p>';
+  document.querySelectorAll(".pg").forEach(b=>b.onclick=()=>openPage(b.dataset.path));
+}
+async function openPage(path){
+  saveDraft();
+  let html;
+  try{const r=await fetch(new URL(path,ROOT));if(!r.ok)throw new Error(r.status);html=await r.text();}
+  catch(e){alert("Could not load "+path+" ("+e.message+"). Serve the repo over http, e.g. python3 -m http.server in the repo root.");return;}
+  const doc=new DOMParser().parseFromString(html,"text/html");
+  const main=doc.querySelector("main");
+  if(!main){alert("No <main> found in "+path);return;}
+  cur={path,isNew:false,doc,
+    title:doc.title,
+    meta:(doc.querySelector('meta[name="description"]')||{}).content||"",
+    blocks:[...main.children].map(el=>({html:el.outerHTML,flag:false,note:""})),
+    pageFlag:false,pageNote:""};
+  const d=localStorage.getItem(draftKey(path));
+  let restored=false;
+  if(d){try{const j=JSON.parse(d);Object.assign(cur,{title:j.title,meta:j.meta,blocks:j.blocks,pageFlag:j.pageFlag,pageNote:j.pageNote});restored=true;}catch(e){}}
+  renderEditor(restored);
+  renderList();
+}
+function blockLabel(html,i){
+  const d=new DOMParser().parseFromString(html,"text/html");
+  const el=d.body.firstElementChild;
+  const h=el?el.querySelector("h1,h2,h3"):null;
+  const text=(h?h.textContent:(el?el.textContent:"")).replace(/\s+/g," ").trim().slice(0,80);
+  return {label:text||"(empty block)",sub:(el?el.tagName.toLowerCase():"")+(el&&el.className?" ."+String(el.className).split(" ")[0]:"")+" · block "+(i+1)};
+}
+function renderEditor(restored){
+  let base=document.querySelector("base");
+  if(!base){base=document.createElement("base");document.head.appendChild(base);}
+  base.href=new URL(cur.isNew?"ratgeber/x/":cur.path.replace(/[^/]*$/,""),ROOT).href;
+  const w=$("#work");
+  w.innerHTML=`
+  ${restored?`<div class="banner"><span>Draft restored from this browser.</span><button id="discard">Discard draft, reload original</button></div>`:""}
+  <div class="card">
+    <h2>${esc(cur.isNew?"New article":cur.path)}</h2>
+    <div class="muted">${cur.blocks.length} blocks · <span id="flagCount"></span></div>
+    ${cur.isNew?`<label class="f">Article slug (folder under ratgeber/)</label><input type="text" id="slug" value="${esc(cur.slug||"")}" placeholder="e.g. massstab-erklaert">`:""}
+    <label class="f">Page title (browser / Google)</label>
+    <input type="text" id="fTitle" value="${esc(cur.title)}">
+    <label class="f">Meta description</label>
+    <textarea id="fMeta" rows="2">${esc(cur.meta)}</textarea>
+    <div class="tabs">
+      <button id="tabEdit" class="on">Edit blocks</button>
+      <button id="tabPrev">Preview</button>
+      <span class="sp" style="flex:1"></span>
+      <button id="addBlock">+ Add text block</button>
+    </div>
+    <div class="toolbar">
+      <button id="exp2" class="primary">Export page HTML</button>
+      <button id="expFb">Export feedback (.md)</button>
+      <button id="copyFb">Copy feedback</button>
+      ${cur.isNew?"":'<button id="discard2" class="danger">Discard draft</button>'}
+    </div>
+  </div>
+  <div class="pageflag${cur.pageFlag?" on":""}" id="pageFlagBox">
+    <label><input type="checkbox" id="pageFlag" ${cur.pageFlag?"checked":""}> This page is not correct</label>
+    <textarea id="pageNote" placeholder="What is not correct on this page?">${esc(cur.pageNote)}</textarea>
+  </div>
+  <div id="blocks"></div>
+  <iframe id="preview" hidden title="Preview"></iframe>`;
+  const discard=()=>{localStorage.removeItem(draftKey(cur.path));openPage(cur.path);};
+  const db=$("#discard");if(db)db.onclick=discard;
+  const db2=$("#discard2");if(db2)db2.onclick=discard;
+  $("#fTitle").oninput=e=>{cur.title=e.target.value;saveDraft();};
+  $("#fMeta").oninput=e=>{cur.meta=e.target.value;saveDraft();};
+  const slug=$("#slug");if(slug)slug.oninput=e=>{cur.slug=e.target.value.trim();saveDraft();};
+  $("#pageFlag").onchange=e=>{cur.pageFlag=e.target.checked;$("#pageFlagBox").classList.toggle("on",cur.pageFlag);saveDraft();updateFlagCount();};
+  $("#pageNote").oninput=e=>{cur.pageNote=e.target.value;saveDraft();};
+  $("#addBlock").onclick=()=>{cur.blocks.push({html:'<section class="content-section"><h2>Neue Überschrift</h2><p>Text hier schreiben.</p></section>',flag:false,note:""});renderBlocks();saveDraft();};
+  $("#exp2").onclick=exportPage;$("#expFb").onclick=exportFeedback;$("#copyFb").onclick=copyFeedback;
+  $("#tabEdit").onclick=()=>setTab(false);$("#tabPrev").onclick=()=>setTab(true);
+  renderBlocks();updateFlagCount();
+  window.scrollTo(0,0);
+}
+function setTab(preview){
+  $("#tabEdit").classList.toggle("on",!preview);$("#tabPrev").classList.toggle("on",preview);
+  $("#blocks").hidden=preview;$("#pageFlagBox").hidden=preview;
+  const f=$("#preview");f.hidden=!preview;
+  if(preview)f.srcdoc=buildHTML(true);
+}
+function renderBlocks(){
+  const box=$("#blocks");
+  box.innerHTML=cur.blocks.map((b,i)=>{
+    const {label,sub}=blockLabel(b.html,i);
+    return `<div class="block${b.flag?" flagged":""}" data-i="${i}">
+    <div class="bhead">
+      <span class="handle" draggable="true" title="Drag to move">⠿</span>
+      <span class="blabel">${esc(label)}<small>${esc(sub)}</small></span>
+      <button data-act="up" title="Move up">↑</button>
+      <button data-act="down" title="Move down">↓</button>
+      <button data-act="dup">Duplicate</button>
+      <button data-act="del" class="danger">Delete</button>
+    </div>
+    <div class="bbody" contenteditable="true" spellcheck="false">${b.html}</div>
+    <details class="raw"><summary>Raw HTML</summary><textarea>${esc(b.html)}</textarea></details>
+    <div class="flagrow">
+      <label><input type="checkbox" class="flag" ${b.flag?"checked":""}> Not correct</label>
+      <textarea class="note" placeholder="What is not correct in this block?">${esc(b.note)}</textarea>
+    </div></div>`;
+  }).join("");
+  box.querySelectorAll(".block").forEach(node=>{
+    const i=+node.dataset.i,b=cur.blocks[i];
+    const body=node.querySelector(".bbody"),raw=node.querySelector(".raw textarea");
+    body.addEventListener("click",e=>{if(e.target.closest("a"))e.preventDefault();});
+    body.addEventListener("input",()=>{b.html=body.innerHTML.trim();raw.value=b.html;saveDraft();});
+    raw.addEventListener("input",()=>{b.html=raw.value;body.innerHTML=b.html;saveDraft();});
+    node.querySelector(".flag").onchange=e=>{b.flag=e.target.checked;node.classList.toggle("flagged",b.flag);saveDraft();updateFlagCount();if(b.flag)node.querySelector(".note").focus();};
+    node.querySelector(".note").oninput=e=>{b.note=e.target.value;saveDraft();};
+    node.querySelectorAll("[data-act]").forEach(btn=>btn.onclick=()=>{
+      const a=btn.dataset.act;
+      if(a==="up"&&i>0)[cur.blocks[i-1],cur.blocks[i]]=[cur.blocks[i],cur.blocks[i-1]];
+      if(a==="down"&&i<cur.blocks.length-1)[cur.blocks[i+1],cur.blocks[i]]=[cur.blocks[i],cur.blocks[i+1]];
+      if(a==="dup")cur.blocks.splice(i+1,0,JSON.parse(JSON.stringify(b)));
+      if(a==="del"){if(!confirm("Delete this block?"))return;cur.blocks.splice(i,1);}
+      renderBlocks();saveDraft();
+    });
+    const handle=node.querySelector(".handle");
+    handle.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",String(i));node.classList.add("dragging");});
+    handle.addEventListener("dragend",()=>node.classList.remove("dragging"));
+    node.addEventListener("dragover",e=>{e.preventDefault();node.classList.add("over");});
+    node.addEventListener("dragleave",()=>node.classList.remove("over"));
+    node.addEventListener("drop",e=>{
+      e.preventDefault();node.classList.remove("over");
+      const from=+e.dataTransfer.getData("text/plain");
+      if(isNaN(from)||from===i)return;
+      const [moved]=cur.blocks.splice(from,1);cur.blocks.splice(i,0,moved);
+      renderBlocks();saveDraft();
+    });
+  });
+}
+function updateFlagCount(){
+  const n=cur.blocks.filter(b=>b.flag).length+(cur.pageFlag?1:0);
+  const el=$("#flagCount");if(el)el.innerHTML=n?`<span class="badge">${n} marked not correct</span>`:"nothing marked not correct";
+}
+let saveTimer=null;
+function saveDraft(){
+  if(!cur)return;
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{
+    const key=cur.isNew?"massklar-admin:new-article":draftKey(cur.path);
+    localStorage.setItem(key,JSON.stringify({title:cur.title,meta:cur.meta,slug:cur.slug,blocks:cur.blocks,pageFlag:cur.pageFlag,pageNote:cur.pageNote,saved:new Date().toISOString()}));
+    $("#saveState").textContent="Draft saved "+new Date().toLocaleTimeString();
+  },350);
+}
+function buildHTML(forPreview){
+  const doc=cur.doc.cloneNode(true);
+  doc.title=cur.title;
+  let meta=doc.querySelector('meta[name="description"]');
+  if(!meta){meta=doc.createElement("meta");meta.name="description";doc.head.appendChild(meta);}
+  meta.content=cur.meta;
+  const main=doc.querySelector("main");
+  main.innerHTML="\n"+cur.blocks.map(b=>b.html).join("\n")+"\n";
+  if(forPreview){
+    const base=doc.createElement("base");
+    const dir=cur.isNew?"../ratgeber/x/":"../"+cur.path.replace(/[^/]*$/,"");
+    base.href=new URL(dir,location.href).href;
+    doc.head.prepend(base);
+  }
+  return "<!DOCTYPE html>\n"+doc.documentElement.outerHTML+"\n";
+}
+function download(name,text,type){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type:type||"text/html"}));
+  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function exportPage(){
+  if(!cur){alert("Open a page first.");return;}
+  if(cur.isNew&&!(cur.slug||"").match(/^[a-z0-9-]+$/)){alert("Give the new article a slug first (lowercase letters, numbers, hyphens).");return;}
+  const name=cur.isNew?cur.slug+"-index.html":cur.path.replace(/\//g,"__");
+  download(name,buildHTML(false));
+  alert("Exported "+name+"\n\nApply it to the repo:\npython3 admin/apply.py <downloaded-file> "+(cur.isNew?"ratgeber/"+cur.slug+"/index.html":cur.path)+(cur.isNew?" --new":""));
+}
+function feedbackText(){
+  if(!cur)return "";
+  const lines=["# Feedback: "+(cur.isNew?"new article "+(cur.slug||""):cur.path),"","Title: "+cur.title,"Date: "+new Date().toISOString().slice(0,10),""];
+  if(cur.pageFlag)lines.push("## Whole page not correct","",cur.pageNote||"(no note)","");
+  cur.blocks.forEach((b,i)=>{
+    if(!b.flag)return;
+    lines.push("## Block "+(i+1)+": "+blockLabel(b.html,i).label,"",b.note||"(no note)","");
+  });
+  if(lines.length<=5)lines.push("Nothing marked not correct.","");
+  return lines.join("\n");
+}
+function exportFeedback(){
+  if(!cur){alert("Open a page first.");return;}
+  const base=(cur.isNew?(cur.slug||"new-article"):cur.path.replace(/\//g,"__").replace(/\.html$/,""));
+  download(base+"-feedback.md",feedbackText(),"text/markdown");
+}
+async function copyFeedback(){
+  if(!cur)return;
+  try{await navigator.clipboard.writeText(feedbackText());alert("Feedback copied. Paste it in chat.");}
+  catch(e){alert(feedbackText());}
+}
+function newArticle(){
+  saveDraft();
+  const tpl=`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuer Ratgeber | maßklar</title><meta name="description" content="">
+<link rel="stylesheet" href="../../styles.css"></head><body><main></main></body></html>`;
+  const doc=new DOMParser().parseFromString(tpl,"text/html");
+  cur={path:"new-article",isNew:true,slug:"",doc,title:"Neuer Ratgeber | maßklar",meta:"",
+    pageFlag:false,pageNote:"",
+    blocks:[
+      {html:'<section class="hero"><div class="hero-copy"><p class="eyebrow"><span class="eyebrow-dot"></span> Ratgeber</p><h1>Überschrift hier</h1><p class="sources-line">Von Hastle</p><p>Kurzer Einstieg: das konkrete Problem in zwei, drei Sätzen.</p></div></section>',flag:false,note:""},
+      {html:'<section class="content-section"><h2>Erster Abschnitt</h2><p>Text hier schreiben.</p></section>',flag:false,note:""},
+      {html:'<section class="content-section"><h2>Fazit</h2><p>Kurzes Fazit.</p></section>',flag:false,note:""}
+    ]};
+  const d=localStorage.getItem("massklar-admin:new-article");
+  let restored=false;
+  if(d){try{const j=JSON.parse(d);Object.assign(cur,{title:j.title,meta:j.meta,slug:j.slug,blocks:j.blocks,pageFlag:j.pageFlag,pageNote:j.pageNote});restored=true;}catch(e){}}
+  renderEditor(restored);renderList();
+}
+init();
+</script>
+</body>
+</html>
