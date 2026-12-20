@@ -28,6 +28,18 @@ It never writes to the repo or the live site by itself.
   **Desktop / Phone** toggle checks both widths. Header and footer are
   locked. Page title and meta description live under **Page settings**.
 - **+ New article** starts a guide draft (hero, section, Fazit).
+- **✎ Write EN ⇄ DE** opens the writing panel. Write in English and
+  convert to Deutsch, or load the selected section / whole page and
+  convert existing Deutsch to English. Conversion uses the site
+  dictionary (`assets/lang-en.json`, reverse map for English ->
+  Deutsch) plus longest-phrase and word fallback. The panel shows
+  dictionary coverage and unknown words: existing site sentences
+  convert exactly, new English sentences need a grammar check before
+  inserting. Blank line = paragraph, `##` = heading, `-` = list point.
+  **Copy result**, **Insert as new section** (after the selected
+  section, or at the end) and **Add to selected section** put the
+  edited result into the page draft. The writing draft auto-saves in
+  the browser, separate from page drafts.
 - Drafts auto-save in your browser (localStorage), per page. A dot in the
   page list means a draft exists. Discard draft reloads the original.
 
