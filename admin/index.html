@@ -120,7 +120,7 @@ iframe#stage{width:100%;height:100%;border:0;background:#fff}
     <button id="drawerSend" class="report">⚑ Send report to Turtle</button>
     <button id="drawerCopy">Copy feedback</button>
   </div>
-  <p class="muted" style="font-size:14px">Saved with your draft. <b>Send report</b> opens GitHub with the report filled in - press <b>Submit new issue</b> there and Turtle checks for it every 15 minutes. The repo is public, so the issue is public: no private info in reports.</p>
+  <p class="muted" style="font-size:14px">Saved with your draft. <b>Send report</b> opens GitHub with the report filled in, including your exact edited text in flagged and changed sections, so Turtle can fact-check your words - press <b>Submit new issue</b> there and Turtle checks for it every 15 minutes. The repo is public, so the issue is public: no private info in reports.</p>
 </section>
 <section id="writePanel" aria-label="Write and translate">
   <h2>Write / Translate</h2>
@@ -739,13 +739,48 @@ function exportPage(){
   download(name,"<!DOCTYPE html>\n"+doc.documentElement.outerHTML+"\n");
   alert("Exported "+name+"\n\nApply it to the repo:\npython3 admin/apply.py <downloaded-file> "+(cur.isNew?"ratgeber/"+cur.slug+"/index.html":cur.path)+(cur.isNew?" --new":""));
 }
+function blockText(html){
+  const d=new DOMParser().parseFromString(html,"text/html");
+  const el=d.body.firstElementChild;if(!el)return "";
+  const c=el.cloneNode(true);
+  c.querySelectorAll("script,style,svg,img").forEach(n=>n.remove());
+  c.querySelectorAll("h1,h2,h3,h4,p,li,tr,figcaption,summary").forEach(n=>n.append("\n"));
+  const out=[];
+  c.textContent.split("\n").map(s=>s.replace(/\s+/g," ").trim()).filter(Boolean)
+    .forEach(s=>{if(out[out.length-1]!==s)out.push(s);});
+  return out.join("\n");
+}
+function quoteText(text){
+  return text.split("\n").map(s=>"> "+s).join("\n");
+}
 function feedbackText(){
   if(!cur)return "";
   syncFromStage();
   const lines=["# Feedback: "+(cur.isNew?"new article "+(cur.slug||""):cur.path),"","Title: "+cur.title,"Date: "+new Date().toISOString().slice(0,10),""];
+  /* His exact edited text must travel with the report: drafts live only
+     in his browser, so a note alone gives Turtle nothing to fact-check
+     (reports #5/#6, 2026-12-20). Include flagged sections' current text
+     plus every section whose text differs from the original page. */
+  const origMain=(!cur.isNew&&cur.doc)?cur.doc.querySelector("main"):null;
+  const origTexts=origMain?[...origMain.children].map(el=>blockText(el.outerHTML)):[];
+  const origTitle=cur.doc?cur.doc.title:"";
+  const origMeta=cur.doc?((cur.doc.querySelector('meta[name="description"]')||{}).content||""):"";
+  if(!cur.isNew&&cur.title!==origTitle)lines.push("## Title changed","","My title: "+cur.title,"");
+  if(!cur.isNew&&cur.meta!==origMeta)lines.push("## Meta description changed","","My meta: "+cur.meta,"");
   if(cur.pageFlag)lines.push("## Whole page not correct","",cur.pageNote||"(no note)","");
-  cur.blocks.forEach((b,i)=>{if(b.flag)lines.push("## Section "+(i+1)+": "+blockLabel(b.html,i),"",b.note||"(no note)","");});
-  if(lines.length<=5)lines.push("Nothing marked not correct.","");
+  let any=false;
+  cur.blocks.forEach((b,i)=>{
+    const text=blockText(b.html);
+    const changed=cur.isNew?!!text:(origTexts[i]===undefined||text!==origTexts[i]);
+    if(b.flag){
+      any=true;
+      lines.push("## Section "+(i+1)+": "+blockLabel(b.html,i),"",b.note||"(no note)","","My current text in this section (fact-check this exact text):","",quoteText(text||"(empty)"),"");
+    }else if(changed){
+      any=true;
+      lines.push("## Changed section "+(i+1)+": "+blockLabel(b.html,i),"","I edited this section. My current text (fact-check this exact text):","",quoteText(text||"(empty)"),"");
+    }
+  });
+  if(!any&&!cur.pageFlag&&lines.length<=5)lines.push("Nothing marked not correct.","");
   return lines.join("\n");
 }
 function exportFeedback(){
@@ -761,10 +796,11 @@ function sendReport(){
   if(!cur){alert("Open a page first.");return;}
   const text=feedbackText();
   const n=(cur.pageFlag?1:0)+cur.blocks.filter(b=>b.flag).length;
-  if(!n){alert("Nothing marked not correct yet.\n\nTick “Not correct” on the page or a section and write what is wrong, then send.");return;}
+  const hasEdits=/^## (Changed section|Title changed|Meta description changed)/m.test(text);
+  if(!n&&!hasEdits){alert("Nothing marked not correct and no text edited yet.\n\nEdit text on the page, or tick “Not correct” on the page or a section and write what is wrong, then send.");return;}
   const where=cur.isNew?"new article "+(cur.slug||""):cur.path;
-  const title="[Admin report] "+where+" - "+n+" not correct";
-  let body=text+"\n---\nSent from the maßklar editor (experiments). Turtle: check, fix in experiments, report back in chat.\n";
+  const title="[Admin report] "+where+" - "+(n?n+" not correct":"content to check");
+  let body=text+"\n---\nSent from the maßklar editor (experiments). Turtle: fact-check my exact text above, correct mistakes keeping human flow, cross-check semantic and LSI keywords, fix in experiments, report back in chat.\n";
   if(body.length>6000)body=body.slice(0,5900)+"\n\n[Report trimmed to fit the link. Full text: Export feedback in the editor.]\n";
   const url="https://github.com/Codeshifter-git/massklar-experiments/issues/new?title="+encodeURIComponent(title)+"&body="+encodeURIComponent(body);
   window.open(url,"_blank","noopener");
