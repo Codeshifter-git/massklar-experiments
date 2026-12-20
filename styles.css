@@ -2801,3 +2801,52 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--er
 @media (prefers-reduced-motion: reduce) {
   .discovery-box, .popular-chip, .filter-chip { transition: none; }
 }
+
+/* CSS consistency repair 2026-12-20 - one container formula for
+   header, topbar and every section class. Scoped overrides only:
+   no global selectors, no !important, no redesign. New pages must
+   follow assets/work/PAGE-TEMPLATE.md and reuse these classes. */
+.site-header, .topbar {
+  padding-left: max(var(--gutter), calc((100% - 1280px) / 2));
+  padding-right: max(var(--gutter), calc((100% - 1280px) / 2));
+}
+.hero, .tools-section, .categories-section, .why-section,
+.table-section, .quick-examples, .scale-links-section,
+.practice-section, .compare-section, .area-section, .ruler-section,
+.faq-section, .more-tools, .guide-section, .calculator-section,
+.fazit, .quellen, .immersive-section, .related-note {
+  padding-left: max(var(--gutter), calc((100% - 1280px) / 2));
+  padding-right: max(var(--gutter), calc((100% - 1280px) / 2));
+}
+/* Guide article measure (800px): hero, article, practice, closing
+   panels share one left edge. guide-section/faq/more-tools stay
+   full-container bands on purpose (distinction, see template doc). */
+.guide-page .hero, .guide-page .table-section,
+.guide-page .practice-section, .guide-page .fazit,
+.guide-page .quellen {
+  padding-left: max(var(--gutter), calc((100% - 800px) / 2));
+  padding-right: max(var(--gutter), calc((100% - 800px) / 2));
+}
+/* Centered panels: gutter edge on phones, not 92% (16px vs 20px). */
+.human-grid, .human-callout {
+  width: min(1050px, calc(100% - 2 * var(--gutter)));
+}
+section.author-card {
+  width: min(var(--measure), calc(100% - 2 * var(--gutter)));
+}
+/* Grid items must shrink below min-content (320px overflow fix). */
+.practice-grid > * { min-width: 0; }
+.practice-task summary { overflow-wrap: break-word; }
+
+/* 320px overflow delta, same repair: grid/flex min-content. */
+.guide-section > *, .faq-section > *, .scale-carousel > * { min-width: 0; }
+.scale-carousel-track { flex: 1 1 auto; }
+.guide-intro h2 { overflow-wrap: break-word; hyphens: auto; }
+.example-card { flex-wrap: wrap; }
+.example-result { min-width: 0; }
+.scale-links a { white-space: normal; }
+.practice-task summary { flex-wrap: wrap; }
+.quellen-list li, .quellen-list a { overflow-wrap: anywhere; }
+.guide-steps > * { min-width: 0; }
+.guide-step { overflow-wrap: break-word; hyphens: auto; }
+.guide-step > * { min-width: 0; }
