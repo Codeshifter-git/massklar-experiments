@@ -118,3 +118,32 @@ QA, commits to experiments, reports links. Scheduled requests are
 held until their date/time. No export/upload needed from Hasnan.
 True direct publishing would need a backend/GitHub App with
 server-side secrets - a static page must never hold a token.
+
+## Direct publish to experiments + changelog watch (2026-12-20)
+
+Hasnan can publish straight to this repo from **Publish / SEO / Media →
+Direct publish to experiments**:
+
+1. He creates a **fine-grained personal access token** himself:
+   Repository access = only `massklar-experiments`, Permissions →
+   Contents: Read and write, short expiration.
+2. He pastes it into the editor. It is kept in **sessionStorage only**
+   (that tab, gone when the tab closes) - never in localStorage,
+   drafts, exports, feedback, this repo, or chat - and sent only to
+   `api.github.com` as an Authorization header.
+3. **Verify token** checks login + push access. **Publish directly**
+   validates the page (site `.html` path only, never `admin/`, one H1,
+   title, main, no new scripts) and lands **one atomic commit** via
+   the Git Data API: the page HTML + an `admin/CHANGELOG.md` entry,
+   message tagged `[admin-direct]`. No force-push; if experiments
+   moved mid-publish it fails cleanly and nothing is overwritten.
+4. Turtle checks for changes every 15 minutes
+   (`admin/check_changelog.py`, cron `massklar-changelog-watch`):
+   new `[admin-direct]` commits get a fact-check of Hasnan's exact
+   change, mistakes corrected keeping human flow, semantic/LSI
+   keywords cross-checked, QA in Chromium, corrections committed to
+   experiments with links reported in chat. Never main without his
+   separate call, never the live domain.
+
+Publish via Turtle (prefilled issue) stays as the no-token path and
+the only path for scheduled publishes.
