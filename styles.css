@@ -3011,3 +3011,58 @@ section.author-card {
     transform: none;
   }
 }
+
+/* Homepage Alle Rechner pills 2026-12-20 - sleek pill rows instead
+   of tall cards in #rechner only, same pill system as the hub.
+   Ratgeber cards and distinction panels elsewhere stay untouched. */
+#rechner .tool-grid {
+  grid-template-columns: 1fr 1fr; gap: 12px;
+  max-width: 1050px; margin: auto;
+}
+#rechner a.tool-card {
+  display: flex; align-items: center; gap: 13px;
+  min-height: 64px; min-width: 0; padding: 10px 22px 10px 12px;
+  border: 1px solid var(--panel-line); border-radius: 999px;
+  background: var(--surface); box-shadow: 0 2px 10px rgba(41,62,48,.07);
+  transition: transform .18s, box-shadow .18s, border-color .18s;
+}
+#rechner a.tool-card:hover {
+  transform: translateY(-2px); border-color: var(--green);
+  box-shadow: 0 10px 24px rgba(41,62,48,.14);
+}
+#rechner a.tool-card:active { transform: scale(.98); }
+#rechner a.tool-card:focus-visible {
+  outline: 2px solid var(--orange-dark); outline-offset: 3px;
+}
+#rechner .tool-icon {
+  width: 40px; height: 40px; flex-shrink: 0; display: grid;
+  place-items: center; border-radius: 50%;
+  background: #edf2e4; color: var(--green);
+}
+#rechner .tool-text { flex: 1; min-width: 0; gap: 1px; }
+#rechner .tool-title {
+  font-size: 15.5px; font-weight: 650; line-height: 1.25;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#rechner a.tool-card:hover .tool-title { color: var(--green-dark); }
+#rechner .tool-desc {
+  font-size: 12.5px; line-height: 1.35; color: #5a6a62;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#rechner .tool-arrow {
+  margin-left: 2px; flex-shrink: 0; color: #8a938c;
+  transition: transform .18s, color .18s;
+}
+#rechner a.tool-card:hover .tool-arrow {
+  color: var(--green); transform: translate(2px, -2px);
+}
+@media (max-width: 680px) {
+  #rechner .tool-grid { grid-template-columns: 1fr; }
+  #rechner a.tool-card { min-height: 60px; padding: 9px 18px 9px 10px; }
+  #rechner .tool-icon { width: 38px; height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #rechner a.tool-card, #rechner .tool-arrow { transition: none; }
+  #rechner a.tool-card:hover, #rechner a.tool-card:active,
+  #rechner a.tool-card:hover .tool-arrow { transform: none; }
+}
