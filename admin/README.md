@@ -97,3 +97,24 @@ It never writes to the repo or the live site by itself.
 - Editing keeps the section HTML; heavy restructuring inside a section is
   still code work. Calculator inputs can be clicked but their values are not
   saved - only text, section order and reports are.
+
+## Publish / SEO / Media (WordPress-style, 2026-12-20)
+
+**Publish / SEO / Media** button in the toolbar opens: status
+(draft / scheduled / publish), schedule date/time, category, tags,
+menu label + order, focus keyword with live SEO checks (title/meta
+length, keyword in title/meta/text, word count, featured image),
+media library (55 site images from `admin/media.json`, search, insert
+as section, set featured), revisions (save/restore, last 10, browser),
+export bundle (JSON: page HTML + settings + feedback), and
+**Publish / schedule via Turtle**.
+
+Publish sends the exact edited text + settings as a prefilled
+`[Admin publish]` GitHub issue (Hasnan submits with his own login,
+one click). The 15-minute checker (`check_reports.py`) picks up both
+`[Admin report]` and `[Admin publish]`; Turtle fact-checks, fixes
+human flow + semantic/LSI, applies category/tags/menu/featured,
+QA, commits to experiments, reports links. Scheduled requests are
+held until their date/time. No export/upload needed from Hasnan.
+True direct publishing would need a backend/GitHub App with
+server-side secrets - a static page must never hold a token.

@@ -35,7 +35,7 @@ from pathlib import Path
 
 REPO = "Codeshifter-git/massklar-experiments"
 OWNER = "Codeshifter-git"
-PREFIX = "[Admin report]"
+PREFIXES = ("[Admin report]", "[Admin publish]")
 HERE = Path(__file__).resolve().parent
 
 
@@ -76,7 +76,7 @@ def main():
         for issue in fetch_issues():
             if "pull_request" in issue:
                 continue
-            if not issue.get("title", "").startswith(PREFIX):
+            if not issue.get("title", "").startswith(PREFIXES):
                 continue
             if issue.get("user", {}).get("login") != OWNER:
                 continue
