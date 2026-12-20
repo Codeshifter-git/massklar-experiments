@@ -3066,3 +3066,8 @@ section.author-card {
   #rechner a.tool-card:hover, #rechner a.tool-card:active,
   #rechner a.tool-card:hover .tool-arrow { transform: none; }
 }
+
+/* Homepage hero spacing 2026-12-20 - breathing room between the
+   Beliebt pill row and the orange Rechner entdecken button.
+   Adjacent selector scopes it to the homepage hero only. */
+.hero .popular-row + .hero-actions { margin-top: 24px; }
