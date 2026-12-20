@@ -3334,3 +3334,44 @@ body .preset-chip, body .filter-chip, body .popular-chip, body .scale-chip {
   .cat-card li a:hover, .more-tools-link a:hover,
   .scale-links a:hover { transform: none; }
 }
+
+/* Overview window animation 2026-12-20 - ease-in-out open/close.
+   Closed panel is visibility:hidden (out of tab order and the
+   accessibility tree) instead of display:none, so opacity/transform
+   can transition in both directions. [hidden] is overridden to
+   display:block for the same reason; visibility does the hiding.
+   Cookie-banner and print rules still win (higher specificity /
+   !important). */
+.overview-panel[hidden] { display: block; }
+.overview-panel {
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(16px) scale(.98);
+  transform-origin: bottom right;
+  transition: opacity .32s ease-in-out, transform .32s ease-in-out,
+    visibility 0s linear .32s;
+}
+.overview-panel.is-open {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition: opacity .32s ease-in-out, transform .32s ease-in-out,
+    visibility 0s;
+}
+.overview-pill[aria-expanded="true"] { background: var(--green); }
+.overview-pill .overview-dot {
+  transition: transform .32s ease-in-out; }
+.overview-pill[aria-expanded="true"] .overview-dot {
+  transform: scale(1.35); }
+@media (max-width: 680px) {
+  .overview-panel {
+    transform: translateY(36px);
+    transform-origin: bottom center;
+  }
+  .overview-panel.is-open { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overview-panel, .overview-panel.is-open,
+  .overview-pill .overview-dot { transition: none; }
+  .overview-panel { transform: none; }
+  .overview-pill[aria-expanded="true"] .overview-dot {
+    transform: none; }
+}

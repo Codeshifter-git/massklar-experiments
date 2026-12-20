@@ -52,7 +52,7 @@
       @keyframes sk-shimmer { to { transform: translateX(100%); } }
       @media (prefers-reduced-motion: reduce) { .sk-bar::after, .sk-card::after { animation: none; } }
     </style>
-    <link rel="stylesheet" href="../styles.min.css?v=74">
+    <link rel="stylesheet" href="../styles.min.css?v=75">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -322,19 +322,29 @@
 </section>
 
 <script>
-/* Page overview pill 2026-12-18: open/close, Esc, focus back to
-   pill, in-page links close the panel so the section is visible. */
+/* Page overview pill: ease-in-out open/close animation
+   (2026-12-20), Esc, focus back to pill, in-page links close the
+   panel so the section is visible. The panel stays rendered with
+   visibility:hidden when closed so the CSS transition runs both
+   ways; [hidden] is dropped on first open and visibility plus
+   aria-expanded carry the state after that. */
 (function () {
   var pill = document.getElementById('overview-pill');
   var panel = document.getElementById('overview-panel');
   if (!pill || !panel) return;
   var closeBtn = panel.querySelector('.overview-close');
+  var isOpen = false;
   function setOpen(open) {
-    panel.hidden = !open;
+    isOpen = open;
+    if (open) panel.hidden = false;
+    panel.classList.toggle('is-open', open);
     pill.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open && closeBtn) closeBtn.focus();
+    if (!open && panel.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
   }
-  pill.addEventListener('click', function () { setOpen(panel.hidden); });
+  pill.addEventListener('click', function () { setOpen(!isOpen); });
   if (closeBtn) closeBtn.addEventListener('click', function () {
     setOpen(false); pill.focus();
   });
@@ -343,10 +353,10 @@
     if (a) setOpen(false);
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); pill.focus(); }
+    if (e.key === 'Escape' && isOpen) { setOpen(false); pill.focus(); }
   });
   document.addEventListener('click', function (e) {
-    if (!panel.hidden && !panel.contains(e.target) &&
+    if (isOpen && !panel.contains(e.target) &&
         !pill.contains(e.target)) setOpen(false);
   });
 })();

@@ -18,7 +18,7 @@
     <meta name="twitter:description" content="Grundsteuer Rechner 2026: Jahressteuer aus Grundsteuerwert, Messzahl und Hebesatz berechnen – mit Rechenweg und Beispiel. Kostenlos.">
     <meta property="og:image" content="https://massklar-rechner.de/assets/og-image.png">
     <meta name="twitter:image" content="https://massklar-rechner.de/assets/og-image.png">
-    <link rel="stylesheet" href="../styles.min.css?v=74">
+    <link rel="stylesheet" href="../styles.min.css?v=75">
     <style>
       /* Grundsteuer: 4 Grundstücksarten brauchen 4 Spalten - sonst hängt die 4. allein in der 2. Zeile. Unter 681 px greift weiter die 2-spaltige Regel aus styles.css. */
       @media (min-width: 681px) { .grundsteuer-page .mode-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -518,19 +518,29 @@
 </section>
 
 <script>
-/* Page overview pill 2026-12-18: open/close, Esc, focus back to
-   pill, in-page links close the panel so the section is visible. */
+/* Page overview pill: ease-in-out open/close animation
+   (2026-12-20), Esc, focus back to pill, in-page links close the
+   panel so the section is visible. The panel stays rendered with
+   visibility:hidden when closed so the CSS transition runs both
+   ways; [hidden] is dropped on first open and visibility plus
+   aria-expanded carry the state after that. */
 (function () {
   var pill = document.getElementById('overview-pill');
   var panel = document.getElementById('overview-panel');
   if (!pill || !panel) return;
   var closeBtn = panel.querySelector('.overview-close');
+  var isOpen = false;
   function setOpen(open) {
-    panel.hidden = !open;
+    isOpen = open;
+    if (open) panel.hidden = false;
+    panel.classList.toggle('is-open', open);
     pill.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open && closeBtn) closeBtn.focus();
+    if (!open && panel.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
   }
-  pill.addEventListener('click', function () { setOpen(panel.hidden); });
+  pill.addEventListener('click', function () { setOpen(!isOpen); });
   if (closeBtn) closeBtn.addEventListener('click', function () {
     setOpen(false); pill.focus();
   });
@@ -539,10 +549,10 @@
     if (a) setOpen(false);
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); pill.focus(); }
+    if (e.key === 'Escape' && isOpen) { setOpen(false); pill.focus(); }
   });
   document.addEventListener('click', function (e) {
-    if (!panel.hidden && !panel.contains(e.target) &&
+    if (isOpen && !panel.contains(e.target) &&
         !pill.contains(e.target)) setOpen(false);
   });
 })();
