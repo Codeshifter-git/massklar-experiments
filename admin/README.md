@@ -28,6 +28,16 @@ It never writes to the repo or the live site by itself.
   **Desktop / Phone** toggle checks both widths. Header and footer are
   locked. Page title and meta description live under **Page settings**.
 - **+ New article** starts a guide draft (hero, section, Fazit).
+- **🌐 English** (toolbar, or the button at the top of the Write panel)
+  converts the whole open page to English in place, header and footer
+  included. Click any text and write in English right on the page.
+  Switch back to **Deutsch** or export and English edits convert back
+  to Deutsch; untouched text restores its exact original Deutsch.
+  Drafts and exports always stay Deutsch. New English sentences are
+  dictionary conversion, so check the Deutsch after switching back.
+  The mode stays on while you open other pages.
+- **↩ Undo** reverts the last section add / delete / duplicate / move /
+  insert. A section's toolbar button is labelled **✕ Delete**.
 - **✎ Write EN ⇄ DE** opens the writing panel. Write in English and
   convert to Deutsch, or load the selected section / whole page and
   convert existing Deutsch to English. Conversion uses the site

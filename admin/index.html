@@ -126,6 +126,10 @@ iframe#stage{width:100%;height:100%;border:0;background:#fff}
   <h2>Write / Translate</h2>
   <div class="muted">Write in English, convert to Deutsch for the page. Or load existing Deutsch and convert it to English to read and rewrite it. Uses the site dictionary (9,463 entries) plus phrase and word conversion. Draft saves automatically in this browser.</div>
   <div class="row">
+    <button id="writePageEnglish" class="primary">🌐 Convert whole page to English - write on the page</button>
+  </div>
+  <p class="muted" style="font-size:14px">One click turns the open page itself into English (toolbar: Deutsch | English). Click any text and write in English right on the page. Switch back to Deutsch or export, and your English edits convert back to Deutsch. Text you did not touch stays exactly as it was. Check the converted Deutsch before applying it - new sentences are dictionary conversion, not human translation.</p>
+  <div class="row">
     <div class="seg" role="group" aria-label="Translation direction">
       <button id="dirEnDe" class="on">English → Deutsch</button>
       <button id="dirDeEn">Deutsch → English</button>
@@ -162,6 +166,10 @@ let pages=[],cur=null;           // cur:{path,title,meta,doc,blocks:[{html,flag,
 let mode="edit";                 // edit | preview
 let flags={};                    // blockId -> {flag,note} while editing in iframe
 let nextId=1,selectedId=null,drawerTarget=null; // drawerTarget: "page" | blockId
+let pageLang="de";               // de | en - whole open page shown/written in English
+let enNodeState=new WeakMap();   // text node -> {de,en} while pageLang==="en"
+let enAttrState=new WeakMap();   // element -> {attr:{de,en}}
+let undoStack=[];                // snapshots of cur.blocks before structural changes
 const draftKey=p=>"massklar-admin:"+p;
 const ROOT=new URL("../",location.href);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -217,7 +225,7 @@ async function openPage(path){
   let restored=false;
   const d=localStorage.getItem(draftKey(path));
   if(d){try{const j=JSON.parse(d);Object.assign(cur,{title:j.title,meta:j.meta,blocks:j.blocks,pageFlag:j.pageFlag,pageNote:j.pageNote});restored=true;}catch(e){}}
-  mode="edit";renderWork(restored);renderList();
+  undoStack=[];mode="edit";renderWork(restored);renderList();
 }
 function renderWork(restored){
   $("#empty").hidden=true;
@@ -242,13 +250,20 @@ function renderWork(restored){
       <button id="wFull" class="on">Desktop</button>
       <button id="wPhone">Phone</button>
     </div>
+    <div class="seg" role="group" aria-label="Page language">
+      <button id="langDe" class="${pageLang==="de"?"on":""}" title="Show and write the page in Deutsch">Deutsch</button>
+      <button id="langEn" class="${pageLang==="en"?"on":""}" title="Convert the whole page to English and write in English on the page">🌐 English</button>
+    </div>
+    <button id="btnUndo" title="Undo last section add / delete / move">↩ Undo</button>
     <button id="btnAdd">+ Section</button>
     <button id="btnPageReport" class="report">⚑ Report page</button>
     <button id="btnSettings">Page settings</button>`;
   $("#hint").innerHTML=(restored?"Draft restored from this browser. ":"")+
     (mode==="edit"
-      ?"Click text to edit. Hover/tap a section for its toolbar: drag ⠿ or ↑ ↓ to move, ⚑ to report what is not correct. Header and footer are locked."
-      :"Preview: exactly how the page looks, nothing editable.")+
+      ?(pageLang==="en"
+        ?"🌐 English mode: the whole page is in English. Click text and write in English right here. Switch to Deutsch or export and your edits convert back to Deutsch; untouched text stays exactly as before. Check the Deutsch after switching back."
+        :"Click text to edit. Hover/tap a section for its toolbar: drag ⠿ or ↑ ↓ to move, ⚑ to report what is not correct, ✕ Delete removes a section (↩ Undo brings it back). Header and footer are locked. 🌐 English converts the whole page so you can write in English on it.")
+      :"Preview: exactly how the page looks (Deutsch), nothing editable.")+
     (restored?'<button id="discard">Discard draft</button>':"");
   const set=$("#settings");
   set.innerHTML=`
@@ -273,6 +288,10 @@ function renderWork(restored){
   $("#wFull").onclick=()=>setWidth(false);
   $("#wPhone").onclick=()=>setWidth(true);
   $("#btnAdd").onclick=addSection;
+  $("#langDe").onclick=()=>setPageLang("de");
+  $("#langEn").onclick=()=>setPageLang("en");
+  $("#btnUndo").onclick=undoBlocks;
+  $("#btnUndo").disabled=!undoStack.length;
   $("#btnPageReport").onclick=()=>openDrawer("page");
   $("#btnSettings").onclick=()=>set.classList.toggle("open");
   $("#exp2").onclick=exportPage;$("#expFb").onclick=exportFeedback;$("#copyFb").onclick=copyFeedback;$("#sendFb").onclick=sendReport;
@@ -306,10 +325,14 @@ function renderStage(){
   const f=frame();f.hidden=false;
   f.srcdoc="<!DOCTYPE html>\n"+buildDoc(mode==="preview").documentElement.outerHTML+"\n";
 }
-function onStageLoad(){
+async function onStageLoad(){
   if(!cur||mode!=="edit")return;
   const d=fdoc();if(!d||!d.querySelector("main"))return;
   setupEditor(d);
+  if(pageLang==="en"){
+    try{await loadWriteDict();applyEnglishToStage();}
+    catch(e){$("#saveState").textContent="English dictionary could not load - page stays Deutsch";}
+  }
 }
 /* ---------- in-page editor ---------- */
 const EDITOR_CSS=`
@@ -348,7 +371,7 @@ function setupEditor(d){
     <button data-act="down" title="Move down">↓</button>
     <button data-act="report" class="mk-report" title="Report: not correct">⚑ Report</button>
     <button data-act="dup" title="Duplicate section">⧉</button>
-    <button data-act="del" title="Delete section">✕</button>`;
+    <button data-act="del" title="Delete this section (Undo in the toolbar brings it back)">✕ Delete</button>`;
   d.body.appendChild(bar);
   bar.addEventListener("mousedown",e=>{if(e.target.dataset.act!=="grip")e.preventDefault();});
   bar.addEventListener("click",e=>{
@@ -379,6 +402,7 @@ function setupEditor(d){
     const after=over.classList.contains("mk-drop-after");
     d.querySelectorAll(".mk-drop-before,.mk-drop-after").forEach(x=>x.classList.remove("mk-drop-before","mk-drop-after"));
     if(drag&&drag!==over){
+      pushUndo();
       over.parentNode.insertBefore(drag,after?over.nextSibling:over);
       selectBlock(d,drag);syncFromStage();saveDraft();
     }
@@ -394,7 +418,15 @@ function setupEditor(d){
     if(el)selectBlock(d,el);
   },true);
   d.addEventListener("submit",e=>e.preventDefault(),true);
-  d.addEventListener("input",()=>{syncFromStage();saveDraft();});
+  d.addEventListener("input",()=>{
+    if(pageLang==="en"&&writeDict){
+      const main=d.querySelector("main");
+      if(main)textNodesIn(main).forEach(n=>{
+        if(!enNodeState.has(n))enNodeState.set(n,{de:translateNodeValue(n.nodeValue,"en-de"),en:n.nodeValue});
+      });
+    }
+    syncFromStage();saveDraft();
+  });
   d.addEventListener("keydown",e=>{
     if(e.key==="Enter"&&/^(H1|H2|H3|H4|H5|H6|SUMMARY|TD|TH)$/.test(e.target.tagName)){e.preventDefault();e.target.blur();}
   });
@@ -448,26 +480,33 @@ function blockAction(d,act){
   const el=d.querySelector(`[data-mk-id="${d.querySelector("#mk-bar").dataset.forId}"]`)||selEl(d);
   if(!el)return;
   selectBlock(d,el);
+  if(act!=="report")pushUndo();
   if(act==="up"&&el.previousElementSibling)el.parentNode.insertBefore(el,el.previousElementSibling);
   if(act==="down"&&el.nextElementSibling)el.parentNode.insertBefore(el.nextElementSibling,el);
   if(act==="dup"){
     const c=el.cloneNode(true);const id=String(nextId++);
     c.dataset.mkId=id;flags[id]={flag:false,note:""};
     c.classList.remove("mk-selected","mk-flagged");
+    if(pageLang==="en"){ // copy English state so the copy is not re-translated as Deutsch
+      const a=textNodesIn(el),b=textNodesIn(c);
+      a.forEach((n,i)=>{const st=enNodeState.get(n);if(st&&b[i])enNodeState.set(b[i],{de:st.de,en:st.en});});
+    }
     el.after(c);setupBlock(d,c);selectBlock(d,c);
   }
   if(act==="del"){
-    if(!confirm("Delete this section?"))return;
+    if(!confirm("Delete this section? (↩ Undo in the toolbar brings it back.)")){undoStack.pop();return;}
     delete flags[el.dataset.mkId];el.remove();selectedId=null;
     d.querySelector("#mk-bar").style.display="none";
   }
   if(act==="report"){openDrawer(el.dataset.mkId);return;}
   syncFromStage();saveDraft();positionBar(d);
+  if(pageLang==="en")applyEnglishToStage();
 }
 function addSection(){
   if(!cur)return;
   if(mode!=="edit")setMode("edit");
   const d=fdoc();if(!d)return;
+  pushUndo();
   const main=d.querySelector("main");
   const sec=d.createElement("section");
   sec.className="content-section";
@@ -477,7 +516,140 @@ function addSection(){
   if(sel)sel.after(sec);else main.appendChild(sec);
   setupBlock(d,sec);selectBlock(d,sec);
   sec.scrollIntoView({behavior:"smooth",block:"center"});
+  if(pageLang==="en")applyEnglishToStage();
   syncFromStage();saveDraft();
+}
+/* ---------- whole page in English (write on the page) ----------
+   One click (toolbar 🌐 English, or the button in the Write panel)
+   converts the whole open page to English in place, header and
+   footer included, so Hasnan reads and writes English directly on
+   the page. Every text node remembers its exact Deutsch. Untouched
+   nodes restore that Deutsch byte for byte on sync/export; nodes he
+   edited in English convert back with the EN -> DE dictionary.
+   cur.blocks therefore always stay Deutsch - export, report and
+   preview never see English. New sentences are dictionary
+   conversion, not human translation: check the Deutsch after
+   switching back. */
+function textNodesIn(root){
+  const doc=root.ownerDocument||document;
+  const walker=doc.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+    acceptNode(n){
+      const p=n.parentElement;
+      if(!p||p.closest("script,style,#mk-bar,.overview-pill,.overview-panel"))return NodeFilter.FILTER_REJECT;
+      return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+    }});
+  const out=[];let n;while((n=walker.nextNode()))out.push(n);
+  return out;
+}
+function translateNodeValue(v,dir){
+  const m=v.match(/^(\s*)([\s\S]*?)(\s*)$/);
+  if(!m||!m[2])return v;
+  if(!/[A-Za-zÀ-ÖØ-öø-ÿ]/.test(m[2]))return m[1]+convertNumbers(m[2],dir)+m[3];
+  const map=dir==="de-en"?deMap:enMap;
+  let out=map?map.get(normKey(m[2])):null;
+  if(!out)out=translateText(m[2],dir);
+  /* Node-split sentences: keep the original node's shape so the
+     joined paragraph reads right (lowercase continuation, leading
+     full stop from the next node, trailing punctuation). */
+  if(/^[a-zà-öø-ÿ]/.test(m[2])&&!/^I\b/.test(out))out=lowerFirst(out);
+  const lead=m[2].match(/^[.!?]+/);
+  if(lead&&!/^[.!?]/.test(out))out=lead[0]+" "+out;
+  const tail=m[2].match(/[.!?:;,]+$/);
+  if(tail&&!/[.!?:;,]$/.test(out))out+=tail[0];
+  return m[1]+out+m[3];
+}
+const EN_ATTRS=["placeholder","aria-label","alt","title"];
+function applyEnglishToStage(){
+  const d=fdoc();if(!d||!d.body||!writeDict)return;
+  textNodesIn(d.body).forEach(n=>{
+    const st=enNodeState.get(n);
+    if(st){
+      if(n.nodeValue!==st.en){st.en=n.nodeValue;st.de=translateNodeValue(n.nodeValue,"en-de");}
+      return;
+    }
+    const de=n.nodeValue,en=translateNodeValue(de,"de-en");
+    enNodeState.set(n,{de,en});
+    n.nodeValue=en;
+  });
+  d.body.querySelectorAll("[placeholder],[aria-label],[alt],[title]").forEach(el=>{
+    if(el.closest("#mk-bar"))return;
+    let st=enAttrState.get(el);
+    if(!st){st={};enAttrState.set(el,st);}
+    EN_ATTRS.forEach(a=>{
+      const v=el.getAttribute(a);
+      if(!v||!v.trim())return;
+      if(st[a]){
+        if(v!==st[a].en){st[a].en=v;st[a].de=translateNodeValue(v,"en-de");}
+      }else{
+        st[a]={de:v,en:translateNodeValue(v,"de-en")};
+        el.setAttribute(a,st[a].en);
+      }
+    });
+  });
+  makeEditables(d.querySelector("main"));
+}
+function restoreGermanInStage(){
+  const d=fdoc();if(!d||!d.body)return;
+  const main=d.querySelector("main");
+  textNodesIn(d.body).forEach(n=>{
+    const st=enNodeState.get(n);
+    if(st){
+      n.nodeValue=(n.nodeValue===st.en)?st.de:translateNodeValue(n.nodeValue,"en-de");
+      enNodeState.delete(n);
+    }else if(main&&main.contains(n)){
+      /* New node typed in English (typing replaces text nodes):
+         it has no stored Deutsch, so convert it back. */
+      n.nodeValue=translateNodeValue(n.nodeValue,"en-de");
+    }
+  });
+  d.body.querySelectorAll("[placeholder],[aria-label],[alt],[title]").forEach(el=>{
+    const st=enAttrState.get(el);if(!st)return;
+    EN_ATTRS.forEach(a=>{
+      if(!st[a])return;
+      const v=el.getAttribute(a);
+      el.setAttribute(a,(v===st[a].en)?st[a].de:translateNodeValue(v||"","en-de"));
+    });
+    enAttrState.delete(el);
+  });
+}
+async function setPageLang(lang){
+  if(!cur){alert("Open a page first, then click 🌐 English.");return;}
+  if(lang===pageLang)return;
+  if(mode!=="edit")setMode("edit");
+  const btn=$("#langEn");if(btn)btn.disabled=true;
+  try{
+    await loadWriteDict();
+    if(lang==="en"){syncFromStage();pageLang="en";applyEnglishToStage();}
+    else{restoreGermanInStage();pageLang="de";syncFromStage();}
+    saveDraft(true);
+    const de=$("#langDe"),en=$("#langEn");
+    if(de)de.classList.toggle("on",pageLang==="de");
+    if(en)en.classList.toggle("on",pageLang==="en");
+    const hint=$("#hint");
+    if(hint)hint.textContent=pageLang==="en"
+      ?"🌐 English mode: the whole page is in English. Click text and write in English right here. Switch to Deutsch or export and your edits convert back to Deutsch; untouched text stays exactly as before. Check the Deutsch after switching back."
+      :"Deutsch mode. Check any text you wrote in English - it was converted by dictionary. 🌐 English converts the whole page again.";
+    $("#saveState").textContent=pageLang==="en"
+      ?"🌐 English mode - write in English on the page; export converts back to Deutsch"
+      :"Deutsch mode - check the converted text before exporting";
+  }catch(e){
+    alert("Dictionary could not load ("+e.message+"). Serve the repo over http and try again.");
+  }finally{if(btn)btn.disabled=false;}
+}
+function pushUndo(){
+  if(!cur)return;
+  syncFromStage();
+  undoStack.push(JSON.stringify(cur.blocks));
+  if(undoStack.length>20)undoStack.shift();
+  const b=$("#btnUndo");if(b)b.disabled=false;
+}
+function undoBlocks(){
+  if(!cur||!undoStack.length)return;
+  cur.blocks=JSON.parse(undoStack.pop());
+  mode="edit";
+  saveDraft(true);
+  renderWork(false);
+  $("#saveState").textContent="Undone - section change reverted";
 }
 /* ---------- sync / save / export ---------- */
 function cleanClone(el){
@@ -495,6 +667,35 @@ function syncFromStage(){
   if(!cur||mode!=="edit")return;
   const d=fdoc();if(!d)return;
   const main=d.querySelector("main");if(!main)return;
+  if(pageLang==="en"&&writeDict){
+    /* Blocks stay Deutsch: build them from a clone where untouched
+       English nodes restore their exact Deutsch and edited/new
+       English nodes convert back EN -> DE. Live page stays English. */
+    const clone=main.cloneNode(true);
+    const live=textNodesIn(main),copy=textNodesIn(clone);
+    live.forEach((n,i)=>{
+      if(!copy[i])return;
+      const st=enNodeState.get(n);
+      copy[i].nodeValue=st
+        ?(n.nodeValue===st.en?st.de:translateNodeValue(n.nodeValue,"en-de"))
+        :translateNodeValue(n.nodeValue,"en-de");
+    });
+    const liveEls=[...main.querySelectorAll("[placeholder],[aria-label],[alt],[title]")];
+    const copyEls=[...clone.querySelectorAll("[placeholder],[aria-label],[alt],[title]")];
+    liveEls.forEach((el,i)=>{
+      const st=enAttrState.get(el);if(!st||!copyEls[i])return;
+      EN_ATTRS.forEach(a=>{
+        if(!st[a])return;
+        const v=el.getAttribute(a);
+        copyEls[i].setAttribute(a,(v===st[a].en)?st[a].de:translateNodeValue(v||"","en-de"));
+      });
+    });
+    cur.blocks=[...clone.children].filter(el=>el.id!=="mk-bar").map(el=>{
+      const f=flags[el.dataset.mkId]||{flag:false,note:""};
+      return {html:cleanClone(el).outerHTML,flag:!!f.flag,note:f.note||""};
+    });
+    return;
+  }
   cur.blocks=[...main.children].filter(el=>el.id!=="mk-bar").map(el=>{
     const f=flags[el.dataset.mkId]||{flag:false,note:""};
     return {html:cleanClone(el).outerHTML,flag:!!f.flag,note:f.note||""};
@@ -626,7 +827,7 @@ function newArticle(){
   let restored=false;
   const d=localStorage.getItem("massklar-admin:new-article");
   if(d){try{const j=JSON.parse(d);Object.assign(cur,{title:j.title,meta:j.meta,slug:j.slug,blocks:j.blocks,pageFlag:j.pageFlag,pageNote:j.pageNote});restored=true;}catch(e){}}
-  mode="edit";renderWork(restored);renderList();
+  undoStack=[];mode="edit";renderWork(restored);renderList();
 }
 /* ---------- write / translate panel (EN <-> DE) ----------
    Source of truth is the site dictionary assets/lang-en.json
@@ -922,6 +1123,7 @@ function insertWriting(asNewSection){
   if(!text){alert("Convert first, then insert the result.");return;}
   if(!cur){alert("Open a page first, or start a new article. The writing draft stays saved.");return;}
   syncFromStage();
+  pushUndo();
   const idx=selectedBlockIndex();
   const inner=resultInnerHTML(text);
   if(asNewSection){
@@ -958,6 +1160,11 @@ function initWritePanel(){
     loadWriteDict().catch(()=>{});
   };
   $("#writeClose").onclick=closeOverlays;
+  $("#writePageEnglish").onclick=()=>{
+    if(!cur){alert("Open a page first (pick it in the list), then click this again.");return;}
+    closeOverlays();
+    setPageLang("en");
+  };
   $("#dirEnDe").onclick=()=>{setWriteDir("en-de");saveWritingDraft();};
   $("#dirDeEn").onclick=()=>{setWriteDir("de-en");saveWritingDraft();};
   $("#writeSwap").onclick=()=>{
