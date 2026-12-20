@@ -9768,5 +9768,8 @@
  "Maßstab 1:2.000 · Übersichtsplan": "Scale 1:2,000 · Overview plan",
  "Was ist ein Maßstab? Die kleine Zahl in der Ecke sagt es dir:": "What is a scale? The small number in the corner tells you:",
  "Quadratmeter berechnen heißt Länge mal Breite, Raum für Raum. Balkon zählt nur zum Teil. Miss nach, bevor du eine Wohnung unterschreibst.": "Calculating square metres means length times width, room by room. A balcony only counts in part. Measure again before you sign for a flat.",
- "Prüfe mit dem Minijob-Rechner drei Zahlen: Verdienst gegen Grenze, Stundenlohn gegen Mindestlohn, alles zusammen mit zweitem Job und Weihnachtsgeld. Bleibt alles darunter, ist der Minijob die einfachste Art, nebenbei zu verdienen.": "Check three numbers with the mini-job calculator: earnings against the limit, hourly wage against the minimum wage, everything together with a second job and Christmas bonus. If everything stays below, the mini-job is the simplest way to earn on the side."
+ "Prüfe mit dem Minijob-Rechner drei Zahlen: Verdienst gegen Grenze, Stundenlohn gegen Mindestlohn, alles zusammen mit zweitem Job und Weihnachtsgeld. Bleibt alles darunter, ist der Minijob die einfachste Art, nebenbei zu verdienen.": "Check three numbers with the mini-job calculator: earnings against the limit, hourly wage against the minimum wage, everything together with a second job and Christmas bonus. If everything stays below, the mini-job is the simplest way to earn on the side.",
+ "Die Länge auf dem Plan: Bitte eine Zahl größer als 0 eintippen.": "The length on the plan: please type a number greater than 0.",
+ "Die Länge in echt: Bitte eine Zahl größer als 0 eintippen.": "The real length: please type a number greater than 0.",
+ "Der Maßstab: Bitte eine Zahl größer als 0 eintippen.": "The scale: please type a number greater than 0."
 }
