@@ -530,7 +530,7 @@ DATA = {
         map_label="ÜBERSICHTSPLAN",
         meta_on="auf dem Plan",
         example="Ein Beispiel: Eine Straße ist auf dem Plan 7 cm lang, in echt sind das 140 m (7 × 2.000 = 14.000 cm).",
-        wofuer="1:2000 ist der Übersichtsmaßstab zwischen Bebauungsplan und Grundkarte: Stadt- und Übersichtspläne von Ortsteilen, Quartieren und Innenstädten, Erschließungs- und Entwässerungspläne für Baugebiete, Ver- und Entsorgungsleitungen wie Wasser, Abwasser, Gas, Strom und Fernwärme, Übersichtslagepläne großer Areale wie Werksgelände, Kliniken, Hochschulcampus, Flughäfen und Häfen und Grünordnungs-, Freiflächen- und Parkpläne. 1:2000 ist nach DIN ISO 5455 genormt. Ein gedruckter Stadtplan zum Mitnehmen hat meist 1:10.000 oder 1:25.000, 1:2000 ist ein Planungsmaßstab, kein Faltplan für die Jackentasche.",
+        wofuer="1:2000 ist der Übersichtsmaßstab zwischen Bebauungsplan und Grundkarte: Stadt- und Übersichtspläne von Ortsteilen, Quartieren und Innenstädten, Erschließungs- und Entwässerungspläne für Baugebiete, Ver- und Entsorgungsleitungen wie Wasser, Abwasser, Gas, Strom und Fernwärme, Übersichtslagepläne großer Areale wie Werksgelände, Kliniken, Hochschulcampus, Flughäfen und Häfen und Grünordnungs-, Freiflächen- und Parkpläne. 1:2000 ist nach DIN ISO 5455 genormt und passt auch für einen Schwarzplan vom Quartier. Ein gedruckter Stadtplan zum Mitnehmen hat meist 1:10.000 oder 1:25.000, 1:2000 ist ein Planungsmaßstab, kein Faltplan für die Jackentasche.",
         tipp="Tipp: Bei 1:2000 ist 1 mm auf dem Plan genau 2 m in echt und 5 cm sind 100 m. Ein Werksgelände von 400 m Länge ist auf dem Plan 20 cm lang. Wenn du einen Plan in 1:2000 liest, such zuerst die Legende: Leitungen, Wege und Grünflächen haben eigene Farben und Zeichen, die auf jedem Plan gleich sind.",
         step1=("Nimm die Länge auf dem Plan mal die Maßstabszahl. Bei 1:2000 werden aus 7 cm auf dem Plan 14.000 cm, also 140 m, in echt.",
                "7 cm × 2.000 = 14.000 cm = 140 m"),
@@ -578,7 +578,7 @@ DATA = {
         map_label="ÜBERSICHTSKARTE",
         meta_on="auf der Karte",
         example="Ein Beispiel: Ein Wanderweg ist auf der Karte 8 cm lang, in echt sind das 800 m (8 × 10.000 = 80.000 cm).",
-        wofuer="1:10.000 ist der Maßstab der topografischen Übersichtskarten: Die Digitale Topographische Karte 1:10.000 (DTK10) ist das amtliche Kartenwerk in diesem Maßstab. Dazu kommen Regional- und Flächennutzungsplanung über mehrere Gemeinden, Wander- und Radkarten, wenn 1:25.000 zu grob ist und du mehr Details sehen willst, Forst- und Landwirtschaft mit Übersichtskarten großer Wald- und Bewirtschaftungsflächen und Hochwasser- und Gefahrenkarten auf regionaler Ebene. Die DTK10 zeigt einzelne Häuser und Wege genauer als die Wanderkarte 1:25.000, dafür passt weniger Land auf ein Blatt.",
+        wofuer="1:10.000 ist der Maßstab der topografischen Übersichtskarten: Die Digitale Topographische Karte 1:10.000 (DTK10) ist das amtliche Kartenwerk in diesem Maßstab. Dazu kommen Regional- und Flächennutzungsplanung über mehrere Gemeinden, Wander- und Radkarten, wenn 1:25.000 zu grob ist und du mehr Details sehen willst, Forst- und Landwirtschaft mit Übersichtskarten großer Wald- und Bewirtschaftungsflächen und Hochwasser- und Gefahrenkarten auf regionaler Ebene. Auch ein genauer Stadtplan nutzt oft 1:10.000. Die DTK10 zeigt einzelne Häuser und Wege genauer als die Wanderkarte 1:25.000, dafür passt weniger Land auf ein Blatt.",
         tipp="Tipp: Bei 1:10000 sind 10 cm auf der Karte genau 1 km in echt. Eine Strecke von 2,5 km ist auf der Karte 25 cm lang. Wenn du eine Wanderung planst und 1:25.000 zu grob ist, nimm die DTK10: Sie zeigt jeden Weg und jedes Haus, dafür brauchst du für eine lange Tour mehrere Blätter.",
         step1=("Nimm die Länge auf der Karte mal die Maßstabszahl. Bei 1:10000 werden aus 8 cm auf der Karte 80.000 cm, also 800 m, in echt.",
                "8 cm × 10.000 = 80.000 cm = 800 m"),
@@ -1465,21 +1465,21 @@ def build_page(key):
     css_version = re.search(r'href="\.\./styles\.min\.css\?v=(\d+)"', html).group(1)
 
     # --- head: title / meta / canonical / og / JSON-LD ---
-    html = rep(html, "<title>Maßstabsrechner: Maßstab berechnen und umrechnen | maßklar</title>",
+    html = rep(html, "<title>Maßstabsrechner: Objektgröße nach Plan berechnen | maßklar</title>",
                f"<title>{esc(title)}</title>")
-    html = rep(html, '<meta name="description" content="Maßstabsrechner: Aus 4 cm auf dem Plan werden 1 km in echt. Maßstab berechnen und umrechnen für Karten, Grundrisse und Baupläne, kostenlos.">',
+    html = rep(html, '<meta name="description" content="Maßstabsrechner kostenlos: Maßstab umrechnen und die echte Größe nach Plan berechnen. Für Karten, Grundrisse, Gebäude und Modelle.">',
                f'<meta name="description" content="{esc(meta)}">')
     html = rep(html, '<link rel="canonical" href="https://massklar-rechner.de/massstabsrechner/">',
                f'<link rel="canonical" href="{canon}">')
-    html = rep(html, '<meta property="og:title" content="Maßstabsrechner: Maßstab berechnen und umrechnen | maßklar">',
+    html = rep(html, '<meta property="og:title" content="Maßstabsrechner: Objektgröße nach Plan berechnen | maßklar">',
                f'<meta property="og:title" content="{esc(title)}">')
-    html = rep(html, '<meta property="og:description" content="Maßstabsrechner: Aus 4 cm auf dem Plan werden 1 km in echt. Maßstab berechnen und umrechnen für Karten, Grundrisse und Baupläne, kostenlos.">',
+    html = rep(html, '<meta property="og:description" content="Maßstabsrechner kostenlos: Maßstab umrechnen und die echte Größe nach Plan berechnen. Für Karten, Grundrisse, Gebäude und Modelle.">',
                f'<meta property="og:description" content="{esc(meta)}">')
     html = rep(html, '<meta property="og:url" content="https://massklar-rechner.de/massstabsrechner/">',
                f'<meta property="og:url" content="{canon}">')
-    html = rep(html, '<meta name="twitter:title" content="Maßstabsrechner: Maßstab berechnen und umrechnen | maßklar">',
+    html = rep(html, '<meta name="twitter:title" content="Maßstabsrechner: Objektgröße nach Plan berechnen | maßklar">',
                f'<meta name="twitter:title" content="{esc(title)}">')
-    html = rep(html, '<meta name="twitter:description" content="Maßstabsrechner: Aus 4 cm auf dem Plan werden 1 km in echt. Maßstab berechnen und umrechnen für Karten, Grundrisse und Baupläne, kostenlos.">',
+    html = rep(html, '<meta name="twitter:description" content="Maßstabsrechner kostenlos: Maßstab umrechnen und die echte Größe nach Plan berechnen. Für Karten, Grundrisse, Gebäude und Modelle.">',
                f'<meta name="twitter:description" content="{esc(meta)}">')
     # og:image, og:site_name, twitter:card and twitter:image are identical on
     # every scale page (absolute URL / site name / summary_large_image), so
