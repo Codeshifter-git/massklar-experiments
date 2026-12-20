@@ -40,7 +40,7 @@ function format(value) { return formatNumber.format(value); }
 // model scales in m, map scales in km. Only the fresh-load default;
 // a saved state, a URL param or the user's own pick always wins.
 function defaultRealUnitForScale(scale) {
-  if (Number.isFinite(scale) && scale >= 1000) return "km";
+  if (Number.isFinite(scale) && scale >= 25000) return "km";
   if (Number.isFinite(scale) && scale >= 100) return "m";
   return "cm";
 }
@@ -174,7 +174,7 @@ function loadState() {
     drawingInput.value = s.drawing ?? "4";
     drawingUnit.value = s.drawingUnit ?? "cm";
     realInput.value = s.real ?? "";
-    realUnit.value = s.realUnit ?? "km";
+    realUnit.value = s.realUnit ?? defaultRealUnitForScale(parseGermanNumber(s.scale ?? "25000"));
     scaleInput.value = s.scale ?? "2500";
     setTarget(s.target, { save: false });
     return true;
@@ -195,7 +195,7 @@ function calculate(event, silent = false) {
       const real = drawing * scaleDenominator;
       if (!Number.isFinite(real)) throw new Error("Das Ergebnis ist zu groß. Schau dir deine Zahlen noch einmal an.");
       value = formatLength(real, realUnit.value);
-      context = `${format(drawingMeters)} ${drawingUnit.value} auf der Karte sind bei ${formatScaleLabel(scaleDenominator)} in echt ${value} lang.`;
+      context = `${format(drawingMeters)} ${drawingUnit.value} auf dem Plan sind bei ${formatScaleLabel(scaleDenominator)} in echt ${value} lang.`;
       // v1 app-2.js fix: formula result in the drawing unit, not metres.
       formula = `${format(drawingMeters)} ${drawingUnit.value} × ${format(scaleDenominator)} = ${formatLength(real, drawingUnit.value)}`;
       alsoMeters = real; alsoUnit = realUnit.value;

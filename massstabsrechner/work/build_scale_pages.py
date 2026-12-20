@@ -1392,25 +1392,29 @@ def build_page(key):
             f"4 cm {on} sind {four_real} in echt.")
 
     # Static result defaults - must equal what app.js computes on load
-    # (drawing 4 cm, scale factor, target "real"). Real unit is km, except
-    # on enlargement pages: there km would render as a clipped
-    # "0,000004 km" in the input, so the default is mm ("20 mm" for 2:1).
+    # (drawing 4 cm, scale factor, target "real"). Human default unit:
+    # km from 1:25.000, m from 1:100, cm below, mm on enlargements.
+    # Human default unit, same threshold as app.js
+    # defaultRealUnitForScale: km from 1:25.000, m from 1:100, else cm.
     if enlargement:
         value = f"{fmt_de(40 * factor)} mm"
-    else:
+        real_unit = "mm"
+    elif factor >= 25000:
         value = f"{fmt_de(0.04 * factor / 1000)} km"
-    if enlargement:
-        context = f"4 cm {on} sind bei {label_de} in echt {value} lang."
+        real_unit = "km"
+    elif factor >= 100:
+        value = f"{fmt_de(0.04 * factor)} m"
+        real_unit = "m"
     else:
-        context = f"4 cm auf der Karte sind bei {label_de} in echt {value} lang."
+        value = f"{fmt_de(4 * factor)} cm"
+        real_unit = "cm"
+    context = f"4 cm {on} sind bei {label_de} in echt {value} lang."
     # The "also" line lists the metric units EXCEPT the selected one
-    # (app.js alsoInOtherUnits): mm·cm·m for km pages, cm·m·km for mm pages.
-    if enlargement:
-        also = (f"Das sind auch: {fmt_de(4 * factor)} cm · {fmt_de(0.04 * factor)} m · "
-                f"{fmt_de(0.00004 * factor)} km")
-    else:
-        also = (f"Das sind auch: {fmt_de(40 * factor)} mm · {fmt_de(4 * factor)} cm · "
-                f"{fmt_de(0.04 * factor)} m")
+    # (app.js alsoInOtherUnits).
+    _units = {"mm": 40 * factor, "cm": 4 * factor,
+              "m": 0.04 * factor, "km": 0.00004 * factor}
+    also = "Das sind auch: " + " · ".join(
+        f"{fmt_de(v)} {u}" for u, v in _units.items() if u != real_unit)
     formula = f"4 cm × {fmt_de(factor)} = {fmt_de(4 * factor)} cm"
 
     # FAQ 1 & 2 rewritten for this scale.

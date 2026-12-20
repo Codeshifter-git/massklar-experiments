@@ -22,11 +22,17 @@ LAYER = """
    bottom-right, right above the Uebersicht pill (16 + 52 + 12 gap
    = bottom 80 desktop, 12 + 50 + 10 = bottom 72 phone). Reuses
    .lang-toggle so lang.js syncs it with the header toggle.
-   Back-to-top shifts up one slot, overview panel opens above it. */
+   Back-to-top shifts up one slot, overview panel opens above it.
+   Same outer size as the Uebersicht pill: 154x52 desktop,
+   146x50 phone, so the stack reads as one matched pair. */
+.overview-pill {
+  width: 154px; height: 52px; justify-content: center;
+}
 .lang-fab {
   position: fixed; right: 16px; bottom: 80px; z-index: 55;
-  display: inline-flex; align-items: center; gap: 2px;
-  margin: 0; padding: 4px; min-height: 48px;
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 2px; box-sizing: border-box;
+  margin: 0; padding: 4px; width: 154px; height: 52px; min-height: 52px;
   background: var(--surface); border: 1px solid var(--panel-line);
   border-radius: 999px; box-shadow: 0 12px 28px #293e3038;
   font-size: 15px; white-space: nowrap;
@@ -68,7 +74,8 @@ LAYER = """
 }
 body.has-cookie-banner .lang-fab { display: none; }
 @media (max-width: 680px) {
-  .lang-fab { right: 12px; bottom: 72px; }
+  .overview-pill { width: 146px; height: 50px; }
+  .lang-fab { right: 12px; bottom: 72px; width: 146px; height: 50px; min-height: 50px; }
   .back-to-top.is-visible { transform: translateY(-124px); }
   .overview-panel { bottom: 0; max-height: 86dvh; }
 }
@@ -127,14 +134,14 @@ def main() -> None:
             changed = True
         else:
             print(f"WARNING: overview pill not found in {page}")
-        if "styles.min.css?v=75" in text:
-            text = text.replace("styles.min.css?v=75", "styles.min.css?v=76")
+        if "styles.min.css?v=76" in text:
+            text = text.replace("styles.min.css?v=76", "styles.min.css?v=77")
             bumped += 1
             changed = True
         if changed:
             page.write_text(text, encoding="utf-8")
     print(f"language pill inserted on {inserted} pages")
-    print(f"version bumped v75 -> v76 on {bumped} pages")
+    print(f"version bumped v76 -> v77 on {bumped} pages")
 
 
 if __name__ == "__main__":

@@ -40,7 +40,7 @@ function format(value) { return formatNumber.format(value); }
 // model scales in m, map scales in km. Only the fresh-load default;
 // a saved state, a URL param or the user's own pick always wins.
 function defaultRealUnitForScale(scale) {
-  if (Number.isFinite(scale) && scale >= 1000) return "km";
+  if (Number.isFinite(scale) && scale >= 25000) return "km";
   if (Number.isFinite(scale) && scale >= 100) return "m";
   return "cm";
 }
@@ -174,7 +174,7 @@ function loadState() {
     drawingInput.value = s.drawing ?? "4";
     drawingUnit.value = s.drawingUnit ?? "cm";
     realInput.value = s.real ?? "";
-    realUnit.value = s.realUnit ?? "km";
+    realUnit.value = s.realUnit ?? defaultRealUnitForScale(parseGermanNumber(s.scale ?? "25000"));
     scaleInput.value = s.scale ?? "0.2";
     setTarget(s.target, { save: false });
     return true;
