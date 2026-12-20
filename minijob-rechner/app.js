@@ -170,6 +170,7 @@
     $(id).addEventListener('input', render);
   });
   $('mj-tage').addEventListener('change', render);
+  $('mj-form').addEventListener('submit', function (e) { e.preventDefault(); render(); });
   function setModeUI(id, attr, value) {
     Array.prototype.forEach.call($(id).querySelectorAll('button'), function (b) {
       b.setAttribute('aria-pressed', b.getAttribute(attr) === value ? 'true' : 'false');

@@ -113,8 +113,9 @@ function readPositive(input, key) {
 
 function markPreset(scaleDenominator) {
   presetButtons.forEach((b) => {
-    b.classList.toggle("is-active",
-      Number(b.dataset.scale) === scaleDenominator);
+    const on = Number(b.dataset.scale) === scaleDenominator;
+    b.classList.toggle("is-active", on);
+    b.setAttribute("aria-pressed", String(on));
   });
 }
 

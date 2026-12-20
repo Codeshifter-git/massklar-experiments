@@ -18,7 +18,7 @@
     <meta name="twitter:description" content="Grundsteuer Rechner 2026: Jahressteuer aus Grundsteuerwert, Messzahl und Hebesatz berechnen – mit Rechenweg und Beispiel. Kostenlos.">
     <meta property="og:image" content="https://massklar-rechner.de/assets/og-image.png">
     <meta name="twitter:image" content="https://massklar-rechner.de/assets/og-image.png">
-    <link rel="stylesheet" href="../styles.min.css?v=68">
+    <link rel="stylesheet" href="../styles.min.css?v=69">
     <style>
       /* Grundsteuer: 4 Grundstücksarten brauchen 4 Spalten - sonst hängt die 4. allein in der 2. Zeile. Unter 681 px greift weiter die 2-spaltige Regel aus styles.css. */
       @media (min-width: 681px) { .grundsteuer-page .mode-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -187,7 +187,7 @@
               <p class="live-hint">Schon beim Tippen neu gerechnet. Kein Konto, keine Anmeldung.</p>
             </form>
             <p class="reset-row"><button type="button" class="reset-link" id="grundsteuer-reset">Zurücksetzen</button></p>
-            <div class="result-panel" id="grundsteuer-result">
+            <div class="result-panel" aria-live="polite" id="grundsteuer-result">
               <p class="result-label">DEINE GRUNDSTEUER (RICHTWERT)</p>
               <p class="result-value" id="result-value">310 €</p>
               <p class="result-context" id="result-context">Wohngrundstück, 250.000 € Grundsteuerwert, 400 % Hebesatz: 77,50 € Messbetrag mal 400 %, das sind 310 € Grundsteuer im Jahr.</p>
