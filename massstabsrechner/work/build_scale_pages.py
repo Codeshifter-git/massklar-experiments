@@ -1536,6 +1536,8 @@ def build_page(key):
     html = rep(html, '<a href="../ueber-massklar.html">Was ist maßklar?</a>',
                '<a href="../../ueber-massklar.html">Was ist maßklar?</a>')
     # Header CTA (Kontakt button): one level deeper too.
+    html = html.replace('<a href="#beispiele">Beispiele</a>', '<a href="#rechenbeispiele">Beispiele</a>')
+    html = html.replace('<a href="#tabelle">Tabelle</a>', '<a href="#laengen">Tabelle</a>')
     html = rep(html, '<a class="header-cta" href="../kontakt.html">Kontakt</a>',
                '<a class="header-cta" href="../../kontakt.html">Kontakt</a>')
     html = rep(html, '<a href="../">Alle Rechner</a>', '<a href="../../">Alle Rechner</a>')
