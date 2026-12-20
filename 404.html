@@ -5,14 +5,13 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f4ed">
+    <meta name="robots" content="noindex, follow">
     <meta name="description" content="Diese Seite gibt es bei maßklar nicht. Zurück zur Startseite oder direkt zu einem Rechner.">
     <title>Seite nicht gefunden (404) | maßklar</title>
     <meta property="og:type" content="website">
     <meta property="og:locale" content="de_DE">
-    <link rel="canonical" href="https://massklar-rechner.de/">
     <meta property="og:title" content="Seite nicht gefunden (404) | maßklar">
     <meta property="og:description" content="Diese Seite gibt es bei maßklar nicht. Zurück zur Startseite oder direkt zu einem Rechner.">
-    <meta property="og:url" content="https://massklar-rechner.de/">
     <meta property="og:image" content="https://massklar-rechner.de/assets/og-image.png">
     <meta property="og:site_name" content="maßklar">
     <meta name="twitter:card" content="summary_large_image">
@@ -52,11 +51,12 @@
       @keyframes sk-shimmer { to { transform: translateX(100%); } }
       @media (prefers-reduced-motion: reduce) { .sk-bar::after, .sk-card::after { animation: none; } }
     </style>
-    <link rel="stylesheet" href="styles.min.css?v=65">
+    <link rel="stylesheet" href="styles.min.css?v=67">
     
 
   </head>
   <body>
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
     <div class="topbar">
       <span class="topbar-tagline">Kostenlose Rechner, einfach erklärt.</span>
       <div class="topbar-socials">
@@ -86,7 +86,7 @@
       <div class="lang-toggle" role="group" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="false">En</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" data-lang="de" class="is-active" aria-pressed="true">De</button></div>
       <a class="header-cta" href="#rechner">Jetzt berechnen <span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
     </header>
-    <main>
+    <main id="inhalt" tabindex="-1">
       <section class="hero">
         <div class="hero-copy">
           <p class="eyebrow">Fehler 404</p>
@@ -101,7 +101,7 @@
         <p>Die Adresse, die du aufgerufen hast, gibt es bei maßklar nicht mehr. Meistens ist der Grund einfach: ein Tippfehler in der Adresse, ein alter Link aus einem Lesezeichen oder einer Suchmaschine, oder die Seite ist umgezogen und liegt jetzt unter einer anderen Adresse.</p>
 <p>Der Inhalt ist nicht weg, du bist nur auf der falschen Adresse gelandet.</p>
         <h2 id="so-geht-es-weiter">So geht es weiter</h2>
-        <p>Am schnellsten geht es über die Rechner unten weiter. Alle 15 Rechner von maßklar sind kostenlos, brauchen keine Anmeldung und zeigen dir das Ergebnis sofort. Suchst du lieber eine Erklärung statt eines Rechners, findest du sie im <a href="ratgeber/">Ratgeber</a>: Dort steht Schritt für Schritt, wie man einen Maßstab berechnet, Prozent rechnet oder das Hundealter ausrechnet.</p>
+        <p>Am schnellsten geht es über die Rechner unten weiter. Alle 17 Rechner von maßklar sind kostenlos, brauchen keine Anmeldung und zeigen dir das Ergebnis sofort. Suchst du lieber eine Erklärung statt eines Rechners, findest du sie im <a href="ratgeber/">Ratgeber</a>: Dort steht Schritt für Schritt, wie man einen Maßstab berechnet, Prozent rechnet oder das Hundealter ausrechnet.</p>
 <p>Und wenn du den Rechner suchst, den du eben öffnen wolltest, ist er unten in der Liste bestimmt dabei.</p>
       </section>
       <section class="tools-section" id="rechner">
@@ -202,17 +202,18 @@
     })();
     </script>
     <div class="cookie-banner" id="cookie-banner" role="region" aria-live="polite" aria-label="Cookie-Hinweis" hidden>
-      <p class="cookie-banner-text">Wir nutzen Cookies nur, wenn sie nötig sind - zum Beispiel, damit die Rechner deine Eingaben merken und diese Auswahl hier gespeichert wird. Werbung gibt es im Moment nicht. Wir messen nur anonym, wie lange eine Seite offen ist, ohne Cookies und ohne persönliche Daten. <a class="cookie-banner-link" href="datenschutz.html">Mehr in der Datenschutzerklärung</a></p>
+      <p class="cookie-banner-text">Anonyme Statistik nur mit deiner Zustimmung. Ohne sie laden keine Tracker. <a class="cookie-banner-link" href="datenschutz.html">Datenschutz</a></p>
       <div class="cookie-banner-actions">
         <button type="button" class="cookie-btn cookie-btn-accept" data-cookie-accept>Alle akzeptieren</button>
         <button type="button" class="cookie-btn cookie-btn-reject" data-cookie-reject>Ablehnen</button>
       </div>
     </div>
     <script src="assets/nav-overflow.min.js?v=1" defer></script>
-    <script src="assets/cookie-consent.min.js?v=3" defer></script>
+    <script src="assets/cookie-consent.min.js?v=4" defer></script>
     <script src="assets/webmcp.min.js?v=4" defer></script>
-    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
-    <script src="/assets/time.js" defer></script>
+    <!-- Statistik erst nach Zustimmung: cookie-consent.js laedt diese beiden Skripte nur bei "accepted" -->
+    <script type="text/plain" data-consent-tracker data-tracker-type="module" data-src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script>
+    <script type="text/plain" data-consent-tracker data-src="assets/time.js"></script>
 <button class="overview-pill" id="overview-pill" type="button"
   aria-expanded="false" aria-controls="overview-panel"
   aria-label="Übersicht zu dieser Seite öffnen: Diese Seite gibt es nicht.">

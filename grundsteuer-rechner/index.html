@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ed">
     <title>Grundsteuer Rechner 2026 | maßklar</title>
     <meta name="description" content="Grundsteuer Rechner 2026: Jahressteuer aus Grundsteuerwert, Messzahl und Hebesatz berechnen – mit Rechenweg und Beispiel. Kostenlos.">
     <link rel="canonical" href="https://massklar-rechner.de/grundsteuer-rechner/">
@@ -17,11 +18,75 @@
     <meta name="twitter:description" content="Grundsteuer Rechner 2026: Jahressteuer aus Grundsteuerwert, Messzahl und Hebesatz berechnen – mit Rechenweg und Beispiel. Kostenlos.">
     <meta property="og:image" content="https://massklar-rechner.de/assets/og-image.png">
     <meta name="twitter:image" content="https://massklar-rechner.de/assets/og-image.png">
-    <link rel="stylesheet" href="../styles.min.css?v=65">
+    <link rel="stylesheet" href="../styles.min.css?v=67">
     <style>
       /* Grundsteuer: 4 Grundstücksarten brauchen 4 Spalten - sonst hängt die 4. allein in der 2. Zeile. Unter 681 px greift weiter die 2-spaltige Regel aus styles.css. */
       @media (min-width: 681px) { .grundsteuer-page .mode-grid { grid-template-columns: repeat(4, 1fr); } }
     </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Grundsteuer-Rechner",
+      "url": "https://massklar-rechner.de/grundsteuer-rechner/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "de",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "description": "Grundsteuer Rechner 2026: Jahressteuer aus Grundsteuerwert, Messzahl und Hebesatz berechnen – mit Rechenweg und Beispiel. Kostenlos.",
+      "author": {
+        "@type": "Person",
+        "name": "Hastle",
+        "alternateName": "Hastle",
+        "description": "BSCS-Student",
+        "url": "https://massklar-rechner.de/ueber-massklar.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://massklar-rechner.de/#organization",
+        "name": "maßklar",
+        "url": "https://massklar-rechner.de/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://massklar-rechner.de/assets/logo-mark.svg"
+        }
+      },
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://massklar-rechner.de/grundsteuer-rechner/#webpage",
+      "url": "https://massklar-rechner.de/grundsteuer-rechner/",
+      "name": "Grundsteuer-Rechner",
+      "inLanguage": "de",
+      "author": {
+        "@type": "Person",
+        "name": "Hastle",
+        "alternateName": "Hastle",
+        "description": "BSCS-Student",
+        "url": "https://massklar-rechner.de/ueber-massklar.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://massklar-rechner.de/#organization",
+        "name": "maßklar",
+        "url": "https://massklar-rechner.de/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://massklar-rechner.de/assets/logo-mark.svg"
+        }
+      },
+      "dateModified": "2026-11-30"
+    }
+  ]
+}
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -135,7 +200,7 @@
             </div>
             <p class="calc-note">Das Ergebnis ist nur ein Richtwert. Er rechnet nur das Bundesmodell, das gilt in 11 von 16 Ländern. Bayern, Hamburg, Hessen, Baden-Württemberg und Niedersachsen haben ein eigenes Modell. Verbindlich ist der Bescheid deines Finanzamts und deiner Gemeinde und der Hebesatz kann sich jedes Jahr ändern. Stand: November 2026.</p>
             <div class="grundsteuer-note">
-              <h3>Wo steht mein Grundsteuerwert?</h3>
+              <h2>Wo steht mein Grundsteuerwert?</h2>
               <p>Der Grundsteuerwert steht auf dem Bescheid über den Grundsteuerwert, dem Feststellungsbescheid, vom Finanzamt. Den Messbetrag findest du auf dem Bescheid über die Festsetzung des Grundsteuermessbetrags. Wichtig: Der Grundsteuerwert ist nicht der Marktwert. Er ist ein Steuerwert und liegt meist unter dem Preis, für den du das Grundstück verkaufen könntest.</p>
 <p>Für die Fläche deines Grundstücks hilft dir der <a href="../quadratmeter-rechner/">Quadratmeter-Rechner</a>. Wie du alles zusammenrechnest, zeigt die <a href="../ratgeber/grundsteuer-berechnen/">Anleitung zur Grundsteuer</a>.</p>
             </div>
@@ -225,7 +290,7 @@
               <tr><th scope="row">Niedersachsen</th><td>Flächen-Lage-Modell: Fläche mal Lage-Faktor, mal Hebesatz.</td></tr>
             </tbody>
           </table>
-          <p class="table-note">Die fünf Länder rechnen ohne Grundsteuerwert - für sie passt der Rechner oben nicht. Mehr dazu in den <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/faq-die-neue-grundsteuer.html" rel="noopener">Fragen und Antworten des Bundesfinanzministeriums zur neuen Grundsteuer</a> und in <a href="http://www.gesetze-im-internet.de/grstg_1973/__15.html" rel="noopener">§ 15 Grundsteuergesetz</a>.</p>
+          <p class="table-note">Die fünf Länder rechnen ohne Grundsteuerwert - für sie passt der Rechner oben nicht. Mehr dazu in den <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/faq-die-neue-grundsteuer.html" rel="noopener">Fragen und Antworten des Bundesfinanzministeriums zur neuen Grundsteuer</a> und in <a href="https://www.gesetze-im-internet.de/grstg_1973/__15.html" rel="noopener">§ 15 Grundsteuergesetz</a>.</p>
         </div>
       </section>
       <section class="guide-section" id="anleitung">
@@ -241,7 +306,7 @@
           <article class="guide-step"><span class="step-number" aria-hidden="true">5</span><div><h3>Jahressteuer ablesen</h3><p>Messbetrag mal Hebesatz ist die Grundsteuer im Jahr. Teilst du sie durch 12, hast du den Betrag im Monat. Bezahlt wird sie übrigens in vier Raten im Jahr.</p></div></article>
         </div>
         <div class="grundsteuer-note">
-          <h3>Was der Rechner nicht rechnet</h3>
+          <h2>Was der Rechner nicht rechnet</h2>
           <p>Der Rechner rechnet nur das Bundesmodell, die Modelle von Bayern, Hamburg, Hessen, Baden-Württemberg und Niedersachsen sind nicht drin. Einen Grundsteuerwert rechnet er auch nicht aus; dafür braucht es Bodenrichtwert, Fläche und mehr. Ermäßigungen für geförderten Wohnraum und Baudenkmäler fehlen auch. Diese Seite ist ein Rechner, keine Steuerberatung.</p>
         </div>
       </section>
@@ -412,17 +477,18 @@
     </script>
     <script src="app.js" defer></script>
     <div class="cookie-banner" id="cookie-banner" role="region" aria-live="polite" aria-label="Cookie-Hinweis" hidden>
-      <p class="cookie-banner-text">Wir nutzen Cookies nur, wenn sie nötig sind - zum Beispiel, damit die Rechner deine Eingaben merken und diese Auswahl hier gespeichert wird. Werbung gibt es im Moment nicht. Wir messen nur anonym, wie lange eine Seite offen ist, ohne Cookies und ohne persönliche Daten. <a class="cookie-banner-link" href="../datenschutz.html">Mehr in der Datenschutzerklärung</a></p>
+      <p class="cookie-banner-text">Anonyme Statistik nur mit deiner Zustimmung. Ohne sie laden keine Tracker. <a class="cookie-banner-link" href="../datenschutz.html">Datenschutz</a></p>
       <div class="cookie-banner-actions">
         <button type="button" class="cookie-btn cookie-btn-accept" data-cookie-accept>Alle akzeptieren</button>
         <button type="button" class="cookie-btn cookie-btn-reject" data-cookie-reject>Ablehnen</button>
       </div>
     </div>
     <script src="../assets/nav-overflow.min.js?v=1" defer></script>
-    <script src="../assets/cookie-consent.min.js?v=3" defer></script>
+    <script src="../assets/cookie-consent.min.js?v=4" defer></script>
     <script src="../assets/webmcp.min.js?v=4" defer></script>
-    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
-    <script src="/assets/time.js" defer></script>
+    <!-- Statistik erst nach Zustimmung: cookie-consent.js laedt diese beiden Skripte nur bei "accepted" -->
+    <script type="text/plain" data-consent-tracker data-tracker-type="module" data-src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script>
+    <script type="text/plain" data-consent-tracker data-src="../assets/time.js"></script>
 <button class="overview-pill" id="overview-pill" type="button"
   aria-expanded="false" aria-controls="overview-panel"
   aria-label="Übersicht zu dieser Seite öffnen: Grundsteuer-Rechner. Was kostet dein Grundstück im Jahr?">

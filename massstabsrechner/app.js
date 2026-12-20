@@ -21,6 +21,15 @@ const resultPanel = document.querySelector("#result-panel");
 const calculateButton = document.querySelector(".calculate-button");
 const copyButton = document.querySelector("#copy-button");
 const formatNumber = new Intl.NumberFormat("de-DE", { maximumSignificantDigits: 8 });
+// Deutsche Zahl: "25.000" = 25000 (Tausenderpunkt), "2,5" = 2.5.
+function parseGermanNumber(text) {
+  const raw = String(text == null ? "" : text).trim().replace(/\s/g, "").replace(/\u2212/g, "-");
+  if (raw === "") return NaN;
+  if (raw.indexOf(",") !== -1) return Number(raw.replace(/\./g, "").replace(",", "."));
+  if (/^-?\d{1,3}(\.\d{3})+$/.test(raw)) return Number(raw.replace(/\./g, ""));
+  return Number(raw);
+}
+
 
 let target = "real";
 let lastSubmitAt = 0;
@@ -89,7 +98,7 @@ function fail(message, badKey) {
   if (badKey === "scale") markField("scale-field", "invalid");
 }
 function readPositive(input, key) {
-  const value = Number(input.value);
+  const value = parseGermanNumber(input.value);
   if (!input.value.trim() || !Number.isFinite(value) || value <= 0) {
     const err = new Error(friendlyError(key));
     err.fieldKey = key;
@@ -223,6 +232,7 @@ function calculate(event, silent = false) {
       resultAlso.hidden = true;
     }
     resultPanel.hidden = false;
+    copyButton.disabled = false;
     clearFieldStates();
     if (target !== "real") markField("real-field", "valid");
     if (target !== "drawing") markField("drawing-field", "valid");
@@ -241,7 +251,7 @@ function calculate(event, silent = false) {
     // Silent while typing: clearing a field mid-typing (e.g. "4" -> "12")
     // must not flash the error or hide the last good result. The error
     // only shows on submit (button / Enter).
-    if (silent) { errorMessage.hidden = true; return; }
+    if (silent) { errorMessage.hidden = true; copyButton.disabled = true; return; }
     fail(error.message, error.fieldKey);
   }
 }
@@ -327,7 +337,7 @@ function formatRealLength(realCm) {
 }
 function renderLengthTable() {
   if (!lengthTableScale) return;
-  const scale = Number(scaleInput.value);
+  const scale = parseGermanNumber(scaleInput.value);
   if (!Number.isFinite(scale) || scale <= 0) return; // keep the last good table
   lengthTableScale.textContent = `1:${format(scale)}`;
   lengthBodies.forEach((tbody, i) => {
@@ -362,14 +372,14 @@ const compareFormula = document.querySelector("#compare-result-formula");
 function compareScales(silent = false) {
   if (!compareLength) return;
   compareError.hidden = true;
-  const length = Number(compareLength.value);
-  const scaleA = Number(compareScaleA.value);
-  const scaleB = Number(compareScaleB.value);
+  const length = parseGermanNumber(compareLength.value);
+  const scaleA = parseGermanNumber(compareScaleA.value);
+  const scaleB = parseGermanNumber(compareScaleB.value);
   if (!compareLength.value.trim() || !Number.isFinite(length) || length <= 0
     || !compareScaleA.value.trim() || !Number.isFinite(scaleA) || scaleA <= 0
     || !compareScaleB.value.trim() || !Number.isFinite(scaleB) || scaleB <= 0) {
     // Same as the main calculator: no error flash while typing.
-    if (silent) { compareError.hidden = true; return; }
+    if (silent) { compareError.hidden = true; comparePanel.hidden = true; return; }
     compareError.textContent = "Bitte überall eine Zahl größer als 0 eintippen.";
     compareError.hidden = false;
     comparePanel.hidden = true;
@@ -426,11 +436,11 @@ function formatArea(m2, unit) {
 }
 function calculateArea(silent = false) {
   areaError.hidden = true;
-  const plan = Number(areaPlan.value);
-  const scale = Number(areaScale.value);
+  const plan = parseGermanNumber(areaPlan.value);
+  const scale = parseGermanNumber(areaScale.value);
   if (!areaPlan.value.trim() || !Number.isFinite(plan) || plan <= 0
     || !areaScale.value.trim() || !Number.isFinite(scale) || scale <= 0) {
-    if (silent) { areaError.hidden = true; return; }
+    if (silent) { areaError.hidden = true; areaPanel.hidden = true; return; }
     areaError.textContent = "Bitte überall eine Zahl größer als 0 eintippen.";
     areaError.hidden = false;
     areaPanel.hidden = true;
@@ -526,7 +536,7 @@ if (!loadFromURL() && !loadState()) {
   setTarget("real", { save: false });
   // Fresh visitor: default the result unit to the scale, so 1:1 shows cm
   // (not 0,00004 km) and 1:25000 still shows km.
-  realUnit.value = defaultRealUnitForScale(Number(scaleInput.value));
+  realUnit.value = defaultRealUnitForScale(parseGermanNumber(scaleInput.value));
 }
 calculate();
 

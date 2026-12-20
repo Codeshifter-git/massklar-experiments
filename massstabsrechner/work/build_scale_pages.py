@@ -1484,8 +1484,12 @@ def build_page(key):
                f'<link rel="stylesheet" href="../../styles.min.css?v={css_version}">')
     # Cookie-Banner (2026-11-27): Skript und Datenschutz-Link im Banner
     # eine Ebene tiefer - wie der Stylesheet-Link oben.
-    html = rep(html, '<script src="../assets/cookie-consent.min.js?v=3" defer></script>',
-               '<script src="../../assets/cookie-consent.min.js?v=3" defer></script>')
+    html = rep(html, '<script src="../assets/cookie-consent.min.js?v=4" defer></script>',
+               '<script src="../../assets/cookie-consent.min.js?v=4" defer></script>')
+    # Consent-gated time.js (2026-12-20): inert placeholder in the hub
+    # template uses ../assets/time.js, scale pages sit one level deeper.
+    html = rep(html, '<script type="text/plain" data-consent-tracker data-src="../assets/time.js"></script>',
+               '<script type="text/plain" data-consent-tracker data-src="../../assets/time.js"></script>')
     # Nav-Overflow (2026-12-12): Mehr-Dropdown, gleiches Muster.
     html = rep(html, '<script src="../assets/nav-overflow.min.js?v=1" defer></script>',
                '<script src="../../assets/nav-overflow.min.js?v=1" defer></script>')
@@ -2050,14 +2054,34 @@ def build_page(key):
                         f"Maßstab, Fläche und Volumen, Schritt für Schritt."),
         "step": howto_steps,
     }
+    # WebPage node with dateModified matching the visible scale-page date
+    # ("Aktualisiert: 10. Dezember 2026" on every scale page). Keep both in
+    # sync when the visible date changes. No WebApplication (see NOTE above).
+    webpage = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": canon + "#webpage",
+        "url": canon,
+        "name": f"Maßstab {label} berechnen",
+        "inLanguage": "de",
+        "author": {"@type": "Person", "name": "Hastle",
+                   "alternateName": "Hastle", "description": "BSCS-Student",
+                   "url": "https://massklar-rechner.de/ueber-massklar.html"},
+        "publisher": {"@type": "Organization",
+                      "@id": "https://massklar-rechner.de/#organization",
+                      "name": "maßklar", "url": "https://massklar-rechner.de/",
+                      "logo": {"@type": "ImageObject",
+                               "url": "https://massklar-rechner.de/assets/logo-mark.svg"}},
+        "dateModified": "2026-12-10",
+    }
     ld_blocks = ""
-    for block in (faq_ld, breadcrumb, howto):
+    for block in (webpage, faq_ld, breadcrumb, howto):
         ld_blocks += ("    <script type=\"application/ld+json\">\n"
                       + "\n".join("      " + line for line in json.dumps(block, ensure_ascii=False, indent=2).split("\n"))
                       + "\n    </script>\n")
     html = rep(html, '    <script src="app.js" defer></script>',
                ld_blocks + '    <script src="app.js" defer></script>')
-    assert html.count('application/ld+json') == 3, "expected 3 JSON-LD blocks"
+    assert html.count('application/ld+json') == 4, "expected 4 JSON-LD blocks"
     assert "massklar_v1" not in html  # storage key lives in app.js only
     return html, len(meta)
 

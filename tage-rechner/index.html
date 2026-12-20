@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f4ed">
     <title>Tagesrechner: Tage zwischen zwei Daten zählen | maßklar</title>
     <meta name="description" content="Tagesrechner: Tage zwischen zwei Daten zählen oder ein Datum plus Tage rechnen – mit Wochen, Arbeitstagen und Wochentag. Kostenlos, ohne Anmeldung.">
     <link rel="canonical" href="https://massklar-rechner.de/tage-rechner/">
@@ -21,7 +22,71 @@
     <script>
       document.documentElement.classList.add('js');
     </script>
-    <link rel="stylesheet" href="../styles.min.css?v=65">
+    <link rel="stylesheet" href="../styles.min.css?v=67">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Tage-Rechner",
+      "url": "https://massklar-rechner.de/tage-rechner/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "de",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "description": "Tagesrechner: Tage zwischen zwei Daten zählen oder ein Datum plus Tage rechnen – mit Wochen, Arbeitstagen und Wochentag. Kostenlos, ohne Anmeldung.",
+      "author": {
+        "@type": "Person",
+        "name": "Hastle",
+        "alternateName": "Hastle",
+        "description": "BSCS-Student",
+        "url": "https://massklar-rechner.de/ueber-massklar.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://massklar-rechner.de/#organization",
+        "name": "maßklar",
+        "url": "https://massklar-rechner.de/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://massklar-rechner.de/assets/logo-mark.svg"
+        }
+      },
+      "dateModified": "2026-12-20"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://massklar-rechner.de/tage-rechner/#webpage",
+      "url": "https://massklar-rechner.de/tage-rechner/",
+      "name": "Tage-Rechner",
+      "inLanguage": "de",
+      "author": {
+        "@type": "Person",
+        "name": "Hastle",
+        "alternateName": "Hastle",
+        "description": "BSCS-Student",
+        "url": "https://massklar-rechner.de/ueber-massklar.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://massklar-rechner.de/#organization",
+        "name": "maßklar",
+        "url": "https://massklar-rechner.de/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://massklar-rechner.de/assets/logo-mark.svg"
+        }
+      },
+      "dateModified": "2026-12-20"
+    }
+  ]
+}
+    </script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -312,7 +377,8 @@
           <article class="guide-step"><span class="step-number">Schritt 01</span><div><h3>Die Rechnung</h3><p>Enddatum minus Startdatum, mehr ist es nicht, der 30.07.2027 minus der 12.07.2027 sind 18 Tage, und der Rest ist nur die Frage, ob das Enddatum mitzählt.</p><span class="step-equation">30.07.2027 − 12.07.2027 = 18 Tage</span></div></article>
           <article class="guide-step"><span class="step-number">Schritt 02</span><div><h3>Mit oder ohne Enddatum?</h3><p>Ohne Enddatum sind es 18 Tage dazwischen und mit beiden Tagen 19, die meisten Rechner zählen das Enddatum nämlich nicht mit, doch der Rechner hier zeigt dir beides, damit du nicht raten musst.</p><span class="step-equation">18 Tage dazwischen · 19 Tage mit beiden</span></div></article>
           <article class="guide-step"><span class="step-number">Schritt 03</span><div><h3>Nächte und Tage</h3><p>Im Hotel zählst du Nächte, nicht Tage: Bei Anreise am 13.08. und Abreise am 16.08. schläfst du 3 Nächte dort, aber es sind 4 Tage, wenn du beide Tage mitzählst.</p><span class="step-equation">16.08. − 13.08. = 3 Nächte · 4 Tage mit beiden</span></div></article>
-          <article class="guide-step"><span class="step-number">Schritt 04</span><div><h3>Arbeitstage</h3><p><a href="../stunden-rechner/">Arbeitstage</a> sind Montag bis Freitag, und vom 12.07. bis zum 30.07.2027 sind es 14 Arbeitstage, 15 mit Enddatum. Feiertage zieht der Rechner übrigens nur ab, wenn du sie selbst einträgst.</p><span class="step-equation">12.07.–30.07.2027: 14 Arbeitstage · 15 mit Enddatum</span></div></article>
+          <article class="guide-step"><span class="step-number">Schritt 04</span><div><h3>Arbeitstage</h3><p><a href="../stunden-rechner/">Arbeitstage</a> sind Montag bis Freitag, und vom 12.07. bis zum 30.07.2027 sind es 14 Arbeitstage, 15 mit Enddatum. Feiertage zieht der Rechner übrigens nur ab, wenn du sie selbst einträgst.</p>
+            <p>Und die <strong>Kalenderwoche</strong>? Sie beginnt am Montag. Die erste Kalenderwoche ist die Woche mit dem ersten Donnerstag im Jahr. Darum kann der 1. Januar noch zur letzten Kalenderwoche des alten Jahres gehören.</p><span class="step-equation">12.07.–30.07.2027: 14 Arbeitstage · 15 mit Enddatum</span></div></article>
           <article class="guide-step"><span class="step-number">Schritt 05</span><div><h3>Monate sind keine festen Tage</h3><p>Monate zählen wir als Kalendermonate: Vom 15.01.2026 bis zum 20.03.2027 sind es <a href="../altersrechner/">1 Jahr, 2 Monate und 5 Tage</a>, doch „2 Monate“ können 59 bis 62 Tage sein, je nachdem, welche Monate es gerade sind.</p><span class="step-equation">15.01.2026 → 20.03.2027 = 1 Jahr, 2 Monate, 5 Tage</span></div></article>
         </div>
         <div class="tage-note">
@@ -471,17 +537,18 @@
     </script>
     <script src="app.js" defer></script>
     <div class="cookie-banner" id="cookie-banner" role="region" aria-live="polite" aria-label="Cookie-Hinweis" hidden>
-      <p class="cookie-banner-text">Wir nutzen Cookies nur, wenn sie nötig sind - zum Beispiel, damit die Rechner deine Eingaben merken und diese Auswahl hier gespeichert wird. Werbung gibt es im Moment nicht. Wir messen nur anonym, wie lange eine Seite offen ist, ohne Cookies und ohne persönliche Daten. <a class="cookie-banner-link" href="../datenschutz.html">Mehr in der Datenschutzerklärung</a></p>
+      <p class="cookie-banner-text">Anonyme Statistik nur mit deiner Zustimmung. Ohne sie laden keine Tracker. <a class="cookie-banner-link" href="../datenschutz.html">Datenschutz</a></p>
       <div class="cookie-banner-actions">
         <button type="button" class="cookie-btn cookie-btn-accept" data-cookie-accept>Alle akzeptieren</button>
         <button type="button" class="cookie-btn cookie-btn-reject" data-cookie-reject>Ablehnen</button>
       </div>
     </div>
     <script src="../assets/nav-overflow.min.js?v=1" defer></script>
-    <script src="../assets/cookie-consent.min.js?v=3" defer></script>
+    <script src="../assets/cookie-consent.min.js?v=4" defer></script>
     <script src="../assets/webmcp.min.js?v=4" defer></script>
-    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
-    <script src="/assets/time.js" defer></script>
+    <!-- Statistik erst nach Zustimmung: cookie-consent.js laedt diese beiden Skripte nur bei "accepted" -->
+    <script type="text/plain" data-consent-tracker data-tracker-type="module" data-src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script>
+    <script type="text/plain" data-consent-tracker data-src="../assets/time.js"></script>
 <button class="overview-pill" id="overview-pill" type="button"
   aria-expanded="false" aria-controls="overview-panel"
   aria-label="Übersicht zu dieser Seite öffnen: Tage-Rechner. Tage zwischen zwei Daten zählen.">

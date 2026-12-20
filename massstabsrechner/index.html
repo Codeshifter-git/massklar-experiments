@@ -53,7 +53,7 @@
       @keyframes sk-shimmer { to { transform: translateX(100%); } }
       @media (prefers-reduced-motion: reduce) { .sk-bar::after, .sk-card::after { animation: none; } }
     </style>
-    <link rel="stylesheet" href="../styles.min.css?v=65">
+    <link rel="stylesheet" href="../styles.min.css?v=67">
     
     <script src="app.js" defer></script>
       <script type="application/ld+json">
@@ -402,35 +402,68 @@
 }
     </script>
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebApplication",
-          "name": "Maßstabsrechner",
-          "url": "https://massklar-rechner.de/massstabsrechner/",
-          "applicationCategory": "UtilitiesApplication",
-          "operatingSystem": "Web",
-          "inLanguage": "de",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-          "description": "Maßstab berechnen und umrechnen für Karten, Grundrisse und Modelle. Kostenlos, ohne Anmeldung.",
-          "author": { "@type": "Person", "name": "Hastle", "alternateName": "Hastle", "description": "BSCS-Student" },
-          "publisher": { "@type": "Organization", "name": "Hastle", "url": "https://massklar-rechner.de/ueber-massklar.html" },
-          "dateModified": "2026-12-20"
-        },
-        {
-          "@type": "WebPage",
-          "url": "https://massklar-rechner.de/massstabsrechner/",
-          "inLanguage": "de",
-          "author": { "@type": "Person", "name": "Hastle", "alternateName": "Hastle", "description": "BSCS-Student" },
-          "publisher": { "@type": "Organization", "name": "Hastle", "url": "https://massklar-rechner.de/ueber-massklar.html" },
-          "dateModified": "2026-12-20"
+      "@type": "WebApplication",
+      "name": "Maßstabsrechner",
+      "url": "https://massklar-rechner.de/massstabsrechner/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "de",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "description": "Maßstab berechnen und umrechnen für Karten, Grundrisse und Modelle. Kostenlos, ohne Anmeldung.",
+      "author": {
+        "@type": "Person",
+        "name": "Hastle",
+        "alternateName": "Hastle",
+        "description": "BSCS-Student"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://massklar-rechner.de/#organization",
+        "name": "maßklar",
+        "url": "https://massklar-rechner.de/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://massklar-rechner.de/assets/logo-mark.svg"
         }
-      ]
+      },
+      "dateModified": "2026-12-20"
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://massklar-rechner.de/massstabsrechner/",
+      "inLanguage": "de",
+      "author": {
+        "@type": "Person",
+        "name": "Hastle",
+        "alternateName": "Hastle",
+        "description": "BSCS-Student"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://massklar-rechner.de/#organization",
+        "name": "maßklar",
+        "url": "https://massklar-rechner.de/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://massklar-rechner.de/assets/logo-mark.svg"
+        }
+      },
+      "dateModified": "2026-12-20"
     }
+  ]
+}
     </script>
   </head>
   <body class="tool-page">
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
     <div class="page-skeleton" id="page-skeleton" aria-hidden="true">
       <div class="sk-inner">
         <div class="sk-brand"><span class="sk-mark">mk</span></div>
@@ -467,7 +500,7 @@
       <a class="header-cta" href="../kontakt.html">Kontakt</a>
     </header>
 
-    <main>
+    <main id="inhalt" tabindex="-1">
       <section class="hero hub-hero">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot"></span> Der einfache Maßstabsrechner</p>
@@ -475,7 +508,7 @@
           <p class="hero-description">Ein Maßstab sagt dir, wie groß etwas auf dem Papier ist und wie groß es in echt ist. Das ist das <strong>Verhältnis zwischen Zeichnung und Wirklichkeit</strong>, meist eine Verkleinerung: Bei 1:25.000 ist 1 cm auf der Karte 250 m in echt. Echte Länge = Plan-Länge × Maßstabszahl.</p>
           <p class="hero-freshness">Aktualisiert: 20. Dezember 2026</p>
           <style>
-            .hero-freshness { margin: 14px 0 0; color: #6b7a72; font-size: 13px; line-height: 1.5; }
+            .hero-freshness { margin: 14px 0 0; color: #52665a; font-size: 13px; line-height: 1.5; }
           </style>
           <a class="text-link" href="#rechner">Rechner öffnen <span aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v16"/><path d="M6 14l6 6 6-6"/></svg></span></a>
         </div>
@@ -498,7 +531,7 @@
                 <div class="field" id="drawing-field">
                   <label for="drawing-length">Länge auf dem Plan</label>
                   <div class="input-with-unit">
-                    <input id="drawing-length" name="drawing" type="number" min="0" step="any" value="4" inputmode="decimal">
+                    <input id="drawing-length" name="drawing" type="text" value="4" inputmode="decimal">
                     <select id="drawing-unit" name="drawingUnit" aria-label="Einheit der Länge auf Plan oder Karte">
                       <option value="mm">mm</option><option value="cm" selected>cm</option><option value="m">m</option><option value="km">km</option><option value="in">in</option><option value="ft">ft</option><option value="yd">yd</option><option value="mi">mi</option><option value="nmi">nmi</option>
                     </select>
@@ -507,7 +540,7 @@
                 <div class="field" id="real-field">
                   <label for="real-length">Länge in echt</label>
                   <div class="input-with-unit">
-                    <input id="real-length" name="real" type="number" min="0" step="any" placeholder="steht gleich hier" inputmode="decimal">
+                    <input id="real-length" name="real" type="text" placeholder="steht gleich hier" inputmode="decimal">
                     <select id="real-unit" name="realUnit" aria-label="Einheit der realen Länge">
                       <option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="km" selected>km</option><option value="in">in</option><option value="ft">ft</option><option value="yd">yd</option><option value="mi">mi</option><option value="nmi">nmi</option>
                     </select>
@@ -517,7 +550,7 @@
                   <label for="scale-denominator">Maßstab</label>
                   <div class="ratio-input">
                     <span class="ratio-leading">1 :</span>
-                    <input id="scale-denominator" name="scale" type="number" min="0" step="any" value="25000" inputmode="decimal" aria-label="Maßstabszahl nach 1 zu">
+                    <input id="scale-denominator" name="scale" type="text" value="25000" inputmode="decimal" aria-label="Maßstabszahl nach 1 zu">
                   </div>
                   <small class="field-hint">Kleiner als 1 heißt Vergrößerung - z. B. 0,5 für 2:1.</small>
                 </div>
@@ -624,7 +657,8 @@
           <p>Ein Maßstab ist ein Verhältnis: Er sagt dir, wie stark die Wirklichkeit auf dem Papier verkleinert ist. Bei 1:25.000 ist 1 cm auf der Karte 250 m in echt. Bei 2:1 ist es umgekehrt, die Zeichnung ist größer als das Original. Das gilt für den Kartenmaßstab genauso wie für Bauplan und technische Zeichnung.</p>
         </div>
         <div class="guide-steps">
-          <article class="guide-step"><span class="step-number">01</span><div><h3>Wie lang ist es in echt?</h3><p>Nimm die Länge auf dem Plan mal die Maßstabszahl. Bei 1:100 werden aus 3 cm auf dem Plan 300 cm, also 3 m, in echt.</p><span class="step-equation">3 cm × 100 = 300 cm = 3 m</span></div></article>
+          <article class="guide-step"><span class="step-number">01</span><div><h3>Wie lang ist es in echt?</h3><p>Nimm die Länge auf dem Plan mal die Maßstabszahl. Bei 1:100 werden aus 3 cm auf dem Plan 300 cm, also 3 m, in echt.</p>
+            <p>Das ist ein <strong>Dreisatz</strong>: 1 cm auf dem Plan sind bei 1:50 genau 50 cm in echt. 4 cm sind viermal so viel, also 200 cm. Erst den Wert für 1 cm finden, dann malnehmen. Mehr geht nicht schief.</p><span class="step-equation">3 cm × 100 = 300 cm = 3 m</span></div></article>
           <article class="guide-step"><span class="step-number">02</span><div><h3>Wie lang wird es auf dem Plan?</h3><p>Teile die echte Länge durch die Maßstabszahl. Ein Zimmer, das 5 m lang ist, ist auf einem Grundriss im Maßstab 1:50 dann 10 cm lang.</p><span class="step-equation">500 cm ÷ 50 = 10 cm</span></div></article>
           <article class="guide-step"><span class="step-number">03</span><div><h3>Welcher Maßstab ist das?</h3><p>Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf dem Plan durch die echte Länge. 2 cm zu 1 m, das ist 1:50.</p><span class="step-equation">2 cm : 100 cm = 1 : 50</span></div></article>
         </div>
@@ -637,7 +671,7 @@
           <div class="field">
             <label for="area-plan">Fläche auf dem Plan</label>
             <div class="input-with-unit">
-              <input id="area-plan" type="number" min="0" step="any" value="12" inputmode="decimal">
+              <input id="area-plan" type="text" value="12" inputmode="decimal">
               <select id="area-plan-unit" aria-label="Einheit der Plan-Fläche">
                 <option value="cm2" selected>cm²</option><option value="m2">m²</option><option value="km2">km²</option><option value="in2">in²</option><option value="ft2">ft²</option>
               </select>
@@ -647,13 +681,13 @@
             <label for="area-scale">Maßstab</label>
             <div class="ratio-input">
               <span class="ratio-leading">1 :</span>
-              <input id="area-scale" type="number" min="0" step="any" value="100" inputmode="decimal" aria-label="Maßstabszahl">
+              <input id="area-scale" type="text" value="100" inputmode="decimal" aria-label="Maßstabszahl">
             </div>
           </div>
           <div class="field">
             <label for="area-real">Fläche in echt</label>
             <div class="input-with-unit">
-              <input id="area-real" type="number" min="0" step="any" placeholder="steht gleich hier" inputmode="decimal" disabled>
+              <input id="area-real" type="text" placeholder="steht gleich hier" inputmode="decimal" readonly>
               <select id="area-real-unit" aria-label="Einheit der echten Fläche">
                 <option value="cm2">cm²</option><option value="m2" selected>m²</option><option value="km2">km²</option><option value="in2">in²</option><option value="ft2">ft²</option>
               </select>
@@ -800,17 +834,18 @@
     })();
     </script>
     <div class="cookie-banner" id="cookie-banner" role="region" aria-live="polite" aria-label="Cookie-Hinweis" hidden>
-      <p class="cookie-banner-text">Wir nutzen Cookies nur, wenn sie nötig sind - zum Beispiel, damit die Rechner deine Eingaben merken und diese Auswahl hier gespeichert wird. Werbung gibt es im Moment nicht. Wir messen nur anonym, wie lange eine Seite offen ist, ohne Cookies und ohne persönliche Daten. <a class="cookie-banner-link" href="../datenschutz.html">Mehr in der Datenschutzerklärung</a></p>
+      <p class="cookie-banner-text">Anonyme Statistik nur mit deiner Zustimmung. Ohne sie laden keine Tracker. <a class="cookie-banner-link" href="../datenschutz.html">Datenschutz</a></p>
       <div class="cookie-banner-actions">
         <button type="button" class="cookie-btn cookie-btn-accept" data-cookie-accept>Alle akzeptieren</button>
         <button type="button" class="cookie-btn cookie-btn-reject" data-cookie-reject>Ablehnen</button>
       </div>
     </div>
     <script src="../assets/nav-overflow.min.js?v=1" defer></script>
-    <script src="../assets/cookie-consent.min.js?v=3" defer></script>
+    <script src="../assets/cookie-consent.min.js?v=4" defer></script>
     <script src="../assets/webmcp.min.js?v=4" defer></script>
-    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
-    <script src="/assets/time.js" defer></script>
+    <!-- Statistik erst nach Zustimmung: cookie-consent.js laedt diese beiden Skripte nur bei "accepted" -->
+    <script type="text/plain" data-consent-tracker data-tracker-type="module" data-src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script>
+    <script type="text/plain" data-consent-tracker data-src="../assets/time.js"></script>
 <button class="overview-pill" id="overview-pill" type="button"
   aria-expanded="false" aria-controls="overview-panel"
   aria-label="Übersicht zu dieser Seite öffnen: Maßstabsrechner. Für Karten, Grundrisse und Modelle.">

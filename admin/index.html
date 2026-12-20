@@ -9,7 +9,7 @@
 :root{--bg:#e9edf2;--panel:#fff;--ink:#17202b;--muted:#5b6a7a;--line:#d9dee6;--blue:#1457c8;--red:#c0392b;--redbg:#fdf0ee;--green:#14713c}
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 header.top{background:#17202b;color:#fff;padding:8px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:40}
-header.top b{font-size:18px}header.top .tag{background:#2c3e55;border-radius:99px;padding:2px 10px;font-size:13px}
+header.top b,header.top h1{font-size:18px;margin:0}header.top .tag{background:#2c3e55;border-radius:99px;padding:2px 10px;font-size:13px}
 header.top .sp{flex:1}
 button{font:inherit;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 12px;cursor:pointer}
 button:hover{border-color:var(--blue)}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
@@ -120,7 +120,7 @@ iframe#stage{width:100%;height:100%;border:0;background:#fff}
 <body>
 <header class="top">
   <button id="btnPages">☰ Pages</button>
-  <b>maßklar Editor</b><span class="tag">experiments only</span>
+  <h1>maßklar Editor</h1><span class="tag">experiments only</span>
   <span id="saveState"></span>
   <span class="sp"></span>
   <button id="btnWrite">✎ Write EN ⇄ DE</button>
@@ -131,8 +131,8 @@ iframe#stage{width:100%;height:100%;border:0;background:#fff}
 </header>
 <div class="layout">
   <aside id="side">
-    <input type="search" id="q" placeholder="Search pages and articles...">
-    <select id="kind"><option value="">All types</option></select>
+    <input type="search" id="q" aria-label="Search pages and articles" placeholder="Search pages and articles...">
+    <select id="kind" aria-label="Filter by page type"><option value="">All types</option></select>
     <div id="list" class="muted">Loading pages...</div>
   </aside>
   <main class="work" id="work">
@@ -154,6 +154,7 @@ iframe#stage{width:100%;height:100%;border:0;background:#fff}
   <h2 id="drawerTitle">Report</h2>
   <div class="what" id="drawerWhat"></div>
   <label class="flag"><input type="checkbox" id="drawerFlag"> Not correct</label>
+  <label for="drawerNote" style="display:block;font-weight:600;margin:10px 0 4px">What is not correct?</label>
   <textarea id="drawerNote" placeholder="What is not correct? Write it plainly, e.g. number is wrong, text unclear, image does not fit..."></textarea>
   <div class="row">
     <button id="drawerDone" class="primary">Done</button>
@@ -203,7 +204,7 @@ iframe#stage{width:100%;height:100%;border:0;background:#fff}
 <section id="graphOverlay" aria-label="Site map graph">
   <div id="graphBar">
     <b>🌐 Site map</b>
-    <input type="search" id="graphQ" placeholder="Search page... (Enter = first match)">
+    <input type="search" id="graphQ" aria-label="Search page in site map" placeholder="Search page... (Enter = first match)">
     <div class="seg" role="group" aria-label="Graph or list">
       <button id="gModeGraph" class="on">Graph</button>
       <button id="gModeList">List</button>
@@ -474,31 +475,31 @@ function renderWork(restored){
     (restored?'<button id="discard">Discard draft</button>':"");
   const set=$("#settings");
   set.innerHTML=`
-    ${cur.isNew?`<label>Article slug (folder under ratgeber/)</label><input type="text" id="slug" value="${esc(cur.slug||"")}" placeholder="e.g. massstab-erklaert">`:""}
-    <label>Page title (browser / Google)</label><input type="text" id="fTitle" value="${esc(cur.title)}">
-    <label>Meta description</label><textarea id="fMeta" rows="2">${esc(cur.meta)}</textarea>
+    ${cur.isNew?`<label for="slug">Article slug (folder under ratgeber/)</label><input type="text" id="slug" value="${esc(cur.slug||"")}" placeholder="e.g. massstab-erklaert">`:""}
+    <label for="fTitle">Page title (browser / Google)</label><input type="text" id="fTitle" value="${esc(cur.title)}">
+    <label for="fMeta">Meta description</label><textarea id="fMeta" rows="2">${esc(cur.meta)}</textarea>
     <div class="grid">
-      <div><label>Status</label><select id="wpStatus">
+      <div><label for="wpStatus">Status</label><select id="wpStatus">
         <option value="draft">Draft</option><option value="scheduled">Scheduled</option><option value="publish">Publish (experiments)</option></select></div>
-      <div><label>Schedule date/time</label><input type="datetime-local" id="wpWhen"></div>
-      <div><label>Category</label><select id="wpCat">
+      <div><label for="wpWhen">Schedule date/time</label><input type="datetime-local" id="wpWhen"></div>
+      <div><label for="wpCat">Category</label><select id="wpCat">
         <option>Maßstab</option><option>Rechner</option><option>Ratgeber</option><option>Finanzen</option><option>Gesundheit</option><option>Alltag</option></select></div>
-      <div><label>Tags (comma separated)</label><input type="text" id="wpTags" placeholder="maßstab, karte, modellbau"></div>
-      <div><label>Menu label</label><input type="text" id="wpMenu" placeholder="Label in nav / overview"></div>
-      <div><label>Menu order</label><input type="number" id="wpOrder" min="0" step="1"></div>
-      <div><label>Focus keyword (SEO)</label><input type="text" id="wpKw" placeholder="e.g. maßstabsrechner"></div>
-      <div><label>Featured image</label><input type="text" id="wpFeat" placeholder="assets/... (pick below)"></div>
+      <div><label for="wpTags">Tags (comma separated)</label><input type="text" id="wpTags" placeholder="maßstab, karte, modellbau"></div>
+      <div><label for="wpMenu">Menu label</label><input type="text" id="wpMenu" placeholder="Label in nav / overview"></div>
+      <div><label for="wpOrder">Menu order</label><input type="number" id="wpOrder" min="0" step="1"></div>
+      <div><label for="wpKw">Focus keyword (SEO)</label><input type="text" id="wpKw" placeholder="e.g. maßstabsrechner"></div>
+      <div><label for="wpFeat">Featured image</label><input type="text" id="wpFeat" placeholder="assets/... (pick below)"></div>
     </div>
-    <label>Media library - click an image, then insert it</label>
+    <label for="mediaQ">Media library - click an image, then insert it</label>
     <input type="search" id="mediaQ" placeholder="Search images..." style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit">
     <div id="mediaGrid" class="muted">Loading media...</div>
-    <label>Image alt text</label><input type="text" id="mediaAlt" placeholder="Describe the image in German">
+    <label for="mediaAlt">Image alt text</label><input type="text" id="mediaAlt" placeholder="Describe the image in German">
     <div class="row">
       <button id="mediaInsert">Insert image as new section</button>
       <button id="mediaFeatured">Use as featured image</button>
     </div>
     <ul id="seoChecks"></ul>
-    <label>Revisions (saved in this browser)</label>
+    <p style="font-weight:600;margin:8px 0 3px">Revisions (saved in this browser)</p>
     <div id="revList"></div>
     <div class="row">
       <button id="revSave">Save revision now</button>
@@ -507,22 +508,22 @@ function renderWork(restored){
     </div>
     <p class="muted" style="font-size:14px">Publish via Turtle sends your exact text + these settings as a GitHub issue (your login, one Submit click). Turtle fact-checks, fixes human flow + semantic/LSI keywords, applies to experiments and commits. Scheduled = Turtle holds it until that date/time. Or publish directly yourself below - Turtle then checks your commit in the changelog every 15 minutes and fixes mistakes.</p>
     <div class="directBox">
-      <label style="margin-top:0">🚀 Direct publish to experiments (your GitHub token)</label>
+      <p style="font-weight:600;margin:0 0 3px">🚀 Direct publish to experiments (your GitHub token)</p>
       <ol>
         <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a fine-grained token</a>: Repository access = <b>Only select repositories → massklar-experiments</b>, Permissions → <b>Contents: Read and write</b> (nothing else), short expiration.</li>
-        <li>Paste it here. It stays in <b>this tab only</b> (session storage, gone when the tab closes), is never saved in drafts, exports or the repo, and is sent only to api.github.com. Never paste it in chat.</li>
+        <li>Paste it here. It stays in <b>memory in this open page only</b> (not web storage, gone on reload or tab close), is never saved in drafts, exports or the repo, and is sent only to api.github.com. Never paste it in chat.</li>
         <li>Press <b>Verify token</b>, then <b>Publish directly</b>. One commit lands in experiments with the page + a changelog entry. Turtle fact-checks it within 15 minutes.</li>
       </ol>
-      <label>GitHub token (session only)</label>
+      <label for="ghToken">GitHub token (memory only, this open page)</label>
       <input type="password" id="ghToken" autocomplete="off" spellcheck="false" placeholder="github_pat_... (paste here, never in chat)">
-      <label>Commit message</label>
+      <label for="ghMsg">Commit message</label>
       <input type="text" id="ghMsg" placeholder="Admin publish: (page path)">
       <div class="row">
         <button id="ghVerify">Verify token</button>
         <button id="ghClear">Clear token</button>
         <button id="ghDirect" class="primary">🚀 Publish directly to experiments</button>
       </div>
-      <div id="ghStatus" class="muted">No token in this tab yet.</div>
+      <div id="ghStatus" class="muted">No token in memory yet.</div>
     </div>
     <div class="row">
       <button id="exp2" class="primary">Export page HTML</button>
@@ -1180,8 +1181,9 @@ function publishViaTurtle(){
 /* ---------- direct publish to experiments (Hasnan's own token) ----------
    Security model: the editor is a public static page, so it must never
    ship a token. Hasnan pastes his own fine-grained PAT (only this repo,
-   Contents read/write). It is kept in sessionStorage - this tab only,
-   cleared when the tab closes - never in localStorage, drafts, exports,
+   Contents read/write). It is kept in a JS closure variable only -
+   memory of this open page, gone on reload or tab close, never in
+   web storage, drafts, exports,
    feedback or the repo, and sent only to api.github.com.
    Publish = one atomic commit (Git Data API) with the page HTML plus an
    admin/CHANGELOG.md entry, tagged [admin-direct]. Turtle's changelog
@@ -1190,9 +1192,9 @@ function publishViaTurtle(){
    and commits corrections to experiments. Never main. */
 const GH_REPO="Codeshifter-git/massklar-experiments";
 const GH_BRANCH="main";
-const GH_TOKEN_KEY="massklar-admin:gh-token";
-function ghToken(){try{return sessionStorage.getItem(GH_TOKEN_KEY)||"";}catch(e){return "";}}
-function ghSetToken(v){try{v?sessionStorage.setItem(GH_TOKEN_KEY,v):sessionStorage.removeItem(GH_TOKEN_KEY);}catch(e){}}
+let ghTokenValue=""; /* closure only: never written to any storage */
+function ghToken(){return ghTokenValue;}
+function ghSetToken(v){ghTokenValue=v||"";}
 function ghStatus(html){const el=$("#ghStatus");if(el)el.innerHTML=html;}
 async function ghApi(path,opts){
   opts=opts||{};
@@ -1261,13 +1263,13 @@ function b64ToUtf8(b64){
 }
 function initDirectPublish(){
   const inp=$("#ghToken");if(!inp)return;
-  inp.value=ghToken();
-  ghStatus(ghToken()?"Token present in this tab (session only). Verify it, then publish."
-    :"No token in this tab yet. Create one with the link above and paste it here.");
+  inp.value=""; /* never repopulate the field from the closure */
+  ghStatus(ghToken()?"Token present in memory (this open page only). Verify it, then publish. Paste a new one to replace it, or Clear token to remove it."
+    :"No token in memory yet. Create one with the link above and paste it here.");
   inp.oninput=()=>{ghSetToken(inp.value.trim());
-    ghStatus(inp.value.trim()?"Token saved for this tab only. Press Verify token.":"No token in this tab yet.");};
+    ghStatus(inp.value.trim()?"Token held in memory for this page only. Press Verify token.":"No token in memory yet.");};
   $("#ghClear").onclick=()=>{ghSetToken("");inp.value="";
-    ghStatus("Token cleared from this tab.");};
+    ghStatus("Token cleared from memory.");};
   $("#ghVerify").onclick=verifyToken;
   $("#ghDirect").onclick=directPublish;
 }
@@ -1282,7 +1284,7 @@ async function verifyToken(){
       ?'<span class="ok">✅ Token works: '+esc(me.login)+' can write to '+esc(repo.full_name)+'.</span> You can publish directly.'
       :'<span class="err">Token can read '+esc(repo.full_name)+' but has no write access. Set Contents: Read and write on the token.</span>');
   }catch(e){
-    if(e.status===401)ghSetToken("");
+    if(e.status===401){ghSetToken("");const inp=$("#ghToken");if(inp)inp.value="";}
     ghStatus('<span class="err">❌ '+esc(e.message)+'</span>');
   }
 }
