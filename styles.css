@@ -3443,3 +3443,9 @@ body.has-cookie-banner .lang-fab { display: none; }
   .lang-fab:hover { transform: none; }
   .lang-fab button { transition: none; }
 }
+/* Fazit plain heading text, no card (2026-12-20) */
+.fazit-panel{background:transparent;border:0;border-left:0;border-radius:0;box-shadow:none;padding:0;width:min(800px,100%)}
+.fazit-panel h2{font-size:30px;margin:0 0 14px}
+.fazit-panel p{margin:0 0 14px}
+.fazit-panel p:last-child{margin-bottom:0}
+@media(max-width:640px){.fazit-panel{padding:0;border-radius:0}.fazit-panel h2{font-size:26px}}
