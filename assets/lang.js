@@ -282,7 +282,7 @@
     if (!dictPromise) {
       var script = document.querySelector('script[src*="assets/lang.js"]');
       var base = script ? script.getAttribute("src").replace(/assets\/lang\.js.*$/, "") : "";
-      dictPromise = fetch(base + "assets/lang-en.json?v=1")
+      dictPromise = fetch(base + "assets/lang-en.json?v=2")
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (d) { DICT = d; return d; })
         .catch(function () { dictPromise = null; return null; });
