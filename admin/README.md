@@ -12,6 +12,15 @@ It never writes to the repo or the live site by itself.
 ## What you can do
 
 - Search / filter all 79 pages and articles (list from `admin/pages.json`).
+- **🌐 Site map** (top bar) opens the whole site as a tree graph: Home in
+  the middle, clusters for Tools, Guides, Scale pages, Legal / info and
+  Pages. Click a node to see its related pages as lines (blue = links out,
+  green = links in, from links inside the content) plus a related list;
+  double-click or **Open in editor** edits it. Search highlights matches
+  (Enter centers the first), drag pans, wheel / + / − zooms. On phone it
+  opens as a grouped list, Graph toggle still available. Data:
+  `admin/graph.json`, regenerate with `assets/work/build_admin_graph.py`
+  after adding pages or changing internal links.
 - The page opens **exactly as it looks on the site** (real styles, images,
   layout) in the editor canvas. Click any text to edit it in place.
 - Hover or tap a section to get its toolbar: drag **⠿ Move** to move the
