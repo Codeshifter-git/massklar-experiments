@@ -71,6 +71,7 @@ def main():
     print(f"JS patched: {len(changed)}")
     patch_content()
     patch_en()
+    patch_content2()
     for c in changed: print(" ", c)
 
 
@@ -182,6 +183,45 @@ def patch_en():
     d.update(EN_ADDITIONS)
     p.write_text(json.dumps(d, ensure_ascii=False, indent=1)+"\n", encoding="utf-8")
     print("EN entries:", len(d))
+
+
+REPLACEMENTS2 = [
+ ("Tipp: Ein Bebauungsplan ist kein Lageplan, er ist ein Gesetz. Er legt fest, was auf einem Grundstück gebaut werden darf: wie hoch, wie groß, wo genau. Die Linien auf dem Plan sind verbindlich, und wer dagegen baut, riskiert den Abriss.",
+  "Tipp: Ein Bebauungsplan ist kein Lageplan, er ist eine Satzung der Gemeinde. Er legt fest, was auf einem Grundstück gebaut werden darf: wie hoch, wie groß, wo genau. Die Festsetzungen sind verbindlich, Ausnahmen sind nur in engen Grenzen möglich."),
+ ("Alles, was du bauen willst, muss innerhalb dieser Linie liegen.",
+  "Hauptgebäude müssen in der Regel innerhalb dieser Linie liegen."),
+ ("Auch Stadtpläne und Übersichtskarten von Stadtteilen nutzen 1:1000, weil man dort noch einzelne Häuser sieht, aber schon ein ganzes Viertel überblickt.",
+  "Auch die Liegenschaftskarte und die Flurkarte nutzen oft 1:1000, weil man dort einzelne Häuser und Flurstücke sieht, aber schon ein ganzes Viertel überblickt."),
+ ("Dazu kommen Liegenschafts- und Katasterkarten mit Flurstücken, Gebäuden und Grundstücksgrenzen, Stadtpläne und Übersichtspläne von Ortsteilen, Quartieren und Gewerbegebieten, Flächennutzungspläne der Gemeinden und Forst- und Landwirtschaft mit Übersichtskarten von Wald-, Acker- und Weideflächen.",
+  "Dazu kommen Übersichtspläne von Ortsteilen, Quartieren und Gewerbegebieten und Flächennutzungspläne der Gemeinden. Die Liegenschaftskarte selbst hat meist einen größeren Maßstab, oft 1:1000 oder 1:2000."),
+ ("Ein Kartenblatt deckt ein Gebiet ab, das für eine Tageswanderung mit allem drumherum reicht.",
+  "In Bayern decken 237 Blätter der ATK25 das ganze Land ab, ein Blatt zeigt etwa 21 km × 22 km. Das reicht für eine Tageswanderung mit allem drumherum."),
+ ("Dazu kommen Regional- und Flächennutzungsplanung über mehrere Gemeinden, Wander- und Radkarten, wenn 1:25.000 zu grob ist und du mehr Details sehen willst, Forst- und Landwirtschaft mit Übersichtskarten großer Wald- und Bewirtschaftungsflächen und Hochwasser- und Gefahrenkarten auf regionaler Ebene.",
+  "Dazu kommen Regional- und Flächennutzungsplanung über mehrere Gemeinden und in Bayern Hochwasser-Gefahrenkarten in diesem Maßstab. Auch Wander- und Radkarten nutzen 1:10.000, wenn 1:25.000 zu grob ist."),
+ ("Sie zeigt jeden Weg und jedes Haus, dafür brauchst du für eine lange Tour mehrere Blätter.",
+  "Sie zeigt viele Wege und Häuser genauer, dafür brauchst du für eine lange Tour mehrere Blätter."),
+ ("Ja, die meisten Bundesländer zeigen ihre DTK10 kostenlos in ihrem Geoportal im Internet.",
+  "In mehreren Bundesländern kannst du die DTK10 im Geoportal im Internet ansehen, ob kostenlos, hängt vom Land ab."),
+ ("Radfernwege sind auf der Karte als eigene Routen eingezeichnet, oft mit Namen und Wegweisern am Rand. Sie laufen meist auf ruhigen Wegen und kleinen Straßen, nicht auf großen Bundesstraßen. Folge der Route von Ort zu Ort, die Karte zeigt dir jeden Abzweig.",
+  "Ob ein Radfernweg eingezeichnet ist, hängt von der Kartenausgabe ab. Prüfe die Legende deiner Karte und plane die Route von Ort zu Ort."),
+ ("Dazu kommen Straßen- und Autokarten und Motorradkarten, Radfernwege und Tourenplanung über größere Distanzen mit mehrtägigen Etappen, Regional- und Landesplanung mit Verwaltungs- und Zuständigkeitskarten und Übersichten ganzer Landkreise und thematische Karten, zum Beispiel Geologie, Boden, Klima und Naturschutz.",
+  "Dazu kommen Tourenplanung über größere Distanzen mit mehrtägigen Etappen und Übersichten ganzer Landkreise. In Bayern zeigt die ATK100 auch Radrouten des Bayernnetzes."),
+ ("Zum Wandern ist 1:100.000 nicht geeignet: Die Karte ist zu grob, Pfade und Wegmarkierungen fehlen.",
+  "Zum Wandern ist 1:100.000 meist zu grob: Viele kleine Pfade und Wegmarkierungen fehlen."),
+ ("ATK100 ist der bayerische Name für die gleiche Karte, die im Rest von Deutschland DTK100 heißt. Die DTK100 kommt vom Bundesamt für Kartographie und Geodäsie, die ATK100 von der bayerischen Vermessungsverwaltung.",
+  "ATK100 ist die gedruckte amtliche topografische Karte 1:100.000 in Bayern. DTK100 ist die digitale Karte in diesem Maßstab, ihre Daten kommen von den Vermessungsverwaltungen der Länder."),
+]
+def patch_content2():
+    changed=[]
+    for p in sorted(ROOT.glob("massstabsrechner/*/index.html")):
+        t=p.read_text(encoding="utf-8"); orig=t
+        for old,new in REPLACEMENTS2: t=t.replace(old,new)
+        if t!=orig: p.write_text(t,encoding="utf-8"); changed.append(p.parent.name)
+    gen=ROOT/"massstabsrechner/work/build_scale_pages.py"
+    g=gen.read_text(encoding="utf-8"); go=g
+    for old,new in REPLACEMENTS2: g=g.replace(old,new)
+    if g!=go: gen.write_text(g,encoding="utf-8"); changed.append("generator")
+    print("Content2 patched:",changed)
 
 if __name__ == "__main__":
     main()
