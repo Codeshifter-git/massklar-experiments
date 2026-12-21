@@ -167,7 +167,7 @@ DATA = {
         use_line="Für Baupläne und Grundrisse.", use_short="Baupläne, Grundrisse",
         map_label="BAUPLAN",
         example="Ein Beispiel: Eine Wand ist auf dem Grundriss 5 cm lang, in echt sind das 5 m (5 × 100 = 500 cm).",
-        wofuer=("1:100 ist der Maßstab, in dem die meisten Häuser geplant werden. Ein Haus von 10 m × 8 m ist auf dem Plan 10 cm × 8 cm groß, das passt auf ein A4-Blatt, und man sieht trotzdem <a href=\"../../quadratmeter-rechner/\">jedes Zimmer</a>. Bauanträge enthalten fast immer Grundrisse in 1:100, weil das Bauamt damit arbeiten kann, ohne dass der Plan riesig wird. Eine Wand von 5 m ist auf dem Plan 5 cm lang, ein Fenster von 1,20 m nur 1,2 cm. Wer ein Haus kauft oder baut, bekommt die Pläne in 1:100 und wer sie liest, muss nur die Zentimeter mal 100 nehmen, um die echten Meter zu bekommen."),
+        wofuer=("1:100 ist ein üblicher Maßstab, in dem Häuser geplant werden. Ein Haus von 10 m × 8 m ist auf dem Plan 10 cm × 8 cm groß, das passt auf ein A4-Blatt, und man sieht trotzdem <a href=\"../../quadratmeter-rechner/\">jedes Zimmer</a>. Bauzeichnungen werden oft in 1:100 gezeichnet. Manche Bauvorlagenverordnungen verlangen für Bauzeichnungen einen Maßstab nicht kleiner als 1:100, zum Beispiel in Sachsen. Eine Wand von 5 m ist auf dem Plan 5 cm lang, ein Fenster von 1,20 m nur 1,2 cm. Wer ein Haus kauft oder baut, bekommt die Pläne in 1:100 und wer sie liest, muss nur die Zentimeter mal 100 nehmen, um die echten Meter zu bekommen."),
         tipp="Tipp: 1:100 ist der leichteste Maßstab zum Rechnen: 1 cm auf dem Plan ist genau 1 m in echt. Ein Zimmer, das auf dem Plan 4 cm breit ist, ist in echt 4 m breit, du musst gar nichts rechnen, nur die Einheit wechseln. Der häufigste Fehler ist, 1:100 mit 1:10 zu verwechseln: Bei 1:10 ist 1 cm nur 10 cm in echt, also zehnmal weniger.",
         step1=("Nimm die Länge auf dem Plan mal die Maßstabszahl. Bei 1:100 werden aus 3 cm auf dem Plan 300 cm, also 3 m, in echt.",
                "3 cm × 100 = 300 cm = 3 m"),
@@ -338,7 +338,7 @@ DATA = {
         map_label="WANDERKARTE",
         meta_on="auf der Karte",
         example="Ein Beispiel: Ein Wanderweg ist auf der Karte 20 cm lang, in echt sind das 5 km (20 × 25.000 = 500.000 cm).",
-        wofuer="1:25.000 ist der Maßstab der Wanderkarten, die TK25 ist die detaillierteste amtliche Karte in Deutschland. Auf ihr sieht man einzelne Häuser, Feldwege und sogar kleine Bäche, weil 1 cm auf der Karte nur 250 m in der Natur sind. 4 cm auf der Karte sind genau 1 km: Wer wandert, kann die Strecke mit den Fingern abmessen und weiß sofort, wie weit es noch ist. Die Karte zeigt auch Höhenlinien, damit man sieht, ob es bergauf oder bergab geht. In Bayern stellen 237 Blätter die ganze Fläche dar, und ein Blatt deckt etwa 21 km × 22 km ab, genug für eine Tageswanderung mit allem drumherum.",
+        wofuer="1:25.000 ist der Maßstab der Wanderkarten. Die TK25 zeigt Wege und Gelände sehr genau, noch genauere amtliche Karten gibt es in größeren Maßstäben wie 1:10.000 oder 1:5.000. Auf ihr sieht man einzelne Häuser, Feldwege und sogar kleine Bäche, weil 1 cm auf der Karte nur 250 m in der Natur sind. 4 cm auf der Karte sind genau 1 km: Wer wandert, kann die Strecke mit den Fingern abmessen und weiß sofort, wie weit es noch ist. Die Karte zeigt auch Höhenlinien, damit man sieht, ob es bergauf oder bergab geht. Ein Kartenblatt deckt ein Gebiet ab, das für eine Tageswanderung mit allem drumherum reicht.",
         tipp="Tipp: Die TK25 ist detaillierter als die TK50, obwohl die Zahl kleiner ist, genau andersherum, als man denkt. Kleine Zahl hinter dem Doppelpunkt heißt: großes Bild, viele Details. Wer nur grob wissen will, wo es langgeht, nimmt die TK50; wer jeden Weg und jede Abzweigung sehen will, nimmt die TK25. Und ein Blatt der TK50 deckt genau vier Blätter der TK25 ab.",
         step1=("Nimm die Länge auf der Karte mal die Maßstabszahl. Bei 1:25.000 werden aus 3 cm auf der Karte 750 m in echt.",
                "3 cm × 25.000 = 75.000 cm = 750 m"),
@@ -562,7 +562,7 @@ DATA = {
         map_label="GRUNDKARTE",
         meta_on="auf der Karte",
         example="Ein Beispiel: Ein Straßenabschnitt ist auf der Karte 8 cm lang, in echt sind das 400 m (8 × 5000 = 40.000 cm).",
-        wofuer="1:5000 ist der klassische Kartenmaßstab für Grundkarten, Liegenschaftskarten und Stadtpläne. Früher war die Deutsche Grundkarte (DGK5) das amtliche topografische Basiskartenwerk in diesem Maßstab, heute ist es die Amtliche Basiskarte (ABK), ebenfalls 1:5000. Dazu kommen Liegenschafts- und Katasterkarten mit Flurstücken, Gebäuden und Grundstücksgrenzen, Stadtpläne und Übersichtspläne von Ortsteilen, Quartieren und Gewerbegebieten, Flächennutzungspläne der Gemeinden und Forst- und Landwirtschaft mit Übersichtskarten von Wald-, Acker- und Weideflächen. Ein Blatt der alten DGK5 war 40 cm × 40 cm groß, das sind 2 km × 2 km in echt.",
+        wofuer="1:5000 ist der klassische Kartenmaßstab für Grundkarten, Liegenschaftskarten und Stadtpläne. In Nordrhein-Westfalen war die Deutsche Grundkarte (DGK5) bis Februar 2016 das topografische Basiskartenwerk in diesem Maßstab. Dort hat sie die Amtliche Basiskarte (ABK) abgelöst, ebenfalls 1:5000. Andere Bundesländer führen eigene Kartenwerke, die ABK ist kein deutschlandweites Produkt. Dazu kommen Liegenschafts- und Katasterkarten mit Flurstücken, Gebäuden und Grundstücksgrenzen, Stadtpläne und Übersichtspläne von Ortsteilen, Quartieren und Gewerbegebieten, Flächennutzungspläne der Gemeinden und Forst- und Landwirtschaft mit Übersichtskarten von Wald-, Acker- und Weideflächen. Ein Blatt der alten DGK5 war 40 cm × 40 cm groß, das sind 2 km × 2 km in echt.",
         tipp="Tipp: Bei 1:5000 sind 1 cm auf der Karte genau 50 m in echt, 2 cm sind 100 m und 20 cm sind 1 km. Eine Straße von 750 m ist auf der Karte 15 cm lang. Wenn du ein Grundstück suchst, hilft die Liegenschaftskarte 1:5000: Sie zeigt jedes Flurstück und jede Gebäudegrenze.",
         step1=("Nimm die Länge auf der Karte mal 5000. Bei 1:5000 werden aus 8 cm auf der Karte 40.000 cm, also 400 m, in echt.",
                "8 cm × 5000 = 40.000 cm = 400 m"),
@@ -578,7 +578,7 @@ DATA = {
         map_label="ÜBERSICHTSKARTE",
         meta_on="auf der Karte",
         example="Ein Beispiel: Ein Wanderweg ist auf der Karte 8 cm lang, in echt sind das 800 m (8 × 10.000 = 80.000 cm).",
-        wofuer="1:10.000 ist der Maßstab der topografischen Übersichtskarten: Die Digitale Topographische Karte 1:10.000 (DTK10) ist das amtliche Kartenwerk in diesem Maßstab. Dazu kommen Regional- und Flächennutzungsplanung über mehrere Gemeinden, Wander- und Radkarten, wenn 1:25.000 zu grob ist und du mehr Details sehen willst, Forst- und Landwirtschaft mit Übersichtskarten großer Wald- und Bewirtschaftungsflächen und Hochwasser- und Gefahrenkarten auf regionaler Ebene. Auch ein genauer Stadtplan nutzt oft 1:10.000. Die DTK10 zeigt einzelne Häuser und Wege genauer als die Wanderkarte 1:25.000, dafür passt weniger Land auf ein Blatt.",
+        wofuer="1:10.000 ist der Maßstab der topografischen Übersichtskarten: Die Digitale Topographische Karte 1:10.000 (DTK10) ist ein amtliches Kartenwerk in diesem Maßstab. Flächendeckend gibt es sie nur in den östlichen Bundesländern, nicht in ganz Deutschland. Dazu kommen Regional- und Flächennutzungsplanung über mehrere Gemeinden, Wander- und Radkarten, wenn 1:25.000 zu grob ist und du mehr Details sehen willst, Forst- und Landwirtschaft mit Übersichtskarten großer Wald- und Bewirtschaftungsflächen und Hochwasser- und Gefahrenkarten auf regionaler Ebene. Auch ein genauer Stadtplan nutzt oft 1:10.000. Die DTK10 zeigt einzelne Häuser und Wege genauer als die Wanderkarte 1:25.000, dafür passt weniger Land auf ein Blatt.",
         tipp="Tipp: Bei 1:10000 sind 10 cm auf der Karte genau 1 km in echt. Eine Strecke von 2,5 km ist auf der Karte 25 cm lang. Wenn du eine Wanderung planst und 1:25.000 zu grob ist, nimm die DTK10: Sie zeigt jeden Weg und jedes Haus, dafür brauchst du für eine lange Tour mehrere Blätter.",
         step1=("Nimm die Länge auf der Karte mal die Maßstabszahl. Bei 1:10000 werden aus 8 cm auf der Karte 80.000 cm, also 800 m, in echt.",
                "8 cm × 10.000 = 80.000 cm = 800 m"),
@@ -1020,7 +1020,7 @@ FAQ_PER_SCALE = {
         ('Wozu brauchen Wasserplaner einen Plan in 1:2500?', 'Stell dir vor, nach starkem Regen soll das Wasser vom Feld wegfließen, ohne ein Haus zu treffen. Wasserplaner nutzen 1:2500 für Hochwasserberechnungen, weil sie dort ein ganzes Tal mit allen Wegen und Gräben auf einem Blatt sehen. So finden sie heraus, wo das Wasser hinläuft und wo es gestaut werden muss.'),
     ],
     (1, 5000): [
-        ('Was ist die Amtliche Basiskarte ABK?', 'Die ABK ist die amtliche topografische Basiskarte im Maßstab 1:5000. Sie zeigt Häuser, Straßen, Flurstücke und Grundstücksgrenzen so genau, dass man sie für Pläne und Anträge nutzen kann. Früher gab es dafür die Deutsche Grundkarte DGK5, in Nordrhein-Westfalen wurde sie im Februar 2016 von der ABK abgelöst.'),
+        ('Was ist die Amtliche Basiskarte ABK?', 'Die ABK ist die amtliche topografische Basiskarte im Maßstab 1:5000 in Nordrhein-Westfalen. Sie zeigt Häuser, Straßen, Flurstücke und Grundstücksgrenzen so genau, dass man sie für Pläne und Anträge nutzen kann. Früher gab es dafür die Deutsche Grundkarte DGK5, in Nordrhein-Westfalen wurde sie im Februar 2016 von der ABK abgelöst.'),
         ('Wie finde ich mein Grundstück auf der Karte 1:5000?', 'Such auf der Liegenschaftskarte dein Flurstück, also dein Grundstück mit seiner Nummer. Die Karte zeigt jede Grenze und jedes Haus, ein Grundstück von 20 m Breite ist auf der Karte nur 4 mm breit. Miss lieber nichts mit dem Lineal ab, sondern nimm die Maße aus dem Kataster, die sind verbindlich.'),
         ('Wie lang ist eine Straße von 8 cm auf der Karte 1:5000 in echt?', '400 m. Bei 1:5000 ist 1 cm auf der Karte genau 50 m in echt, 8 cm sind also 8 mal 50 m. So rechnest du jede Straße schnell um, ohne den Taschenrechner.'),
         ('Wie viel Land passt auf ein Blatt der Karte 1:5000?', 'Ein Blatt von 40 cm mal 40 cm zeigt 2 km mal 2 km in echt, also 4 Quadratkilometer. Darauf passt ein ganzer Stadtteil mit allen Straßen und Häusern. Für eine ganze Stadt brauchst du viele Blätter nebeneinander.'),
@@ -1302,10 +1302,14 @@ assert len(MORE_TOOLS) == 6, MORE_TOOLS
 
 
 def fmt_de(n):
-    """Mimic Intl.NumberFormat('de-DE', {maximumSignificantDigits: 8})."""
+    """Mimic app.js format(): 2 fraction digits, tiny values 3 significant.
+    Display rounding only (2026-12-21), math stays exact."""
     if n == 0:
         return "0"
-    s = format(float(n), ".8g")
+    if abs(float(n)) < 0.01:
+        s = format(float(n), ".3g")
+    else:
+        s = format(round(float(n), 2), ".2f").rstrip("0").rstrip(".")
     if "e" in s or "E" in s:
         s = format(Decimal(s), "f")
     if "." in s:
