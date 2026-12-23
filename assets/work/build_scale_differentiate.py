@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Differentiate scale pages from hub (audit 2026-12-18).
-Removes shared boilerplate sections duplicated on hub, adds per-scale
-Praxis-Check with own numbers, Fazit and Quellen. Idempotent.
+"""Differentiate scale pages (audit 2026-12-18, fold-in 2026-12-23).
+Removes shared boilerplate sections, adds per-scale Praxis-Check,
+Fazit and category Quellen if missing. Idempotent: on current pages
+(all three present, Quellen split by category) it changes nothing.
 Run after build_scale_pages.py. Never hand-edit scale output."""
 import re
 import sys
@@ -12,6 +13,39 @@ sys.path.insert(0, str(Path(__file__).parent))
 from build_audit_fixes import fix_glyphs  # noqa: E402
 
 REMOVE_IDS = ["beispiele", "tabelle", "ueben", "lineal"]
+
+# Quellen split (scale mission 2026-12-21): DIN ISO 5455 alone does not
+# support specific German cartographic products, so map pages cite the
+# responsible authority. Exact blocks as on the current pages.
+QUELLEN_NRW = ('<section class="quellen"><div class="quellen-panel"><h2 id="quellen">Quellen</h2>'
+    '<p>Die Amtliche Basiskarte (ABK) und die frühere Deutsche Grundkarte (DGK5) beschreibt Geobasis NRW für Nordrhein-Westfalen. Maßstäbe in technischen Zeichnungen regelt die Norm DIN ISO 5455.</p>'
+    '<p><a href="https://www.bezreg-koeln.nrw.de/geobasis-nrw/produkte-und-dienste/liegenschaftskataster/aktuelles-liegenschaftskataster/amtliche-basiskarte" rel="noopener">Geobasis NRW, Amtliche Basiskarte</a> · '
+    '<a href="https://www.bezreg-koeln.nrw.de/geobasis-nrw/produkte-und-dienste/topographische-karten/historische-topographische-karten/1937-2016" rel="noopener">Geobasis NRW, Deutsche Grundkarte DGK5</a> · '
+    '<a href="https://www.din.de/" rel="noopener">DIN, Deutsches Institut für Normung</a></p></div></section>\n')
+QUELLEN_ADV = ('<section class="quellen"><div class="quellen-panel"><h2 id="quellen">Quellen</h2>'
+    '<p>Die amtlichen topografischen Karten DTK10 bis DTK100 beschreibt die Arbeitsgemeinschaft der Vermessungsverwaltungen der Länder (AdV). Maßstäbe in technischen Zeichnungen regelt die Norm DIN ISO 5455.</p>'
+    '<p><a href="https://www.adv-online.de/de/produkte/amtliche-topographische-karten-der-bundesrepublik-deutschland" rel="noopener">AdV, Amtliche Topographische Karten</a> · '
+    '<a href="https://www.din.de/" rel="noopener">DIN, Deutsches Institut für Normung</a></p></div></section>\n')
+QUELLEN_SACHSEN = ('<section class="quellen"><div class="quellen-panel"><h2 id="quellen">Quellen</h2>'
+    '<p>Maßstäbe in technischen Zeichnungen regelt die Norm DIN ISO 5455. Ein Beispiel für Bauzeichnungen und Lagepläne ist die sächsische Bauvorlagenverordnung.</p>'
+    '<p><a href="https://www.din.de/" rel="noopener">DIN, Deutsches Institut für Normung</a> · '
+    '<a href="https://www.revosax.sachsen.de/vorschrift/17353.3" rel="noopener">REVOSax, Bauvorlagenverordnung Sachsen</a></p></div></section>\n')
+QUELLEN_DIN = ('<section class="quellen"><div class="quellen-panel"><h2 id="quellen">Quellen</h2>'
+    '<p>Empfohlene Maßstäbe für technische Zeichnungen nennt die Norm DIN ISO 5455.</p>'
+    '<p><a href="https://www.din.de/" rel="noopener">DIN, Deutsches Institut für Normung</a></p></div></section>\n')
+QUELLEN_MAP_SLUGS = {"1-zu-10000", "1-zu-25000", "1-zu-50000",
+                     "1-zu-100000", "1-zu-200000"}
+
+
+def quellen_block(slug):
+    if slug == "1-zu-5000":
+        return QUELLEN_NRW
+    if slug in QUELLEN_MAP_SLUGS:
+        return QUELLEN_ADV
+    if slug in ("1-zu-100", "1-zu-500"):
+        return QUELLEN_SACHSEN
+    return QUELLEN_DIN
+
 
 def fmt_real(cm):
     if cm >= 100000:
@@ -50,19 +84,16 @@ def main():
             faq = re.search(r'<section class="faq-section">', t)
             if faq:
                 t = t[:faq.start()] + block + t[faq.start():]
-        if "<h2>Fazit</h2>" not in t:
-            block = (f'<section class="fazit"><h2>Fazit</h2>'
+        if 'id="fazit"' not in t:
+            block = (f'<section class="fazit"><div class="fazit-panel"><h2 id="fazit">Fazit</h2>'
                      f'<p>Bei {label} wird aus 1 cm auf dem Plan {fmt_real(factor)} in echt. '
                      f'Miss die Strecke, mal die Maßstabszahl, fertig. '
-                     f'Prüfe den Ausdruck, sonst stimmt keine Zahl.</p></section>\n')
+                     f'Prüfe den Ausdruck, sonst stimmt keine Zahl.</p></div></section>\n')
             faq = re.search(r'<section class="faq-section">', t)
             if faq:
                 t = t[:faq.start()] + block + t[faq.start():]
-        if "<h2>Quellen</h2>" not in t:
-            block = ('<section class="quellen"><h2>Quellen</h2>'
-                     '<p>Maßstäbe in technischen Zeichnungen regelt die Norm DIN ISO 5455.</p>'
-                     '<p><a href="https://www.din.de/" rel="noopener">DIN, Deutsches Institut für Normung</a></p>'
-                     '</section>\n')
+        if 'id="quellen"' not in t:
+            block = quellen_block(slug)
             m = re.search(r'<section class="more-tools">', t)
             if m:
                 t = t[:m.start()] + block + t[m.start():]
